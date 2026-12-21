@@ -22,6 +22,7 @@
 
 #include "base/timer.h"
 #include "base/kaldi-common.h"
+#include "cudamatrix/cu-allocator.h"
 #include "cudamatrix/cu-device.h"
 #include "decoder/decoder-wrappers.h"
 #include "fstext/fstext-lib.h"

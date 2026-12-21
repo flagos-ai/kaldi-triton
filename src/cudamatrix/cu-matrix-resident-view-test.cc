@@ -9,7 +9,12 @@ int main(int argc, char* argv[]) {
   std::string use_gpu = "optional";
   po.Register("use-gpu", &use_gpu, "yes/no/optional");
   po.Read(argc, argv);
+#if KALDI_HAS_ACCELERATOR
   CuDevice::Instantiate().SelectGpuId(use_gpu);
+  const bool accelerator = CuDevice::Instantiate().Enabled();
+#else
+  const bool accelerator = false;
+#endif
   Matrix<BaseFloat> input(6, 8), observed(6, 8);
   for (int r = 0; r < 6; ++r)
     for (int c = 0; c < 8; ++c) input(r, c) = r * 8 + c;
@@ -44,6 +49,6 @@ int main(int argc, char* argv[]) {
   auto zero = empty.ContiguousReshape(0, 0);
   KALDI_ASSERT(zero.NumRows() == 0 && zero.NumCols() == 0);
   std::cout << "PASS resident reshape/prefix/nested authority; accelerator="
-            << CuDevice::Instantiate().Enabled() << std::endl;
+            << accelerator << std::endl;
   return 0;
 }
