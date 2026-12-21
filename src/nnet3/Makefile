@@ -71,6 +71,10 @@ endif
 
 include ../makefiles/default_rules.mk
 
+ifeq ($(filter nnet-batch-copy.o,$(OBJFILES)),)
+CC_SRCS := $(filter-out nnet-batch-copy.cc,$(CC_SRCS))
+endif
+
 # MUSA: kaldi-cudamatrix.a pulls in murand via CuDevice (musa-compat curand wrappers).
 ifeq ($(HAVE_ACCEL_MUSA), true)
 LDLIBS += -lmurand

@@ -40,9 +40,6 @@
 #include <string>
 #include "base/kaldi-common.h"
 #include "itf/options-itf.h"
-#include "accel/accel-common.h"
-#include "accel/accel-device.h"
-#include "accel/accel-memory.h"
 
 // Mirror cu-common.h's KALDI_HAS_ACCELERATOR without depending on cudamatrix
 // (the include direction is cudamatrix -> accel).
@@ -54,6 +51,9 @@
 #endif
 #if HAVE_CUDA == 1 || HAVE_ACCEL == 1
 #define KALDI_ACCEL_ALLOCATOR_AVAILABLE 1
+#include "accel/accel-common.h"
+#include "accel/accel-device.h"
+#include "accel/accel-memory.h"
 #else
 #define KALDI_ACCEL_ALLOCATOR_AVAILABLE 0
 #endif
@@ -120,7 +120,12 @@ struct AccelAllocatorOptions {
   }
 };
 
+#if KALDI_ACCEL_ALLOCATOR_AVAILABLE
 extern AccelAllocatorOptions g_accel_allocator_options;
+#else
+// CPU training binaries still register allocator options.
+inline AccelAllocatorOptions g_accel_allocator_options;
+#endif
 
 inline void RegisterAccelAllocatorOptions(OptionsItf *po) {
   g_accel_allocator_options.Register(po);
@@ -131,13 +136,18 @@ inline void RegisterAccelAllocatorOptions(OptionsItf *po) {
 //  "free: 10M, used: 490M, total: 500M: free/total: 0.02"
 // In addition, if the pointers 'free' and 'total' are non-NULL, it will
 // output to them the free memory and the total memory of the device.
+#if !KALDI_ACCEL_ALLOCATOR_AVAILABLE
+inline std::string AccelGetFreeDeviceMemory(int64* free, int64* total) {
+  if (free) *free = 0;
+  if (total) *total = 0;
+  return "memory info unavailable";
+}
+#else
 std::string AccelGetFreeDeviceMemory(int64* free, int64* total);
 
 // Signature of the device-synchronization hook the device layer can install
 // to preserve its own synchronization semantics (CUDA uses a legacy-noop
-// kernel rather than a full cudaDeviceSynchronize).  Only meaningful on
-// accelerator builds; declared unconditionally so the accel library
-// compiles identically either way.
+// kernel rather than a full cudaDeviceSynchronize).
 typedef AccelStatus (*AccelAllocatorSyncFn)();
 void SetAccelAllocatorSyncFn(AccelAllocatorSyncFn fn);
 
@@ -151,8 +161,6 @@ void SetAccelAllocatorSyncFn(AccelAllocatorSyncFn fn);
 void SetAccelAllocatorEnabled(bool enabled);
 bool AccelAllocatorEnabled();
 
-
-#if KALDI_ACCEL_ALLOCATOR_AVAILABLE == 1
 
 /**
    This class allocates large regions of memory from the device and allocates

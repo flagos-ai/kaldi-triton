@@ -1,6 +1,11 @@
 # Modified in 2026 by the iFLYTEK Audio Project Team for Kaldi Triton.
 SHELL := /bin/bash
 
+# CPU builds do not build the accel library.
+ifneq ($(HAVE_ACCEL),true)
+  ADDLIBS := $(filter-out ../accel/kaldi-accel.a,$(ADDLIBS))
+endif
+
 ifeq ($(KALDI_FLAVOR), dynamic)
   ifeq ($(shell uname), Darwin)
     ifdef ANDROIDINC # cross-compiling enabled on host MacOS
