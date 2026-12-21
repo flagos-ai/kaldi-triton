@@ -1,0 +1,134 @@
+{
+  "suite_name": "kaldi-official-integration-test",
+  "description": "Execute Kaldi upstream recipe-level integration tests from egs/<recipe>/s5 against the migrated runtime.",
+  "smoke_recipes": [
+    "yesno",
+    "an4",
+    "mini_librispeech"
+  ],
+  "recipes": [
+    {
+      "name": "yesno",
+      "recipe_path": "egs/yesno/s5",
+      "command": "./run.sh",
+      "timeout": 7200,
+      "tags": [
+        "smoke",
+        "public"
+      ],
+      "success_globs": [
+        "exp/mono0a/decode_test_yesno/wer_*"
+      ]
+    },
+    {
+      "name": "an4",
+      "recipe_path": "egs/an4/s5",
+      "command": "./run.sh",
+      "timeout": 21600,
+      "data_dir": "corpus",
+      "force_local_cmd": true,
+      "tags": [
+        "smoke",
+        "public"
+      ],
+      "success_globs": [
+        "exp/mono/decode/wer_*",
+        "exp/tri1/decode/wer_*",
+        "exp/tri2/decode/wer_*",
+        "exp/tri3/decode/wer_*"
+      ]
+    },
+    {
+      "name": "mini_librispeech",
+      "recipe_path": "egs/mini_librispeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "data_dir": "corpus",
+      "force_local_cmd": true,
+      "tags": [
+        "smoke",
+        "public"
+      ],
+      "success_globs": [
+        "exp/tri3b/decode_tgsmall_dev_clean_2/wer_*",
+        "exp/tri3b/decode_tgmed_dev_clean_2/wer_*",
+        "exp/tri3b/decode_tglarge_dev_clean_2/wer_*"
+      ]
+    }
+  ],
+  "profile": {
+    "tool": "none",
+    "artifact_globs": [
+      "**/*.log",
+      "**/*.txt",
+      "**/*.csv",
+      "**/*.json"
+    ],
+    "forbidden_patterns": []
+  },
+  "platform_overrides": {
+    "nvidia": {
+      "profile": {
+        "tool": "nsys",
+        "trace": "cuda,nvtx,osrt",
+        "sample": "none",
+        "forbidden_patterns": []
+      }
+    },
+    "ascend": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "cambricon": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "hygon": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "moore_threads": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "ppu": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    }
+  }
+}

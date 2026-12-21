@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "kind": "kernel",
+  "name": "kernel-smoke",
+  "description": "Shared kernel smoke manifest for validating the unified kernel-test path across platforms.",
+  "platforms": ["nvidia", "ascend", "cambricon", "t-head", "hygon", "mtt"],
+  "tags": ["kernel", "smoke"],
+  "metadata": {
+    "backend": "triton",
+    "comparison_policy": "shared-baseline",
+    "input_policy": "shared-baseline-bundle",
+    "timeout_seconds": 1800
+  },
+  "cases": [
+    {"id": "add_diag_vec_mat", "name": "add_diag_vec_mat", "metadata": {"legacy_module": "add_diag_vec_mat"}},
+    {"id": "elementwise", "name": "elementwise", "metadata": {"legacy_module": "elementwise", "covers": ["elementwise_unary", "elementwise_binary"]}},
+    {"id": "vec_rowcol", "name": "vec_rowcol", "metadata": {"legacy_module": "vec_rowcol"}},
+    {"id": "reduction", "name": "reduction", "metadata": {"legacy_module": "reduction"}},
+    {"id": "softmax_norm", "name": "softmax_norm", "metadata": {"legacy_module": "softmax_norm"}},
+    {"id": "activation_diff", "name": "activation_diff", "metadata": {"legacy_module": "activation_diff"}},
+    {"id": "trace_diag", "name": "trace_diag", "metadata": {"legacy_module": "trace_diag"}},
+    {"id": "copy_ops", "name": "copy_ops", "metadata": {"legacy_module": "copy_ops"}},
+    {"id": "compress", "name": "compress", "metadata": {"legacy_module": "compress"}},
+    {"id": "fused_ops", "name": "fused_ops", "metadata": {"legacy_module": "fused_ops"}},
+    {"id": "batched_nnet3", "name": "batched_nnet3", "metadata": {"legacy_module": "batched_nnet3"}},
+    {"id": "cuda_decoder", "name": "cuda_decoder", "metadata": {"legacy_module": "cuda_decoder"}}
+  ]
+}

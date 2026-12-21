@@ -1,0 +1,599 @@
+{
+  "_comment": "Authoritative manifest of all Triton modules in kaldi. Used by file_resolver.py.",
+  "_base": "__triton_root__",
+  "_dispatch_base": "__kaldi_src__",
+  "modules": [
+    {
+      "id": "elementwise_unary",
+      "label": "cudamatrix/elementwise_unary",
+      "have_triton_macro": "HAVE_TRITON_ELEMENTWISE",
+      "jit_files": [
+        "kernels/cudamatrix/elementwise_unary.py"
+      ],
+      "aot_script": "aot/nvidia/compile_elementwise.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_elementwise.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_elementwise.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/elementwise.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_elementwise.py",
+      "icv_scope": "11 basic unary kernels (sigmoid/tanh/exp/log/exp_special/heaviside/soft_hinge/invert_elements/ceiling/floor/exp_limited) + pow/pow_abs/vec_apply_exp/vec_apply_log"
+    },
+    {
+      "id": "elementwise_binary",
+      "label": "cudamatrix/elementwise_binary",
+      "have_triton_macro": "HAVE_TRITON_ELEMENTWISE",
+      "jit_files": [
+        "kernels/cudamatrix/elementwise_binary.py"
+      ],
+      "aot_script": "aot/nvidia/compile_elementwise.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_elementwise.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_elementwise.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/elementwise.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_elementwise.py",
+      "icv_scope": "9 binary kernels (add_scalar/scale/set_const/mul_elements/div_elements/max_elements/min_elements/add_mat/ensure_nonzero)"
+    },
+    {
+      "id": "vec_rowcol",
+      "label": "cudamatrix/vec_rowcol",
+      "have_triton_macro": "HAVE_TRITON_VEC_ROWCOL",
+      "jit_files": [
+        "kernels/cudamatrix/vec_rowcol.py"
+      ],
+      "aot_script": "aot/nvidia/compile_vec_rowcol.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_vec_rowcol.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_vec_rowcol.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/vec_rowcol.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_vec_rowcol.py",
+      "icv_scope": "10 kernels (mul_cols_vec/mul_rows_vec/div_rows_vec/add_vec_to_cols/add_vec_to_rows/add_mat_diag_vec/mul_rows_group_mat/vec_mul_elements/add_vec_vec/replace_value)"
+    },
+    {
+      "id": "add_diag_vec_mat",
+      "label": "cudamatrix/add_diag_vec_mat",
+      "have_triton_macro": "HAVE_TRITON_ADD_DIAG_VEC_MAT",
+      "jit_files": [
+        "kernels/cudamatrix/add_diag_vec_mat.py"
+      ],
+      "aot_script": "aot/nvidia/compile_add_diag_vec_mat.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_add_diag_vec_mat.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_add_diag_vec_mat.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/add_diag_vec_mat.py",
+      "test_dispatch": null,
+      "icv_scope": "1 kernel (add_diag_vec_mat)"
+    },
+    {
+      "id": "reduction",
+      "label": "cudamatrix/reduction",
+      "have_triton_macro": "HAVE_TRITON_REDUCTION",
+      "jit_files": [
+        "kernels/cudamatrix/reduction.py"
+      ],
+      "aot_script": "aot/nvidia/compile_reduction.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_reduction.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_reduction.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h",
+        "cudamatrix/cu-vector.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/reduction.py",
+      "test_dispatch": "tests/test_dispatch_reduction.py",
+      "icv_scope": "8 kernels (sum/max/min mat_cols, add_row/col_sum_mat, vec_sum/min/max)"
+    },
+    {
+      "id": "softmax_norm",
+      "label": "cudamatrix/softmax_norm",
+      "have_triton_macro": "HAVE_TRITON_SOFTMAX",
+      "jit_files": [
+        "kernels/cudamatrix/softmax_norm.py"
+      ],
+      "aot_script": "aot/nvidia/compile_softmax.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_softmax.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_softmax.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/softmax_norm.py",
+      "test_dispatch": "tests/test_dispatch_softmax_norm.py",
+      "icv_scope": "5 kernels (softmax/log_softmax/diff_softmax/diff_log_softmax/normalize_per_row)"
+    },
+    {
+      "id": "activation_diff",
+      "label": "cudamatrix/activation_diff",
+      "have_triton_macro": "HAVE_TRITON_ACTIVATION_DIFF",
+      "jit_files": [
+        "kernels/cudamatrix/activation_diff.py"
+      ],
+      "aot_script": "aot/nvidia/compile_activation_diff.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_activation_diff.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_activation_diff.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/activation_diff.py",
+      "test_dispatch": "tests/test_dispatch_activation_diff.py",
+      "excluded_kernels_from_aot": [
+        "mul_rows_group_mat_kernel_f32"
+      ],
+      "excluded_kernels_notes": {
+        "mul_rows_group_mat_kernel_f32": "Compiled under vec_rowcol module (triton_vec_rowcol.h), not duplicated here"
+      },
+      "aot_hidden_jit_params": {
+        "diff_xent_kernel_f32": [
+          "vec_tgt_size"
+        ],
+        "_note": "vec_tgt_size always equals rows; passed to avoid Triton specialization. AOT C interface passes rows internally, omits vec_tgt_size from C signature."
+      },
+      "icv_scope": "8 kernels (diff_sigmoid/diff_tanh/parametric_relu/diff_parametric_relu/group_pnorm/group_max/calc_group_max_deriv/diff_xent); mul_rows_group_mat is in vec_rowcol"
+    },
+    {
+      "id": "trace_and_diag",
+      "label": "cudamatrix/trace_and_diag",
+      "have_triton_macro": "HAVE_TRITON_TRACE_DIAG",
+      "jit_files": [
+        "kernels/cudamatrix/trace_and_diag.py"
+      ],
+      "aot_script": "aot/nvidia/compile_trace_diag.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_trace_diag.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_trace_diag.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/trace_and_diag.py",
+      "test_dispatch": "tests/test_dispatch_trace_diag.py",
+      "icv_scope": "10 kernels (trace_mat_mat_trans/trace_mat_mat/add_diag_mat_mat_MNT/MTN/MN/set_diag/set_diag_packed/add_diag_packed/scale_diag_packed/vec_copy_diag_from_packed)"
+    },
+    {
+      "id": "copy_ops",
+      "label": "cudamatrix/copy_ops",
+      "have_triton_macro": "HAVE_TRITON_COPY_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/copy_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_copy_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_copy_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_copy_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/copy_ops.py",
+      "test_dispatch": "tests/test_dispatch_copy_ops.py",
+      "excluded_kernels_from_aot": [
+        "copy_col_from_mat_df_kernel"
+      ],
+      "excluded_kernels_notes": {
+        "copy_col_from_mat_df_kernel": "AOT C interface outputs float*; dispatch layer expects double* — type incompatibility, intentionally not wired into dispatch"
+      },
+      "icv_scope": "16 kernels; copy_col_from_mat_df intentionally not in dispatch (float*/double* type mismatch)"
+    },
+    {
+      "id": "training_ops",
+      "label": "cudamatrix/training_ops",
+      "have_triton_macro": "HAVE_TRITON_TRAINING_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/training_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_training_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_training_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_training_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/training_ops.py",
+      "test_dispatch": null,
+      "icv_scope": "3 kernels (set_bias_params/regularize_l1/find_row_max_id)"
+    },
+    {
+      "id": "chain_hmm",
+      "label": "chain/chain_hmm",
+      "have_triton_macro": "HAVE_TRITON_CHAIN_HMM",
+      "jit_files": [
+        "kernels/chain/chain_hmm.py"
+      ],
+      "aot_script": "aot/nvidia/compile_chain.py",
+      "generated_h": [
+        "generated/chain/triton_chain_hmm.h"
+      ],
+      "generated_cc": [
+        "generated/chain/triton_chain_hmm.cc"
+      ],
+      "dispatch_files": [
+        "chain/chain-denominator.cc",
+        "chain/chain-training.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/chain_hmm.py",
+      "test_dispatch": null,
+      "icv_scope": "3 kernels (chain_hmm_forward/chain_hmm_backward/penalize_out_of_range)"
+    },
+    {
+      "id": "spectral",
+      "label": "cudafeat/spectral",
+      "have_triton_macro": "HAVE_TRITON_SPECTRAL",
+      "jit_files": [
+        "kernels/cudafeat/spectral.py"
+      ],
+      "aot_script": "aot/nvidia/compile_spectral.py",
+      "generated_h": [
+        "generated/cudafeat/triton_spectral.h"
+      ],
+      "generated_cc": [],
+      "dispatch_files": [
+        "cudafeat/feature-spectral-cuda.cu"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/spectral.py",
+      "test_dispatch": "tests/test_dispatch_spectral.py",
+      "aot_extra_params": {
+        "power_spectrum_kernel": [
+          "num_rows"
+        ],
+        "extract_window_kernel": [
+          "num_frames"
+        ]
+      },
+      "aot_extra_params_notes": "Grid-dimension params added to AOT C interface for cuLaunchKernel; not present in JIT kernel signature (Triton derives grid from launch config)",
+      "icv_scope": "6 kernels (apply_lifter_and_floor_energy/power_spectrum/mel_banks_compute/process_window/extract_window/dot_log)"
+    },
+    {
+      "id": "cmvn",
+      "label": "cudafeat/cmvn",
+      "excluded_kernels_from_aot": [
+        "compute_cmvn_stats_batched_kernel"
+      ],
+      "excluded_kernels_notes": {
+        "compute_cmvn_stats_batched_kernel": "Not compiled in AOT script; non-batched compute_cmvn_stats_kernel used instead"
+      },
+      "have_triton_macro": "HAVE_TRITON_CMVN",
+      "jit_files": [
+        "kernels/cudafeat/cmvn.py"
+      ],
+      "aot_script": "aot/nvidia/compile_cmvn.py",
+      "generated_h": [
+        "generated/cudafeat/triton_cmvn.h"
+      ],
+      "generated_cc": [],
+      "dispatch_files": [
+        "cudafeat/feature-online-cmvn-cuda.cu",
+        "cudafeat/feature-online-batched-cmvn-cuda.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/cmvn.py",
+      "test_dispatch": "tests/test_dispatch_cmvn.py",
+      "icv_scope": "3 kernels (compute_cmvn_stats/apply_cmvn/apply_cmvn_batched)"
+    },
+    {
+      "id": "ivector",
+      "label": "cudafeat/ivector",
+      "have_triton_macro": "HAVE_TRITON_IVECTOR",
+      "jit_files": [
+        "kernels/cudafeat/ivector.py"
+      ],
+      "aot_script": "aot/nvidia/compile_ivector.py",
+      "generated_h": [
+        "generated/cudafeat/triton_ivector.h"
+      ],
+      "generated_cc": [],
+      "dispatch_files": [
+        "cudafeat/online-ivector-feature-cuda.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/ivector.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_ivector.py",
+      "icv_scope": "5 kernels (square_matrix/batched_gemv_reduce/splice_features/get_matrix_sum_double_buffer/update_linear_and_quadratic_terms). get_matrix_sum_double_buffer uses tl.sum+tl.atomic_add replacing cub::BlockReduce, with double-buffer zero-init (store 0.0 to opposite slot). update_linear_and_quadratic_terms single-program grid=(1,), packed symmetric matrix diagonal index ((i+1)*(i+2)/2)-1."
+    },
+    {
+      "id": "vec_seq_ops",
+      "label": "cudamatrix/vec_seq_ops",
+      "have_triton_macro": "HAVE_TRITON_VEC_SEQ_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/vec_seq_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_vec_seq_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_vec_seq_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_vec_seq_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/vec_seq_ops.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_vec_seq_ops.py",
+      "icv_scope": "14 kernels (vec_set_one/sequence/splice/randomize/vec_apply_ceiling/vec_apply_floor/add_row_ranges/add_to_rows/copy_to_rows/sum_column_ranges/apply_mask/equal_element_mask/mul_rows/set_mat_mat_div_mat)"
+    },
+    {
+      "id": "mat_copy_ext",
+      "label": "cudamatrix/mat_copy_ext",
+      "have_triton_macro": "HAVE_TRITON_MAT_COPY_EXT",
+      "jit_files": [
+        "kernels/cudamatrix/mat_copy_ext.py"
+      ],
+      "aot_script": "aot/nvidia/compile_mat_copy_ext.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_mat_copy_ext.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_mat_copy_ext.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/mat_copy_ext.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_mat_copy_ext.py",
+      "icv_scope": "7 kernels (copy_from_mat/copy_from_mat_trans/add_mat_trans/add_mat_blocks/add_mat_blocks_trans/add_mat_repeated/mat_copy_range_clamped)"
+    },
+    {
+      "id": "reduction_ext",
+      "label": "cudamatrix/reduction_ext",
+      "have_triton_macro": "HAVE_TRITON_REDUCTION_EXT",
+      "jit_files": [
+        "kernels/cudamatrix/reduction_ext.py"
+      ],
+      "aot_script": "aot/nvidia/compile_reduction_ext.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_reduction_ext.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_reduction_ext.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/reduction_ext.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_reduction_ext.py",
+      "icv_scope": "5 kernels (frobenius_norm/transform_reduce_mat_cols/transform_reduce_mat_rows/group_transform_reduce/vec_transform_reduce); only group_transform_reduce has Dispatch target (cuda_group_spec_pnorm float)"
+    },
+    {
+      "id": "sparse_ops",
+      "label": "cudamatrix/sparse_ops",
+      "have_triton_macro": "HAVE_TRITON_SPARSE_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/sparse_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_sparse_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_sparse_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_sparse_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/sparse_ops.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_sparse_ops.py",
+      "icv_scope": "7 kernels (copy_from_smat/copy_from_smat_trans/add_smat/add_smat_trans/trace_mat_smat/trace_mat_smat_trans/select_rows); all 7 have Dispatch target (float path only)"
+    },
+    {
+      "id": "indexed_ops",
+      "label": "cudamatrix/indexed_ops",
+      "have_triton_macro": "HAVE_TRITON_INDEXED_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/indexed_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_indexed_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_indexed_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_indexed_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/indexed_ops.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_indexed_ops.py",
+      "icv_scope": "7 kernels (matrix_lookup/comp_obj_deriv/matrix_add_elements/matrix_add_indexed_values/matrix_add_to_elements/vector_copy_elements/sy_add_tr2); all 7 have Dispatch target (float path only). MatrixElement<float>* cast to const int32_t* (stride-3), Int32Pair* cast to const int32_t* (stride-2)."
+    },
+    {
+      "id": "compress",
+      "label": "cudamatrix/compress",
+      "have_triton_macro": "HAVE_TRITON_COMPRESS",
+      "jit_files": [
+        "kernels/cudamatrix/compress.py"
+      ],
+      "aot_script": "aot/nvidia/compile_compress.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_compress.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_compress.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/compress.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_compress.py",
+      "aot_alt_names": {
+        "compress_bounds_check_kernel": [
+          "triton_compress_bounds_check_int8",
+          "triton_compress_bounds_check_uint8",
+          "triton_compress_bounds_check_int16",
+          "triton_compress_bounds_check_uint16"
+        ],
+        "compress_no_bounds_check_kernel": [
+          "triton_compress_no_bounds_check_int8",
+          "triton_compress_no_bounds_check_uint8",
+          "triton_compress_no_bounds_check_int16",
+          "triton_compress_no_bounds_check_uint16"
+        ],
+        "uncompress_kernel": [
+          "triton_uncompress_int8",
+          "triton_uncompress_uint8",
+          "triton_uncompress_int16",
+          "triton_uncompress_uint16"
+        ]
+      },
+      "icv_scope": "4 JIT kernels → 13 typed C functions: compress_uint8_sign(1) + compress_bounds_check_{int8,uint8,int16,uint16}(4) + compress_no_bounds_check_{int8,uint8,int16,uint16}(4) + uncompress_{int8,uint8,int16,uint16}(4). Type exception: no _f32 suffix. Dispatch macro: HAVE_TRITON_COMPRESS. Grid: 2D tiled (BLOCK_R=8, BLOCK_C=32)."
+    },
+    {
+      "id": "grad_ops",
+      "label": "cudamatrix/grad_ops",
+      "have_triton_macro": "HAVE_TRITON_GRAD_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/grad_ops.py"
+      ],
+      "aot_script": "aot/nvidia/compile_grad_ops.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_grad_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_grad_ops.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/grad_ops.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_grad_ops.py",
+      "icv_scope": "2 JIT kernels → 2 C functions: triton_diff_group_pnorm_f32 + triton_diff_normalize_per_row_f32. Grid: 2D tiled (BLOCK_M=16, BLOCK_N=16) for diff_group_pnorm; 1D per-row for diff_normalize_per_row. Dispatch macro: HAVE_TRITON_GRAD_OPS. Both kernels f32 only."
+    },
+    {
+      "id": "batched_spectral",
+      "label": "cudafeat/batched_spectral",
+      "have_triton_macro": "HAVE_TRITON_BATCHED_SPECTRAL",
+      "jit_files": [
+        "kernels/cudafeat/batched_spectral.py"
+      ],
+      "aot_script": "aot/nvidia/compile_batched_spectral.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_spectral.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_spectral.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-spectral-cuda.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/batched_spectral.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_batched_spectral.py",
+      "aot_extra_params": {
+        "batched_power_spectrum_kernel_f32": [
+          "total_rows"
+        ],
+        "batched_dot_log_kernel_f32": [
+          "num_lanes"
+        ]
+      },
+      "aot_extra_params_notes": "Grid-dimension params added to AOT C interface for cuLaunchKernel; not present in JIT kernel signature. batched_power_spectrum uses total_rows for 1D grid; batched_dot_log uses num_lanes for 2D grid (max_chunk_frames × num_lanes).",
+      "aot_hidden_jit_params": {
+        "batched_extract_window_kernel_f32": [
+          "window_size_wlda"
+        ]
+      },
+      "aot_hidden_jit_params_notes": "window_size_wlda is a JIT param that always equals wlda; AOT C interface collapses both into a single wlda param (launcher passes wlda for both positions internally, see compile_batched_spectral.py launcher_extract_window).",
+      "icv_scope": "7 batched kernels (batched_power_spectrum/batched_update_stash/batched_dot_log/batched_apply_lifter_and_floor_energy/batched_mel_banks_compute/batched_process_window/batched_extract_window). LaneDesc flat int32 array. Dispatch macro: HAVE_TRITON_BATCHED_SPECTRAL. Dispatch file: cudafeat/feature-online-batched-spectral-cuda.cc."
+    },
+    {
+      "id": "batched_cmvn",
+      "label": "cudafeat/batched_cmvn",
+      "have_triton_macro": "HAVE_TRITON_BATCHED_CMVN",
+      "jit_files": [
+        "kernels/cudafeat/batched_cmvn.py"
+      ],
+      "aot_script": "aot/nvidia/compile_batched_cmvn.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_cmvn.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_cmvn.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-cmvn-cuda.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/batched_cmvn.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_batched_cmvn.py",
+      "icv_scope": "2 batched kernels (batched_compute_cmvn_stats_kernel_f32/batched_apply_cmvn_kernel_f32). LaneDesc flat int32 array (7 ints per lane). Ring-buffer coarsened stats. Dispatch macro: HAVE_TRITON_BATCHED_CMVN. Dispatch file: cudafeat/feature-online-batched-cmvn-cuda.cc. Constexpr baked: var_norm=True, mean_norm=True, BLOCK_FEAT=64."
+    },
+    {
+      "id": "batched_ivector",
+      "label": "cudafeat/batched_ivector",
+      "have_triton_macro": "HAVE_TRITON_BATCHED_IVECTOR",
+      "jit_files": [
+        "kernels/cudafeat/batched_ivector.py"
+      ],
+      "aot_script": "aot/nvidia/compile_batched_ivector.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_ivector.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_ivector.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-ivector-cuda.cc"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/batched_ivector.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_batched_ivector.py",
+      "icv_scope": "11 batched kernels (batched_square_matrix/batched_zero_invalid_posteriors/batched_splice_features/batched_shift_feats/batched_stash_feats/batched_update_linear_quadratic/batched_compute_linear_term/batched_convert_sp_to_dense/batched_sum_posteriors/batched_initialize_channels/batched_apply_and_update_stash). LaneDesc flat int32 array (7 ints per lane). triton_batched_compute_linear_term_f32 has no lanes_data parameter. Dispatch macro: HAVE_TRITON_BATCHED_IVECTOR. Dispatch file: cudafeat/feature-online-batched-ivector-cuda.cc. sp_to_dense uses 4224 bytes dynamic shared memory."
+    },
+    {
+      "id": "batched_nnet3",
+      "label": "cudadecoder/batched_nnet3",
+      "have_triton_macro": "HAVE_TRITON_BATCHED_NNET3",
+      "jit_files": [
+        "kernels/cudadecoder/batched_nnet3.py"
+      ],
+      "aot_script": "aot/nvidia/compile_batched_nnet3.py",
+      "generated_h": [
+        "generated/cudadecoder/triton_batched_nnet3.h"
+      ],
+      "generated_cc": [
+        "generated/cudadecoder/triton_batched_nnet3.cc"
+      ],
+      "dispatch_files": [
+        "cudadecoder/batched-static-nnet3.cc",
+        "cudadecoder/batched-static-nnet3-kernels.h",
+        "cudadecoder/Makefile"
+      ],
+      "test_unit": "../tests/kernel-test/kernel-test-script/operators/batched_nnet3.py",
+      "test_dispatch": "tests/dispatch-test/dispatch-test-script/test_dispatch_batched_nnet3.py",
+      "icv_scope": "3 batched context-switch kernels (build_batch_with_context/build_batch_with_context_context_flush/save_context_from_batch). Packed slot layout is 6 x int64 per batch slot: channel, context_frames, new_frames, features_ptr, ivector_ptr, reserved. Dispatch macro: HAVE_TRITON_BATCHED_NNET3. Dispatch file: cudadecoder/batched-static-nnet3.cc."
+    }
+  ]
+}

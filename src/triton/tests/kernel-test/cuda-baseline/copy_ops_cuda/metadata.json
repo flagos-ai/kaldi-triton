@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "module": "copy_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "copy_low_upp_small",
+      "op": "copy_low_upp",
+      "description": "copy lower triangle to upper triangle",
+      "params": {
+        "dim": 16,
+        "stride": 16,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_low_upp_large",
+      "op": "copy_low_upp",
+      "description": "copy lower triangle to upper triangle large",
+      "params": {
+        "dim": 33,
+        "stride": 33,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_upp_low_small",
+      "op": "copy_upp_low",
+      "description": "copy upper triangle to lower triangle",
+      "params": {
+        "dim": 16,
+        "stride": 16,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_upp_low_padded",
+      "op": "copy_upp_low",
+      "description": "copy upper triangle to lower triangle padded",
+      "params": {
+        "dim": 33,
+        "stride": 40,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_sp_small",
+      "op": "copy_from_sp",
+      "description": "unpack packed symmetric matrix",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "packed",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_sp_large",
+      "op": "copy_from_sp",
+      "description": "unpack packed symmetric matrix large",
+      "params": {
+        "dim": 64,
+        "stride": 80
+      },
+      "input_keys": [
+        "packed",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "take_lower_small",
+      "op": "take_lower",
+      "description": "pack lower triangle",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "x",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "take_upper_small",
+      "op": "take_upper",
+      "description": "pack upper triangle",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "x",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "take_mean_small",
+      "op": "take_mean",
+      "description": "pack symmetric mean",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "x",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_tp_small",
+      "op": "copy_from_tp",
+      "description": "unpack triangular-packed matrix",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "B",
+        "A"
+      ],
+      "output_key": "A",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_tp_trans_small",
+      "op": "copy_from_tp_trans",
+      "description": "unpack transposed triangular-packed matrix",
+      "params": {
+        "dim": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "B",
+        "A"
+      ],
+      "output_key": "A",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_rows_from_vec_small",
+      "op": "copy_rows_from_vec",
+      "description": "broadcast vector to matrix rows",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "stride": 16
+      },
+      "input_keys": [
+        "mat",
+        "vec"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_rows_from_vec_compat_large",
+      "op": "copy_rows_from_vec",
+      "description": "broadcast vector to matrix rows compat",
+      "params": {
+        "rows": 200,
+        "cols": 256,
+        "stride": 272
+      },
+      "input_keys": [
+        "mat",
+        "vec"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "set_zero_above_diag_rect",
+      "op": "set_zero_above_diag",
+      "description": "zero elements above diagonal rectangle",
+      "params": {
+        "rows": 8,
+        "cols": 5,
+        "stride": 8,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "set_zero_above_diag_padded",
+      "op": "set_zero_above_diag",
+      "description": "zero elements above diagonal padded",
+      "params": {
+        "rows": 33,
+        "cols": 17,
+        "stride": 24,
+        "preset": "signed"
+      },
+      "input_keys": [
+        "mat"
+      ],
+      "output_key": "mat",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_col_from_mat_fd_edge",
+      "op": "copy_col_from_mat_fd",
+      "description": "copy column into float32 vector",
+      "params": {
+        "rows": 64,
+        "cols": 32,
+        "col": 31,
+        "stride": 40,
+        "output_dtype": "float32"
+      },
+      "input_keys": [
+        "mat",
+        "v"
+      ],
+      "output_key": "v",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_col_from_mat_df_mid",
+      "op": "copy_col_from_mat_df",
+      "description": "copy column into float32 logical df vector",
+      "params": {
+        "rows": 64,
+        "cols": 32,
+        "col": 16,
+        "stride": 40,
+        "output_dtype": "float32"
+      },
+      "input_keys": [
+        "mat",
+        "v"
+      ],
+      "output_key": "v",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_col_from_mat_df_f64_edge",
+      "op": "copy_col_from_mat_df_f64",
+      "description": "copy column into float64 vector",
+      "params": {
+        "rows": 64,
+        "cols": 32,
+        "col": 0,
+        "stride": 40,
+        "output_dtype": "float64"
+      },
+      "input_keys": [
+        "mat",
+        "v"
+      ],
+      "output_key": "v",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_cols_padded",
+      "op": "copy_cols",
+      "description": "copy columns with padded strides",
+      "params": {
+        "rows": 19,
+        "src_cols": 23,
+        "dst_cols": 17,
+        "src_stride": 28,
+        "dst_stride": 24,
+        "reorder_mode": "dense"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_cols_sentinel_compat",
+      "op": "copy_cols",
+      "description": "copy columns with sentinel reorder",
+      "params": {
+        "rows": 50,
+        "src_cols": 40,
+        "dst_cols": 25,
+        "src_stride": 48,
+        "dst_stride": 32,
+        "reorder_mode": "sentinel_every_3"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_cols_sentinel_compat",
+      "op": "add_cols",
+      "description": "add columns with sentinel reorder",
+      "params": {
+        "rows": 50,
+        "src_cols": 40,
+        "dst_cols": 25,
+        "src_stride": 48,
+        "dst_stride": 32,
+        "reorder_mode": "sentinel_every_3"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_rows_padded",
+      "op": "copy_rows",
+      "description": "copy rows with padded strides",
+      "params": {
+        "src_rows": 17,
+        "cols": 19,
+        "dst_rows": 13,
+        "src_stride": 24,
+        "dst_stride": 20,
+        "reorder_mode": "dense"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_rows_sentinel_compat",
+      "op": "copy_rows",
+      "description": "copy rows with sentinel reorder",
+      "params": {
+        "src_rows": 50,
+        "cols": 40,
+        "dst_rows": 25,
+        "src_stride": 48,
+        "dst_stride": 48,
+        "reorder_mode": "sentinel_every_3"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_rows_sentinel_compat",
+      "op": "add_rows",
+      "description": "add rows with sentinel reorder",
+      "params": {
+        "src_rows": 50,
+        "cols": 40,
+        "dst_rows": 25,
+        "src_stride": 48,
+        "dst_stride": 48,
+        "alpha": 0.5,
+        "reorder_mode": "sentinel_every_4"
+      },
+      "input_keys": [
+        "src",
+        "dst",
+        "reorder"
+      ],
+      "output_key": "dst",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

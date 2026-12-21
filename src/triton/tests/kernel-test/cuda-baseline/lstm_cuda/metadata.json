@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "module": "lstm",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "forward_f32_basic",
+      "op": "forward",
+      "dtype": "float32",
+      "description": "forward float32 without dropout mask",
+      "rows": 5,
+      "cell_dim": 7,
+      "dropout_dim": 0,
+      "count": 3.5,
+      "input_stride": 35,
+      "params_stride": 7,
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "input_keys": [
+        "input",
+        "params"
+      ],
+      "expected_keys": [
+        "output"
+      ],
+      "out_stride": 14
+    },
+    {
+      "id": "forward_f32_dropout",
+      "op": "forward",
+      "dtype": "float32",
+      "description": "forward float32 with dropout mask",
+      "rows": 9,
+      "cell_dim": 17,
+      "dropout_dim": 3,
+      "count": 3.5,
+      "input_stride": 88,
+      "params_stride": 17,
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "input_keys": [
+        "input",
+        "params"
+      ],
+      "expected_keys": [
+        "output"
+      ],
+      "out_stride": 34
+    },
+    {
+      "id": "forward_f64_irregular",
+      "op": "forward",
+      "dtype": "float64",
+      "description": "forward float64 irregular cell_dim",
+      "rows": 3,
+      "cell_dim": 65,
+      "dropout_dim": 3,
+      "count": 3.5,
+      "input_stride": 330,
+      "params_stride": 72,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "input_keys": [
+        "input",
+        "params"
+      ],
+      "expected_keys": [
+        "output"
+      ],
+      "out_stride": 137
+    },
+    {
+      "id": "backward_f32_basic",
+      "op": "backward",
+      "dtype": "float32",
+      "description": "backward float32 without dropout mask",
+      "rows": 6,
+      "cell_dim": 11,
+      "dropout_dim": 0,
+      "count": 3.5,
+      "input_stride": 55,
+      "params_stride": 11,
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "input_keys": [
+        "input",
+        "params",
+        "output_deriv",
+        "deriv_sum_in",
+        "self_repair_config",
+        "input_deriv_seed",
+        "params_deriv_seed",
+        "value_sum_out_seed",
+        "deriv_sum_out_seed",
+        "self_repair_sum_out_seed"
+      ],
+      "expected_keys": [
+        "input_deriv",
+        "params_deriv",
+        "value_sum_out",
+        "deriv_sum_out",
+        "self_repair_sum_out"
+      ],
+      "output_deriv_stride": 22,
+      "deriv_sum_in_stride": 11,
+      "input_deriv_stride": 55,
+      "params_deriv_stride": 11,
+      "value_sum_out_stride": 11,
+      "deriv_sum_out_stride": 11,
+      "self_repair_sum_out_stride": 11
+    },
+    {
+      "id": "backward_f32_dropout",
+      "op": "backward",
+      "dtype": "float32",
+      "description": "backward float32 with dropout mask",
+      "rows": 7,
+      "cell_dim": 19,
+      "dropout_dim": 3,
+      "count": 3.5,
+      "input_stride": 98,
+      "params_stride": 19,
+      "atol": 0.0003,
+      "rtol": 0.0003,
+      "input_keys": [
+        "input",
+        "params",
+        "output_deriv",
+        "deriv_sum_in",
+        "self_repair_config",
+        "input_deriv_seed",
+        "params_deriv_seed",
+        "value_sum_out_seed",
+        "deriv_sum_out_seed",
+        "self_repair_sum_out_seed"
+      ],
+      "expected_keys": [
+        "input_deriv",
+        "params_deriv",
+        "value_sum_out",
+        "deriv_sum_out",
+        "self_repair_sum_out"
+      ],
+      "output_deriv_stride": 38,
+      "deriv_sum_in_stride": 19,
+      "input_deriv_stride": 98,
+      "params_deriv_stride": 19,
+      "value_sum_out_stride": 19,
+      "deriv_sum_out_stride": 19,
+      "self_repair_sum_out_stride": 19
+    },
+    {
+      "id": "backward_f64_irregular",
+      "op": "backward",
+      "dtype": "float64",
+      "description": "backward float64 irregular strides",
+      "rows": 5,
+      "cell_dim": 13,
+      "dropout_dim": 3,
+      "count": 3.5,
+      "input_stride": 69,
+      "params_stride": 16,
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "input_keys": [
+        "input",
+        "params",
+        "output_deriv",
+        "deriv_sum_in",
+        "self_repair_config",
+        "input_deriv_seed",
+        "params_deriv_seed",
+        "value_sum_out_seed",
+        "deriv_sum_out_seed",
+        "self_repair_sum_out_seed"
+      ],
+      "expected_keys": [
+        "input_deriv",
+        "params_deriv",
+        "value_sum_out",
+        "deriv_sum_out",
+        "self_repair_sum_out"
+      ],
+      "output_deriv_stride": 29,
+      "deriv_sum_in_stride": 17,
+      "input_deriv_stride": 71,
+      "params_deriv_stride": 18,
+      "value_sum_out_stride": 19,
+      "deriv_sum_out_stride": 19,
+      "self_repair_sum_out_stride": 15
+    }
+  ]
+}

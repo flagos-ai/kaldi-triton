@@ -1,0 +1,520 @@
+// AUTO-GENERATED -- DO NOT EDIT
+#pragma once
+
+#if defined(HAVE_CUDA) && HAVE_CUDA == 1 && !defined(__IS_HIP_COMPILE__)
+#  include <cuda.h>
+#else
+#  ifndef CUstream
+typedef void* CUstream;
+#  endif
+#endif
+#include <cstdint>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void triton_decoder_init_hashmap_init(void);
+void triton_decoder_init_hashmap(
+    void* d_hashmap_values,
+    int hashmap_ncols,
+    int max_nlanes,
+    int hashmap_capacity,
+    CUstream stream);
+
+void triton_decoder_initialize_initial_lane_init(void);
+void triton_decoder_initialize_initial_lane(
+    int32_t* lane_main_q_narcs_and_end,
+    int32_t* lane_main_q_requested,
+    int32_t* lane_aux_q_requested,
+    int32_t* lane_aux_q_end,
+    int32_t* lane_post_expand_aux_q_end,
+    int32_t* lane_main_q_n_extra_prev_tokens,
+    int32_t* lane_main_q_n_emitting_tokens,
+    int32_t* lane_main_q_local_offset,
+    int32_t* lane_main_q_global_offset,
+    int32_t* lane_min_int_cost,
+    int32_t* lane_int_beam,
+    int32_t* lane_int_cutoff,
+    int32_t* lane_prev_arg_min_int_cost,
+    int32_t* aux_q_state_and_cost,
+    int32_t* aux_q_info,
+    float default_beam,
+    int32_t init_state,
+    float init_cost,
+    CUstream stream);
+
+void triton_decoder_init_decoding_on_device_init(void);
+void triton_decoder_init_decoding_on_device(
+    int32_t* lane_counters_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int32_t* channel_counters_i32,
+    float* channel_counters_f32,
+    int channel_stride_i32,
+    int ch_prev_main_q_narcs_and_end_offset_i32,
+    int ch_prev_main_q_n_extra_prev_tokens_offset_i32,
+    int ch_prev_main_q_global_offset_i32,
+    int ch_prev_main_q_extra_prev_tokens_global_offset_i32,
+    int ch_prev_beam_offset_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_degrees_prefix_sum,
+    int32_t* main_q_arc_offsets,
+    int main_q_state_and_cost_ncols,
+    int main_q_degrees_prefix_sum_ncols,
+    int main_q_arc_offsets_ncols,
+    int init_ichannel,
+    int nlanes,
+    float default_beam,
+    int max_main_q_end,
+    CUstream stream);
+
+
+void triton_decoder_load_channels_state_in_lanes_init(void);
+void triton_decoder_load_channels_state_in_lanes(
+    int32_t* lane_counters_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_offset_i32,
+    int lane_main_q_global_offset_i32,
+    int lane_main_q_extra_prev_tokens_global_offset_i32,
+    int lane_int_beam_offset_i32,
+    int lane_adaptive_int_beam_with_validity_index_offset_i32,
+    int32_t* channel_counters_i32,
+    float* channel_counters_f32,
+    int channel_stride_i32,
+    int ch_prev_main_q_narcs_and_end_offset_i32,
+    int ch_prev_main_q_n_extra_prev_tokens_offset_i32,
+    int ch_prev_main_q_global_offset_i32,
+    int ch_prev_main_q_extra_prev_tokens_global_offset_i32,
+    int ch_prev_beam_offset_i32,
+    int adaptive_beam_static_segment,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_save_channels_state_from_lanes_init(void);
+void triton_decoder_save_channels_state_from_lanes(
+    int32_t* lane_counters_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_offset_i32,
+    int lane_main_q_global_offset_i32,
+    int lane_main_q_extra_prev_tokens_global_offset_i32,
+    int lane_int_beam_offset_i32,
+    int32_t* channel_counters_i32,
+    float* channel_counters_f32,
+    int channel_stride_i32,
+    int ch_prev_main_q_narcs_and_end_offset_i32,
+    int ch_prev_main_q_n_extra_prev_tokens_offset_i32,
+    int ch_prev_main_q_global_offset_i32,
+    int ch_prev_main_q_extra_prev_tokens_global_offset_i32,
+    int ch_prev_beam_offset_i32,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_compute_lane_offsets_init(void);
+void triton_decoder_compute_lane_offsets(
+    int32_t* d_lane_counters_i32,
+    int32_t* h_lane_counters_i32,
+    int lane_stride_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_n_emitting_tokens_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_offset_i32,
+    int lane_main_q_end_lane_offset_i32,
+    int lane_main_q_n_emitting_tokens_lane_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_lane_offset_i32,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_concatenate_lanes_data_init(void);
+void triton_decoder_concatenate_lanes_data(
+    int32_t* src_i32,
+    int32_t* concat_i32,
+    int32_t* lane_offsets,
+    int src_ncols,
+    int lane_offsets_stride_i32,
+    int nlanes,
+    int max_vec_size,
+    int elem_words,
+    CUstream stream);
+
+void triton_decoder_get_best_cost_step1_init(void);
+void triton_decoder_get_best_cost_step1(
+    int32_t* lane_counters_i32,
+    int32_t* channel_counters_i32,
+    int64_t* channel_counters_i64,
+    int32_t* main_q_state_and_cost_i32,
+    float* final_costs_f32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_n_within_lattice_beam_offset_i32,
+    int channel_stride_i32,
+    int ch_prev_main_q_narcs_and_end_offset_i32,
+    int ch_min_with_final_offset_i32,
+    int ch_min_without_final_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int final_costs_size,
+    float fst_zero,
+    int q_limit,
+    int nlanes,
+    bool use_final_probs,
+    CUstream stream);
+
+void triton_decoder_get_best_cost_step2_init(void);
+void triton_decoder_get_best_cost_step2(
+    int32_t* lane_counters_i32,
+    int32_t* channel_counters_i32,
+    int64_t* channel_counters_i64,
+    int32_t* main_q_state_and_cost_i32,
+    float* final_costs_f32,
+    int32_t* final_tokens_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_min_int_cost_and_arg_offset_i32,
+    int lane_n_within_lattice_beam_offset_i32,
+    int lane_has_reached_final_offset_i32,
+    int channel_stride_i32,
+    int ch_prev_main_q_narcs_and_end_offset_i32,
+    int ch_prev_main_q_global_offset_i32,
+    int ch_min_with_final_offset_i32,
+    int ch_min_without_final_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int final_tokens_ncols,
+    int final_costs_size,
+    float lattice_beam,
+    float fst_zero,
+    int q_limit,
+    int nlanes,
+    bool use_final_probs,
+    CUstream stream);
+
+void triton_decoder_get_best_cost_step3_init(void);
+void triton_decoder_get_best_cost_step3(
+    int32_t* d_lane_counters_i32,
+    int32_t* h_lane_counters_i32,
+    int lane_stride_i32,
+    int lane_min_int_cost_and_arg_offset_i32,
+    int lane_n_within_lattice_beam_offset_i32,
+    int lane_has_reached_final_offset_i32,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_compute_costs_histogram_init(void);
+void triton_decoder_compute_costs_histogram(
+    int32_t* lane_counters_i32,
+    uint8_t* lane_counters_u8,
+    int32_t* channel_main_q_state_and_cost_i32,
+    int32_t* aux_q_state_and_cost_i32,
+    int32_t* histograms_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_post_expand_aux_q_end_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_compute_max_active_offset_bytes,
+    int lane_min_histo_cost_offset_i32,
+    int lane_max_histo_cost_offset_i32,
+    int lane_histo_bin_width_offset_i32,
+    int channel_main_q_state_and_cost_ncols,
+    int aux_q_state_and_cost_ncols,
+    int histograms_ncols,
+    int max_active,
+    int q_limit,
+    int nlanes,
+    bool use_aux_q,
+    CUstream stream);
+
+void triton_decoder_update_beam_using_histogram_init(void);
+void triton_decoder_update_beam_using_histogram(
+    int32_t* lane_counters_i32,
+    uint8_t* lane_counters_u8,
+    int32_t* histograms_i32,
+    int lane_stride_i32,
+    int lane_compute_max_active_offset_bytes,
+    int lane_int_beam_offset_i32,
+    int lane_adaptive_int_beam_with_validity_index_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_min_int_cost_offset_i32,
+    int lane_min_histo_cost_offset_i32,
+    int lane_histo_bin_width_offset_i32,
+    int histograms_ncols,
+    int max_active,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_reset_for_frame_and_estimate_cutoff_init(void);
+void triton_decoder_reset_for_frame_and_estimate_cutoff(
+    int32_t* lane_counters_i32,
+    uint8_t* lane_counters_u8,
+    int32_t* channel_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    float* arc_weights_f32,
+    int32_t* arc_pdf_ilabels,
+    int32_t* arc_e_offsets,
+    float* loglikes_f32,
+    int32_t* histograms_i32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_requested_offset_i32,
+    int lane_aux_q_requested_offset_i32,
+    int lane_main_q_local_offset_i32,
+    int lane_q_overflow_offset_i32,
+    int lane_min_int_cost_offset_i32,
+    int lane_int_relative_cost_offset_i32,
+    int lane_int_beam_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_prev_arg_min_int_cost_offset_i32,
+    int lane_compute_max_active_offset_bytes,
+    int channel_stride_i32,
+    int ch_min_with_final_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int histograms_ncols,
+    int arc_offsets_size,
+    int arc_weights_size,
+    int pdf_ids_size,
+    int loglikes_ncols,
+    float default_beam,
+    float recover_rate,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_post_expand_init(void);
+void triton_decoder_post_expand(
+    int32_t* d_lane_counters_i32,
+    int32_t* h_lane_counters_i32,
+    int lane_stride_i32,
+    int lane_post_expand_aux_q_end_offset_i32,
+    int lane_q_overflow_offset_i32,
+    int lane_aux_q_end_offset_i32,
+    int lane_aux_q_requested_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_requested_offset_i32,
+    int lane_main_q_global_offset_i32,
+    int lane_main_q_extra_prev_tokens_global_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_offset_i32,
+    int lane_main_q_local_offset_i32,
+    int lane_min_int_cost_offset_i32,
+    int lane_int_beam_offset_i32,
+    int lane_adaptive_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_min_histo_cost_offset_i32,
+    int lane_max_histo_cost_offset_i32,
+    int lane_histo_bin_width_offset_i32,
+    int adaptive_static_segment,
+    int nlanes,
+    bool is_emitting,
+    CUstream stream);
+
+void triton_decoder_post_contract_and_preprocess_init(void);
+void triton_decoder_post_contract_and_preprocess(
+    int32_t* d_lane_counters_i32,
+    int32_t* h_lane_counters_i32,
+    int lane_stride_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_q_overflow_offset_i32,
+    int lane_main_q_n_emitting_tokens_offset_i32,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_nonemitting_preprocess_and_contract_init(void);
+void triton_decoder_nonemitting_preprocess_and_contract(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_degrees_prefix_sum,
+    int32_t* main_q_arc_offsets,
+    float* main_q_acoustic_f32,
+    int32_t* main_q_info_i32,
+    int32_t* aux_q_state_and_cost_i32,
+    int32_t* aux_q_info_i32,
+    int32_t* arc_ne_offsets,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_post_expand_aux_q_end_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_main_q_requested_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_q_overflow_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int degrees_prefix_ncols,
+    int main_q_arc_offsets_ncols,
+    int main_q_acoustic_ncols,
+    int main_q_info_ncols,
+    int aux_q_state_and_cost_ncols,
+    int aux_q_info_ncols,
+    int arc_offsets_size,
+    int main_q_capacity,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_expand_arcs_init(void);
+void triton_decoder_expand_arcs(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_degrees_prefix_sum,
+    int32_t* main_q_arc_offsets,
+    int32_t* aux_q_state_and_cost_i32,
+    int32_t* aux_q_info_i32,
+    int32_t* arc_nextstates,
+    float* arc_weights_f32,
+    int32_t* arc_pdf_ilabels,
+    float* loglikes_f32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_local_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_aux_q_requested_offset_i32,
+    int lane_aux_q_end_offset_i32,
+    int lane_q_overflow_offset_i32,
+    int lane_min_int_cost_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_main_q_global_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int degrees_prefix_ncols,
+    int main_q_arc_offsets_ncols,
+    int aux_q_state_and_cost_ncols,
+    int aux_q_info_ncols,
+    int arc_nextstates_size,
+    int arc_weights_size,
+    int pdf_ids_size,
+    int loglikes_ncols,
+    int aux_q_capacity,
+    int q_limit,
+    int nlanes,
+    bool is_emitting,
+    CUstream stream);
+
+void triton_decoder_fill_hashmap_with_main_q_init(void);
+void triton_decoder_fill_hashmap_with_main_q(
+    int32_t* lane_counters_i32,
+    int32_t* channel_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_state_hash_idx,
+    int32_t* main_q_local_idx,
+    void* hashmap_values,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_min_int_cost_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_prev_arg_min_int_cost_offset_i32,
+    int lane_main_q_global_offset_i32,
+    int channel_stride_i32,
+    int ch_min_without_final_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int main_q_state_hash_idx_ncols,
+    int local_idx_ncols,
+    int hashmap_ncols,
+    int hashmap_capacity,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_emitting_preprocess_step1_init(void);
+void triton_decoder_emitting_preprocess_step1(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_arc_offsets,
+    int32_t* main_q_degrees_prefix_sum,
+    int32_t* main_q_extra_prev_tokens_prefix_sum,
+    int32_t* main_q_block_sums_prefix_sum_i32,
+    int32_t* main_q_state_hash_idx,
+    void* hashmap_values,
+    int32_t* arc_e_offsets,
+    float* final_costs_f32,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_int_cutoff_offset_i32,
+    int lane_int_relative_cost_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int main_q_arc_offsets_ncols,
+    int degrees_prefix_ncols,
+    int extra_prefix_ncols,
+    int block_sums_ncols,
+    int state_hash_ncols,
+    int hashmap_ncols,
+    int arc_offsets_size,
+    int final_costs_size,
+    float fst_zero,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_emitting_preprocess_step2_init(void);
+void triton_decoder_emitting_preprocess_step2(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_block_sums_prefix_sum_i32,
+    int lane_stride_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_main_q_n_extra_prev_tokens_offset_i32,
+    int block_sums_ncols,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_emitting_preprocess_step3_init(void);
+void triton_decoder_emitting_preprocess_step3(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_degrees_prefix_sum,
+    int32_t* main_q_extra_prev_tokens_prefix_sum,
+    int32_t* main_q_block_sums_prefix_sum_i32,
+    int32_t* main_q_state_hash_idx,
+    void* hashmap_values,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int degrees_prefix_ncols,
+    int extra_prefix_ncols,
+    int block_sums_ncols,
+    int state_hash_ncols,
+    int hashmap_ncols,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_emitting_preprocess_step4_init(void);
+void triton_decoder_emitting_preprocess_step4(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_state_and_cost_i32,
+    int32_t* main_q_info_i32,
+    float* main_q_acoustic_f32,
+    int32_t* main_q_extra_prev_tokens_i32,
+    float* main_q_extra_and_acoustic_f32,
+    int32_t* main_q_local_idx,
+    int32_t* main_q_state_hash_idx,
+    void* hashmap_values,
+    int lane_stride_i32,
+    int lane_channel_to_compute_offset_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int lane_extra_global_offset_i32,
+    int main_q_state_and_cost_ncols,
+    int main_q_info_ncols,
+    int main_q_acoustic_ncols,
+    int extra_prev_tokens_ncols,
+    int extra_acoustic_ncols,
+    int local_idx_ncols,
+    int state_hash_ncols,
+    int hashmap_ncols,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+void triton_decoder_clear_hashmap_init(void);
+void triton_decoder_clear_hashmap(
+    int32_t* lane_counters_i32,
+    int32_t* main_q_state_hash_idx,
+    void* hashmap_values,
+    int lane_stride_i32,
+    int lane_main_q_narcs_and_end_offset_i32,
+    int main_q_state_hash_idx_ncols,
+    int hashmap_ncols,
+    int q_limit,
+    int nlanes,
+    CUstream stream);
+
+#ifdef __cplusplus
+}
+#endif
+

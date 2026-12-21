@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "module": "mat_copy_ext",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "copy_from_mat_padded",
+      "op": "copy_from_mat",
+      "description": "copy between differently-strided matrices",
+      "params": {
+        "rows": 17,
+        "cols": 23,
+        "dst_stride": 32,
+        "src_stride": 28
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_mat_transposed",
+      "op": "copy_from_mat_trans",
+      "description": "transpose copy with padded strides",
+      "params": {
+        "src_rows": 13,
+        "src_cols": 19,
+        "dst_stride": 24,
+        "src_stride": 21
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_trans",
+      "op": "add_mat_trans",
+      "description": "add transposed matrix with alpha",
+      "params": {
+        "rows": 15,
+        "cols": 11,
+        "dst_stride": 20,
+        "src_stride": 18,
+        "alpha": 0.75
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_2x2_8x8",
+      "op": "add_mat_blocks",
+      "description": "add blocks 2x2 on 8x8 dst",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "dst_stride": 8,
+        "src_stride": 16,
+        "num_row_blocks": 2,
+        "num_col_blocks": 2,
+        "alpha": 1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_3x2_4x6",
+      "op": "add_mat_blocks",
+      "description": "add blocks 3x2 on 4x6 dst",
+      "params": {
+        "rows": 4,
+        "cols": 6,
+        "dst_stride": 6,
+        "src_stride": 12,
+        "num_row_blocks": 3,
+        "num_col_blocks": 2,
+        "alpha": 0.5
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_1x1_16x16",
+      "op": "add_mat_blocks",
+      "description": "add blocks 1x1 identity",
+      "params": {
+        "rows": 16,
+        "cols": 16,
+        "dst_stride": 16,
+        "src_stride": 16,
+        "num_row_blocks": 1,
+        "num_col_blocks": 1,
+        "alpha": 2.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_2x3_8x8",
+      "op": "add_mat_blocks",
+      "description": "add blocks 2x3 negative alpha",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "dst_stride": 8,
+        "src_stride": 24,
+        "num_row_blocks": 2,
+        "num_col_blocks": 3,
+        "alpha": -1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_2x2_7x11",
+      "op": "add_mat_blocks",
+      "description": "add blocks 2x2 non power-of-2",
+      "params": {
+        "rows": 7,
+        "cols": 11,
+        "dst_stride": 11,
+        "src_stride": 22,
+        "num_row_blocks": 2,
+        "num_col_blocks": 2,
+        "alpha": 1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_trans_2x2_4x4",
+      "op": "add_mat_blocks_trans",
+      "description": "add blocks transposed 2x2 on 4x4 dst",
+      "params": {
+        "rows": 4,
+        "cols": 4,
+        "dst_stride": 4,
+        "src_stride": 8,
+        "num_row_blocks": 2,
+        "num_col_blocks": 2,
+        "alpha": 1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_trans_1x1_8x8",
+      "op": "add_mat_blocks_trans",
+      "description": "add blocks transposed 1x1 on 8x8 dst",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "dst_stride": 8,
+        "src_stride": 8,
+        "num_row_blocks": 1,
+        "num_col_blocks": 1,
+        "alpha": 1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_trans_2x1_4x6",
+      "op": "add_mat_blocks_trans",
+      "description": "add blocks transposed 2x1 alpha=2",
+      "params": {
+        "rows": 4,
+        "cols": 6,
+        "dst_stride": 6,
+        "src_stride": 12,
+        "num_row_blocks": 2,
+        "num_col_blocks": 1,
+        "alpha": 2.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_trans_1x2_6x4",
+      "op": "add_mat_blocks_trans",
+      "description": "add blocks transposed 1x2 negative alpha",
+      "params": {
+        "rows": 6,
+        "cols": 4,
+        "dst_stride": 4,
+        "src_stride": 4,
+        "num_row_blocks": 1,
+        "num_col_blocks": 2,
+        "alpha": -0.5
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_blocks_trans_1x1_5x7",
+      "op": "add_mat_blocks_trans",
+      "description": "add blocks transposed 1x1 non power-of-2",
+      "params": {
+        "rows": 5,
+        "cols": 7,
+        "dst_stride": 7,
+        "src_stride": 7,
+        "num_row_blocks": 1,
+        "num_col_blocks": 1,
+        "alpha": 1.0
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_mat_repeated",
+      "op": "add_mat_repeated",
+      "description": "add repeated source tiles",
+      "params": {
+        "dst_rows": 18,
+        "dst_cols": 14,
+        "dst_stride": 20,
+        "src_rows": 5,
+        "src_cols": 4,
+        "src_stride": 6,
+        "alpha": 1.25
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "mat_copy_range_clamped",
+      "op": "mat_copy_range_clamped",
+      "description": "clamped row-range copy",
+      "params": {
+        "row_start": -2,
+        "row_end": 7,
+        "num_cols": 10,
+        "dst_stride": 12,
+        "src_stride": 13,
+        "clamp_low": 0,
+        "clamp_high": 6
+      },
+      "input_keys": [
+        "dst",
+        "src"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

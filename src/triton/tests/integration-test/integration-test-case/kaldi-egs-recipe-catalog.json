@@ -1,0 +1,1763 @@
+{
+  "generated_from": "egs",
+  "total_recipes": 126,
+  "recipes": [
+    {
+      "name": "egs/aidatatang_200zh/s5",
+      "recipe": "aidatatang_200zh",
+      "variant": "s5",
+      "recipe_path": "egs/aidatatang_200zh/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/aishell/s5",
+      "recipe": "aishell",
+      "variant": "s5",
+      "recipe_path": "egs/aishell/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/aishell/v1",
+      "recipe": "aishell",
+      "variant": "v1",
+      "recipe_path": "egs/aishell/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/aishell2/s5",
+      "recipe": "aishell2",
+      "variant": "s5",
+      "recipe_path": "egs/aishell2/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/ami/s5b",
+      "recipe": "ami",
+      "variant": "s5b",
+      "recipe_path": "egs/ami/s5b",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/ami/s5c",
+      "recipe": "ami",
+      "variant": "s5c",
+      "recipe_path": "egs/ami/s5c",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/an4/s5",
+      "recipe": "an4",
+      "variant": "s5",
+      "recipe_path": "egs/an4/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/aspire/s5",
+      "recipe": "aspire",
+      "variant": "s5",
+      "recipe_path": "egs/aspire/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/aurora4/s5",
+      "recipe": "aurora4",
+      "variant": "s5",
+      "recipe_path": "egs/aurora4/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/bn_music_speech/v1",
+      "recipe": "bn_music_speech",
+      "variant": "v1",
+      "recipe_path": "egs/bn_music_speech/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/callhome_diarization/v1",
+      "recipe": "callhome_diarization",
+      "variant": "v1",
+      "recipe_path": "egs/callhome_diarization/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/callhome_diarization/v2",
+      "recipe": "callhome_diarization",
+      "variant": "v2",
+      "recipe_path": "egs/callhome_diarization/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/callhome_egyptian/s5",
+      "recipe": "callhome_egyptian",
+      "variant": "s5",
+      "recipe_path": "egs/callhome_egyptian/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/casia_hwdb/v1",
+      "recipe": "casia_hwdb",
+      "variant": "v1",
+      "recipe_path": "egs/casia_hwdb/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime1/s5",
+      "recipe": "chime1",
+      "variant": "s5",
+      "recipe_path": "egs/chime1/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/chime2/s5",
+      "recipe": "chime2",
+      "variant": "s5",
+      "recipe_path": "egs/chime2/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime3/s5",
+      "recipe": "chime3",
+      "variant": "s5",
+      "recipe_path": "egs/chime3/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime4/s5_1ch",
+      "recipe": "chime4",
+      "variant": "s5_1ch",
+      "recipe_path": "egs/chime4/s5_1ch",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime4/s5_2ch",
+      "recipe": "chime4",
+      "variant": "s5_2ch",
+      "recipe_path": "egs/chime4/s5_2ch",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime4/s5_6ch",
+      "recipe": "chime4",
+      "variant": "s5_6ch",
+      "recipe_path": "egs/chime4/s5_6ch",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime5/s5",
+      "recipe": "chime5",
+      "variant": "s5",
+      "recipe_path": "egs/chime5/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime5/s5b",
+      "recipe": "chime5",
+      "variant": "s5b",
+      "recipe_path": "egs/chime5/s5b",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime6/s5_track1",
+      "recipe": "chime6",
+      "variant": "s5_track1",
+      "recipe_path": "egs/chime6/s5_track1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime6/s5_track2",
+      "recipe": "chime6",
+      "variant": "s5_track2",
+      "recipe_path": "egs/chime6/s5_track2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime6/s5b_track1",
+      "recipe": "chime6",
+      "variant": "s5b_track1",
+      "recipe_path": "egs/chime6/s5b_track1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime6/s5b_track2",
+      "recipe": "chime6",
+      "variant": "s5b_track2",
+      "recipe_path": "egs/chime6/s5b_track2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/chime6/s5c_track2",
+      "recipe": "chime6",
+      "variant": "s5c_track2",
+      "recipe_path": "egs/chime6/s5c_track2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/cifar/v1",
+      "recipe": "cifar",
+      "variant": "v1",
+      "recipe_path": "egs/cifar/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/cl_english/v1",
+      "recipe": "cl_english",
+      "variant": "v1",
+      "recipe_path": "egs/cl_english/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/cmu_cslu_kids/s5",
+      "recipe": "cmu_cslu_kids",
+      "variant": "s5",
+      "recipe_path": "egs/cmu_cslu_kids/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/cnceleb/v1",
+      "recipe": "cnceleb",
+      "variant": "v1",
+      "recipe_path": "egs/cnceleb/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/cnceleb/v2",
+      "recipe": "cnceleb",
+      "variant": "v2",
+      "recipe_path": "egs/cnceleb/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/commonvoice/s5",
+      "recipe": "commonvoice",
+      "variant": "s5",
+      "recipe_path": "egs/commonvoice/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/csj/s5",
+      "recipe": "csj",
+      "variant": "s5",
+      "recipe_path": "egs/csj/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/dihard_2018/v1",
+      "recipe": "dihard_2018",
+      "variant": "v1",
+      "recipe_path": "egs/dihard_2018/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/dihard_2018/v2",
+      "recipe": "dihard_2018",
+      "variant": "v2",
+      "recipe_path": "egs/dihard_2018/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/fame/s5",
+      "recipe": "fame",
+      "variant": "s5",
+      "recipe_path": "egs/fame/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/fame/v1",
+      "recipe": "fame",
+      "variant": "v1",
+      "recipe_path": "egs/fame/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/fame/v2",
+      "recipe": "fame",
+      "variant": "v2",
+      "recipe_path": "egs/fame/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/farsdat/s5",
+      "recipe": "farsdat",
+      "variant": "s5",
+      "recipe_path": "egs/farsdat/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/fisher_callhome_spanish/s5",
+      "recipe": "fisher_callhome_spanish",
+      "variant": "s5",
+      "recipe_path": "egs/fisher_callhome_spanish/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/fisher_english/s5",
+      "recipe": "fisher_english",
+      "variant": "s5",
+      "recipe_path": "egs/fisher_english/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/fisher_swbd/s5",
+      "recipe": "fisher_swbd",
+      "variant": "s5",
+      "recipe_path": "egs/fisher_swbd/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/formosa/s5",
+      "recipe": "formosa",
+      "variant": "s5",
+      "recipe_path": "egs/formosa/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gale_arabic/s5",
+      "recipe": "gale_arabic",
+      "variant": "s5",
+      "recipe_path": "egs/gale_arabic/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gale_arabic/s5b",
+      "recipe": "gale_arabic",
+      "variant": "s5b",
+      "recipe_path": "egs/gale_arabic/s5b",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gale_arabic/s5c",
+      "recipe": "gale_arabic",
+      "variant": "s5c",
+      "recipe_path": "egs/gale_arabic/s5c",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gale_arabic/s5d",
+      "recipe": "gale_arabic",
+      "variant": "s5d",
+      "recipe_path": "egs/gale_arabic/s5d",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gale_mandarin/s5",
+      "recipe": "gale_mandarin",
+      "variant": "s5",
+      "recipe_path": "egs/gale_mandarin/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gigaspeech/s5",
+      "recipe": "gigaspeech",
+      "variant": "s5",
+      "recipe_path": "egs/gigaspeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gop_speechocean762/s5",
+      "recipe": "gop_speechocean762",
+      "variant": "s5",
+      "recipe_path": "egs/gop_speechocean762/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/gp/s1",
+      "recipe": "gp",
+      "variant": "s1",
+      "recipe_path": "egs/gp/s1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": false,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/gp/s5",
+      "recipe": "gp",
+      "variant": "s5",
+      "recipe_path": "egs/gp/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/heroico/s5",
+      "recipe": "heroico",
+      "variant": "s5",
+      "recipe_path": "egs/heroico/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/hi_mia/v1",
+      "recipe": "hi_mia",
+      "variant": "v1",
+      "recipe_path": "egs/hi_mia/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/hkust/s5",
+      "recipe": "hkust",
+      "variant": "s5",
+      "recipe_path": "egs/hkust/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/hub4_english/s5",
+      "recipe": "hub4_english",
+      "variant": "s5",
+      "recipe_path": "egs/hub4_english/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/hub4_spanish/s5",
+      "recipe": "hub4_spanish",
+      "variant": "s5",
+      "recipe_path": "egs/hub4_spanish/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/iam/v1",
+      "recipe": "iam",
+      "variant": "v1",
+      "recipe_path": "egs/iam/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/iban/s5",
+      "recipe": "iban",
+      "variant": "s5",
+      "recipe_path": "egs/iban/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/icsi/s5",
+      "recipe": "icsi",
+      "variant": "s5",
+      "recipe_path": "egs/icsi/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/ifnenit/v1",
+      "recipe": "ifnenit",
+      "variant": "v1",
+      "recipe_path": "egs/ifnenit/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/libri_css/s5_css",
+      "recipe": "libri_css",
+      "variant": "s5_css",
+      "recipe_path": "egs/libri_css/s5_css",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/libri_css/s5_mono",
+      "recipe": "libri_css",
+      "variant": "s5_mono",
+      "recipe_path": "egs/libri_css/s5_mono",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/librispeech/s5",
+      "recipe": "librispeech",
+      "variant": "s5",
+      "recipe_path": "egs/librispeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/lre/v1",
+      "recipe": "lre",
+      "variant": "v1",
+      "recipe_path": "egs/lre/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/lre07/v1",
+      "recipe": "lre07",
+      "variant": "v1",
+      "recipe_path": "egs/lre07/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/lre07/v2",
+      "recipe": "lre07",
+      "variant": "v2",
+      "recipe_path": "egs/lre07/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/madcat_ar/v1",
+      "recipe": "madcat_ar",
+      "variant": "v1",
+      "recipe_path": "egs/madcat_ar/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/madcat_zh/v1",
+      "recipe": "madcat_zh",
+      "variant": "v1",
+      "recipe_path": "egs/madcat_zh/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/malach/s5",
+      "recipe": "malach",
+      "variant": "s5",
+      "recipe_path": "egs/malach/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/mandarin_bn_bc/s5",
+      "recipe": "mandarin_bn_bc",
+      "variant": "s5",
+      "recipe_path": "egs/mandarin_bn_bc/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/material/s5",
+      "recipe": "material",
+      "variant": "s5",
+      "recipe_path": "egs/material/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/mgb2_arabic/s5",
+      "recipe": "mgb2_arabic",
+      "variant": "s5",
+      "recipe_path": "egs/mgb2_arabic/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/mgb5/s5",
+      "recipe": "mgb5",
+      "variant": "s5",
+      "recipe_path": "egs/mgb5/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/mini_librispeech/s5",
+      "recipe": "mini_librispeech",
+      "variant": "s5",
+      "recipe_path": "egs/mini_librispeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/mobvoi/v1",
+      "recipe": "mobvoi",
+      "variant": "v1",
+      "recipe_path": "egs/mobvoi/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/mobvoihotwords/v1",
+      "recipe": "mobvoihotwords",
+      "variant": "v1",
+      "recipe_path": "egs/mobvoihotwords/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/multi_cn/s5",
+      "recipe": "multi_cn",
+      "variant": "s5",
+      "recipe_path": "egs/multi_cn/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/multi_en/s5",
+      "recipe": "multi_en",
+      "variant": "s5",
+      "recipe_path": "egs/multi_en/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/nsc/s5",
+      "recipe": "nsc",
+      "variant": "s5",
+      "recipe_path": "egs/nsc/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/opensat20/s5",
+      "recipe": "opensat20",
+      "variant": "s5",
+      "recipe_path": "egs/opensat20/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/ptb/s5",
+      "recipe": "ptb",
+      "variant": "s5",
+      "recipe_path": "egs/ptb/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/reverb/s5",
+      "recipe": "reverb",
+      "variant": "s5",
+      "recipe_path": "egs/reverb/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/rm/s5",
+      "recipe": "rm",
+      "variant": "s5",
+      "recipe_path": "egs/rm/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sad_rats/s5",
+      "recipe": "sad_rats",
+      "variant": "s5",
+      "recipe_path": "egs/sad_rats/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sitw/v1",
+      "recipe": "sitw",
+      "variant": "v1",
+      "recipe_path": "egs/sitw/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sitw/v2",
+      "recipe": "sitw",
+      "variant": "v2",
+      "recipe_path": "egs/sitw/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/snips/v1",
+      "recipe": "snips",
+      "variant": "v1",
+      "recipe_path": "egs/snips/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/spanish_dimex100/s5",
+      "recipe": "spanish_dimex100",
+      "variant": "s5",
+      "recipe_path": "egs/spanish_dimex100/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/spgispeech/s5",
+      "recipe": "spgispeech",
+      "variant": "s5",
+      "recipe_path": "egs/spgispeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/sprakbanken/s5",
+      "recipe": "sprakbanken",
+      "variant": "s5",
+      "recipe_path": "egs/sprakbanken/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/sprakbanken_swe/s5",
+      "recipe": "sprakbanken_swe",
+      "variant": "s5",
+      "recipe_path": "egs/sprakbanken_swe/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/sre08/v1",
+      "recipe": "sre08",
+      "variant": "v1",
+      "recipe_path": "egs/sre08/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sre10/v1",
+      "recipe": "sre10",
+      "variant": "v1",
+      "recipe_path": "egs/sre10/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sre10/v2",
+      "recipe": "sre10",
+      "variant": "v2",
+      "recipe_path": "egs/sre10/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sre16/v1",
+      "recipe": "sre16",
+      "variant": "v1",
+      "recipe_path": "egs/sre16/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/sre16/v2",
+      "recipe": "sre16",
+      "variant": "v2",
+      "recipe_path": "egs/sre16/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/svhn/v1",
+      "recipe": "svhn",
+      "variant": "v1",
+      "recipe_path": "egs/svhn/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/swahili/s5",
+      "recipe": "swahili",
+      "variant": "s5",
+      "recipe_path": "egs/swahili/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/swbd/s5",
+      "recipe": "swbd",
+      "variant": "s5",
+      "recipe_path": "egs/swbd/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/swbd/s5b",
+      "recipe": "swbd",
+      "variant": "s5b",
+      "recipe_path": "egs/swbd/s5b",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/swbd/s5c",
+      "recipe": "swbd",
+      "variant": "s5c",
+      "recipe_path": "egs/swbd/s5c",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/tedlium/s5",
+      "recipe": "tedlium",
+      "variant": "s5",
+      "recipe_path": "egs/tedlium/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/tedlium/s5_r2",
+      "recipe": "tedlium",
+      "variant": "s5_r2",
+      "recipe_path": "egs/tedlium/s5_r2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/tedlium/s5_r2_wsj",
+      "recipe": "tedlium",
+      "variant": "s5_r2_wsj",
+      "recipe_path": "egs/tedlium/s5_r2_wsj",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/tedlium/s5_r3",
+      "recipe": "tedlium",
+      "variant": "s5_r3",
+      "recipe_path": "egs/tedlium/s5_r3",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/thchs30/s5",
+      "recipe": "thchs30",
+      "variant": "s5",
+      "recipe_path": "egs/thchs30/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/tidigits/s5",
+      "recipe": "tidigits",
+      "variant": "s5",
+      "recipe_path": "egs/tidigits/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/timit/s5",
+      "recipe": "timit",
+      "variant": "s5",
+      "recipe_path": "egs/timit/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/tunisian_msa/s5",
+      "recipe": "tunisian_msa",
+      "variant": "s5",
+      "recipe_path": "egs/tunisian_msa/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/uw3/v1",
+      "recipe": "uw3",
+      "variant": "v1",
+      "recipe_path": "egs/uw3/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/voxceleb/v1",
+      "recipe": "voxceleb",
+      "variant": "v1",
+      "recipe_path": "egs/voxceleb/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/voxceleb/v2",
+      "recipe": "voxceleb",
+      "variant": "v2",
+      "recipe_path": "egs/voxceleb/v2",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/voxforge/online_demo",
+      "recipe": "voxforge",
+      "variant": "online_demo",
+      "recipe_path": "egs/voxforge/online_demo",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": false,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/voxforge/s5",
+      "recipe": "voxforge",
+      "variant": "s5",
+      "recipe_path": "egs/voxforge/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/vystadial_cz/s5",
+      "recipe": "vystadial_cz",
+      "variant": "s5",
+      "recipe_path": "egs/vystadial_cz/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/vystadial_cz/s5b",
+      "recipe": "vystadial_cz",
+      "variant": "s5b",
+      "recipe_path": "egs/vystadial_cz/s5b",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": false,
+      "tags": []
+    },
+    {
+      "name": "egs/vystadial_en/s5",
+      "recipe": "vystadial_en",
+      "variant": "s5",
+      "recipe_path": "egs/vystadial_en/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/wenetspeech/s5",
+      "recipe": "wenetspeech",
+      "variant": "s5",
+      "recipe_path": "egs/wenetspeech/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/wsj/s5",
+      "recipe": "wsj",
+      "variant": "s5",
+      "recipe_path": "egs/wsj/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/xbmu_amdo31/s5",
+      "recipe": "xbmu_amdo31",
+      "variant": "s5",
+      "recipe_path": "egs/xbmu_amdo31/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/yesno/s5",
+      "recipe": "yesno",
+      "variant": "s5",
+      "recipe_path": "egs/yesno/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": false,
+      "public_candidate": true,
+      "local_corpus_candidate": false,
+      "tags": [
+        "public"
+      ]
+    },
+    {
+      "name": "egs/yomdle_fa/v1",
+      "recipe": "yomdle_fa",
+      "variant": "v1",
+      "recipe_path": "egs/yomdle_fa/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/yomdle_zh/v1",
+      "recipe": "yomdle_zh",
+      "variant": "v1",
+      "recipe_path": "egs/yomdle_zh/v1",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": false,
+      "local_corpus_candidate": true,
+      "tags": [
+        "requires-local-corpus"
+      ]
+    },
+    {
+      "name": "egs/zeroth_korean/s5",
+      "recipe": "zeroth_korean",
+      "variant": "s5",
+      "recipe_path": "egs/zeroth_korean/s5",
+      "command": "./run.sh",
+      "timeout": 43200,
+      "force_local_cmd": true,
+      "public_candidate": true,
+      "local_corpus_candidate": true,
+      "tags": [
+        "public",
+        "requires-local-corpus"
+      ]
+    }
+  ]
+}

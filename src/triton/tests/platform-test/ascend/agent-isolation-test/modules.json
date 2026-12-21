@@ -1,0 +1,873 @@
+{
+  "_comment": "Authoritative manifest of all NPU (Triton-Ascend) modules in kaldi. Used by file_resolver.py.",
+  "_base": "__npu_root__",
+  "_dispatch_base": "__kaldi_src__",
+  "modules": [
+    {
+      "id": "elementwise_unary",
+      "label": "cudamatrix/elementwise_unary",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_ELEMENTWISE",
+      "jit_files": [
+        "kernels/cudamatrix/elementwise_unary.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_elementwise.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_elementwise_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_elementwise.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_elementwise.py",
+      "icv_scope": "15 kernels (sigmoid/tanh/exp/log/pow/pow_abs/ceiling/floor/exp_limited/exp_special/heaviside/soft_hinge/invert_elements/vec_apply_exp/vec_apply_log)"
+    },
+    {
+      "id": "elementwise_binary",
+      "label": "cudamatrix/elementwise_binary",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_ELEMENTWISE_BINARY",
+      "jit_files": [
+        "kernels/cudamatrix/elementwise_binary.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_elementwise.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_elementwise_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_elementwise_binary.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_elementwise_binary.py",
+      "icv_scope": "9 kernels (add_scalar/scale/set_const/mul_elements/div_elements/max_elements/min_elements/add_mat/ensure_nonzero)"
+    },
+    {
+      "id": "vec_rowcol",
+      "label": "cudamatrix/vec_rowcol",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_VEC_ROWCOL",
+      "jit_files": [
+        "kernels/cudamatrix/vec_rowcol.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_vec_rowcol.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_vec_rowcol_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_vec_rowcol.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_vec_rowcol.py",
+      "icv_scope": "10 kernels (mul_cols_vec/mul_rows_vec/div_rows_vec/add_vec_to_cols/add_vec_to_rows/add_mat_diag_vec/mul_rows_group_mat/vec_mul_elements/add_vec_vec/replace_value)"
+    },
+    {
+      "id": "add_diag_vec_mat",
+      "label": "cudamatrix/add_diag_vec_mat",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_ADD_DIAG_VEC_MAT",
+      "jit_files": [
+        "kernels/cudamatrix/add_diag_vec_mat.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_add_diag_vec_mat.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_add_diag_vec_mat_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_add_diag_vec_mat.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_add_diag_vec_mat.py",
+      "icv_scope": "1 kernel (add_diag_vec_mat_f32)"
+    },
+    {
+      "id": "trace_diag",
+      "label": "cudamatrix/trace_and_diag",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_TRACE_DIAG",
+      "jit_files": [
+        "kernels/cudamatrix/trace_and_diag.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_trace_diag.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_trace_diag_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_trace_and_diag.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_trace_and_diag.py",
+      "icv_scope": "10 kernels (trace_mat_mat_trans/trace_mat_mat/add_diag_mat_mat_MNT/add_diag_mat_mat_MTN/add_diag_mat_mat_MN/set_diag/set_diag_packed/add_diag_packed/scale_diag_packed/vec_copy_diag_from_packed)"
+    },
+    {
+      "id": "training_ops",
+      "label": "cudamatrix/training_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_TRAINING_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/training_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_training_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_training_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_training_ops.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_training_ops.py",
+      "icv_scope": "3 kernels (set_bias_params/regularize_l1/find_row_max_id)"
+    },
+    {
+      "id": "reduction",
+      "label": "cudamatrix/reduction",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_REDUCTION",
+      "jit_files": [
+        "kernels/cudamatrix/reduction.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_reduction.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_reduction_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h",
+        "cudamatrix/cu-vector.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_reduction.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_reduction.py",
+      "icv_scope": "8 kernels (sum_mat_cols/max_mat_cols/min_mat_cols/add_row_sum_mat/add_col_sum_mat/vec_sum/vec_min/vec_max)"
+    },
+    {
+      "id": "softmax_norm",
+      "label": "cudamatrix/softmax_norm",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_SOFTMAX_NORM",
+      "jit_files": [
+        "kernels/cudamatrix/softmax_norm.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_softmax.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_softmax_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_softmax_norm.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_softmax_norm.py",
+      "icv_scope": "5 kernels (softmax/log_softmax/diff_softmax/diff_log_softmax/normalize_per_row)"
+    },
+    {
+      "id": "activation_diff",
+      "label": "cudamatrix/activation_diff",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_ACTIVATION_DIFF",
+      "jit_files": [
+        "kernels/cudamatrix/activation_diff.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_activation_diff.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_activation_diff_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_activation_diff.py",
+      "test_dispatch": "tests/cabi-test/test_cabi_activation_diff.py",
+      "icv_scope": "9 kernels (diff_sigmoid/diff_tanh/parametric_relu/diff_parametric_relu/group_pnorm/group_max/calc_group_max_deriv/mul_rows_group_mat/diff_xent)"
+    },
+    {
+      "id": "copy_ops",
+      "label": "cudamatrix/copy_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_COPY_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/copy_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_copy_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_copy_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h",
+        "cudamatrix/cu-vector.cc"
+      ],
+      "aot_alt_names": {
+        "copy_col_from_mat_df_kernel": [
+          "npu_copy_col_from_mat_df_f64"
+        ]
+      },
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_copy_ops.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_copy_ops.py",
+      "icv_scope": "16 kernels (copy_low_upp/copy_upp_low/copy_from_sp/copy_rows_from_vec/set_zero_above_diag/take_lower/take_upper/take_mean/copy_from_tp/copy_from_tp_trans/copy_col_from_mat_fd/copy_col_from_mat_df/copy_cols/add_cols/copy_rows/add_rows)"
+    },
+    {
+      "id": "vec_seq_ops",
+      "label": "cudamatrix/vec_seq_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_VEC_SEQ_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/vec_seq_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_vec_seq_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_vec_seq_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_vec_seq_ops.py",
+      "test_dispatch": "tests/cabi-test/test_cabi_vec_seq_ops.py",
+      "excluded_kernels_from_aot": [
+        "vec_set_one_kernel_f32"
+      ],
+      "excluded_kernels_notes": {
+        "vec_set_one_kernel_f32": "No independent Kaldi call site; Set(1.0f) is already covered by elementwise set_const path."
+      },
+      "icv_scope": "14 kernels (vec_set_one/sequence/splice/randomize/vec_apply_ceiling/vec_apply_floor/add_row_ranges/add_to_rows/copy_to_rows/sum_column_ranges/apply_mask/equal_element_mask/mul_rows/set_mat_mat_div_mat)"
+    },
+    {
+      "id": "grad_ops",
+      "label": "cudamatrix/grad_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_GRAD_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/grad_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_grad_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_grad_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_grad_ops.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_grad_ops.py",
+      "icv_scope": "2 kernels (diff_group_pnorm/diff_normalize_per_row)"
+    },
+    {
+      "id": "compress",
+      "label": "cudamatrix/compress",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_COMPRESS",
+      "jit_files": [
+        "kernels/cudamatrix/compress.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_compress.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_compress_npu_rt.cc"
+      ],
+      "aot_alt_names": {
+        "compress_bounds_check_kernel": [
+          "npu_compress_bounds_check_int8",
+          "npu_compress_bounds_check_uint8",
+          "npu_compress_bounds_check_int16",
+          "npu_compress_bounds_check_uint16"
+        ],
+        "compress_no_bounds_check_kernel": [
+          "npu_compress_no_bounds_check_int8",
+          "npu_compress_no_bounds_check_uint8",
+          "npu_compress_no_bounds_check_int16",
+          "npu_compress_no_bounds_check_uint16"
+        ],
+        "uncompress_kernel": [
+          "npu_uncompress_int8",
+          "npu_uncompress_uint8",
+          "npu_uncompress_int16",
+          "npu_uncompress_uint16"
+        ]
+      },
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_compress.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_compress.py",
+      "icv_scope": "4 kernels (compress_uint8_sign/compress_bounds_check/compress_no_bounds_check/uncompress)"
+    },
+    {
+      "id": "indexed_ops",
+      "label": "cudamatrix/indexed_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_INDEXED_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/indexed_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_indexed_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_indexed_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_indexed_ops.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_indexed_ops.py",
+      "icv_scope": "7 kernels (matrix_lookup/comp_obj_deriv/matrix_add_elements/matrix_add_indexed_values/matrix_add_to_elements/vector_copy_elements/sy_add_tr2)"
+    },
+    {
+      "id": "reduction_ext",
+      "label": "cudamatrix/reduction_ext",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_REDUCTION_EXT",
+      "aot_alt_names": {
+        "frobenius_norm_kernel_f32": [
+          "npu_frobenius_norm_sq_f32"
+        ]
+      },
+      "aot_extra_params": {
+        "transform_reduce_mat_cols_kernel_f32": [
+          "mode"
+        ],
+        "transform_reduce_mat_rows_kernel_f32": [
+          "mode"
+        ],
+        "vec_transform_reduce_kernel_f32": [
+          "mode"
+        ]
+      },
+      "jit_files": [
+        "kernels/cudamatrix/reduction_ext.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_reduction_ext.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_reduction_ext_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_reduction_ext.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_reduction_ext.py",
+      "icv_scope": "5 kernels (frobenius_norm/transform_reduce_mat_cols/transform_reduce_mat_rows/group_transform_reduce/vec_transform_reduce)"
+    },
+    {
+      "id": "sparse_ops",
+      "label": "cudamatrix/sparse_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_SPARSE_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/sparse_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_sparse_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_sparse_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_sparse_ops.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_sparse_ops.py",
+      "icv_scope": "7 kernels (copy_from_smat/copy_from_smat_trans/add_smat/add_smat_trans/trace_mat_smat/trace_mat_smat_trans/select_rows)"
+    },
+    {
+      "id": "mat_copy_ext",
+      "label": "cudamatrix/mat_copy_ext",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_MAT_COPY_EXT",
+      "jit_files": [
+        "kernels/cudamatrix/mat_copy_ext.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_mat_copy_ext.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_mat_copy_ext_npu_rt.cc"
+      ],
+      "aot_extra_params": {
+        "add_mat_blockmat_npu": [
+          "data_rows",
+          "data_cols",
+          "data_stride",
+          "B_stride"
+        ],
+        "add_mat_blockmat_trans_npu": [
+          "data_rows",
+          "data_cols",
+          "data_stride",
+          "B_stride"
+        ],
+        "block_add_mat_mat_npu": [
+          "B_stride",
+          "C_row_stride",
+          "C_col_stride",
+          "D_row_stride",
+          "D_col_stride"
+        ]
+      },
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_mat_copy_ext.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_mat_copy_ext.py",
+      "icv_scope": "11 kernels (copy_from_mat/copy_from_mat_trans/add_mat_trans/add_mat_blocks/add_mat_blocks_trans/add_mat_repeated/mat_copy_range_clamped/add_mat_blockmat/add_mat_blockmat_trans/block_add_mat_mat/batch_copy_mats)"
+    },
+    {
+      "id": "fused_ops",
+      "label": "cudamatrix/fused_ops",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_TRITON_FUSED_OPS",
+      "jit_files": [
+        "kernels/cudamatrix/fused_ops.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_fused_ops.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_fused_ops_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h",
+        "cudamatrix/cu-matrix.cc"
+      ],
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_fused_ops.py",
+      "icv_scope": "4 kernels (matmul_bias_relu/scale_bias/residual_add_relu/reorder_matmul)"
+    },
+    {
+      "id": "chain_hmm",
+      "label": "chain/chain_hmm",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_CHAIN_HMM",
+      "jit_files": [
+        "kernels/chain/chain_hmm.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/chain/triton_chain_hmm.h"
+      ],
+      "generated_cc": [
+        "generated/chain/triton_chain_hmm_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "chain/chain-denominator.cc",
+        "chain/chain-training.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_chain_hmm.py",
+      "test_dispatch": "tests/cabi-test/test_cabi_chain_hmm.py",
+      "icv_scope": "3 kernels (chain_hmm_forward/chain_hmm_backward/penalize_out_of_range)"
+    },
+    {
+      "id": "spectral",
+      "label": "cudafeat/spectral",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_SPECTRAL",
+      "jit_files": [
+        "kernels/cudafeat/spectral.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_spectral.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_spectral_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-spectral-cuda.cu"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_spectral.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_spectral.py",
+      "icv_scope": "6 kernels (apply_lifter_and_floor_energy/power_spectrum/mel_banks_compute/process_window/extract_window/dot_log)"
+    },
+    {
+      "id": "cmvn",
+      "label": "cudafeat/cmvn",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_CMVN",
+      "jit_files": [
+        "kernels/cudafeat/cmvn.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_cmvn.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_cmvn_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-cmvn-cuda.cu",
+        "cudafeat/feature-online-batched-cmvn-cuda.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_cmvn.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_cmvn.py",
+      "icv_scope": "3 kernels (compute_cmvn_stats/apply_cmvn/apply_cmvn_batched)"
+    },
+    {
+      "id": "batched_cmvn",
+      "label": "cudafeat/batched_cmvn",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_BATCHED_CMVN",
+      "jit_files": [
+        "kernels/cudafeat/batched_cmvn.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_cmvn.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_cmvn_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-cmvn-cuda.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_batched_cmvn.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_cmvn.py",
+      "icv_scope": "2 kernels (batched_compute_cmvn_stats/batched_apply_cmvn), LaneDesc flat int32, ring-buffer coarsened stats"
+    },
+    {
+      "id": "batched_spectral",
+      "label": "cudafeat/batched_spectral",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_BATCHED_SPECTRAL",
+      "jit_files": [
+        "kernels/cudafeat/batched_spectral.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_spectral.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_spectral_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-spectral-cuda.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_batched_spectral.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_spectral.py",
+      "icv_scope": "7 kernels (batched_power_spectrum/batched_update_stash/batched_dot_log/batched_apply_lifter_and_floor_energy/batched_mel_banks_compute/batched_process_window/batched_extract_window), LaneDesc flat int32"
+    },
+    {
+      "id": "batched_ivector",
+      "label": "cudafeat/batched_ivector",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_BATCHED_IVECTOR",
+      "aot_extra_params": {
+        "batched_square_matrix_kernel_f32": [
+          "stream"
+        ],
+        "batched_zero_invalid_posteriors_kernel_f32": [
+          "stream"
+        ],
+        "batched_splice_features_kernel_f32": [
+          "stream"
+        ],
+        "batched_shift_feats_kernel_f32": [
+          "stream"
+        ],
+        "batched_stash_feats_kernel_f32": [
+          "stream"
+        ],
+        "batched_update_linear_quadratic_kernel_f32": [
+          "stream"
+        ],
+        "batched_compute_linear_term_kernel_f32": [
+          "stream"
+        ],
+        "batched_convert_sp_to_dense_kernel_f32": [
+          "stream"
+        ],
+        "batched_sum_posteriors_kernel_f32": [
+          "stream"
+        ],
+        "batched_initialize_channels_kernel_f32": [
+          "stream"
+        ],
+        "batched_apply_and_update_stash_kernel_f32": [
+          "stream"
+        ]
+      },
+      "jit_files": [
+        "kernels/cudafeat/batched_ivector.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_batched_ivector.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_batched_ivector_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/feature-online-batched-ivector-cuda.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_batched_ivector.py",
+      "test_dispatch": "tests/cabi-test/test_cabi_batched_ivector.py",
+      "icv_scope": "11 kernels (square_batched_matrix/zero_invalid_posteriors/splice_features_batched/shift_feats/stash_feats/batched_update_linear_and_quadratic_terms/batched_compute_linear_term/batched_convert_sp_to_dense/batched_sum_posteriors/batched_initialize_channels/batched_apply_and_update_stash), LaneDesc flat int32"
+    },
+    {
+      "id": "batched_nnet3",
+      "label": "cudadecoder/batched_nnet3",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_BATCHED_NNET3",
+      "aot_extra_params": {
+        "build_batch_with_context_kernel": [
+          "stream"
+        ],
+        "build_batch_with_context_context_flush_kernel": [
+          "stream"
+        ],
+        "save_context_from_batch_kernel": [
+          "stream"
+        ]
+      },
+      "jit_files": [
+        "kernels/cudadecoder/batched_nnet3.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudadecoder/triton_batched_nnet3.h"
+      ],
+      "generated_cc": [
+        "generated/cudadecoder/triton_batched_nnet3_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudadecoder/batched-static-nnet3.cc",
+        "cudadecoder/batched-static-nnet3-kernels.h",
+        "cudadecoder/Makefile"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_batched_nnet3.py",
+      "test_dispatch": "tests/cabi-test/test_cabi_batched_nnet3.py",
+      "icv_scope": "3 batched context-switch kernels (build_batch_with_context/build_batch_with_context_context_flush/save_context_from_batch). Packed slot layout is 6 x int64 per batch slot: channel, context_frames, new_frames, features_ptr, ivector_ptr, reserved. AOT C interface carries a trailing stream parameter in the generated wrapper and it is excluded from runtime-count comparison."
+    },
+    {
+      "id": "ivector",
+      "label": "cudafeat/ivector",
+      "platform": "npu",
+      "have_npu_macro": "HAVE_NPU_IVECTOR",
+      "aot_hidden_jit_params": {
+        "square_matrix_npu": [
+          "ldf",
+          "lds"
+        ],
+        "batched_gemv_reduce_npu": [
+          "lda",
+          "ldx"
+        ],
+        "splice_features_npu": [
+          "ldf",
+          "lds"
+        ]
+      },
+      "aot_extra_params": {
+        "square_matrix_npu": [
+          "stream"
+        ],
+        "batched_gemv_reduce_npu": [
+          "stream"
+        ],
+        "splice_features_npu": [
+          "stream"
+        ]
+      },
+      "jit_files": [
+        "kernels/cudafeat/ivector.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudafeat/triton_ivector.h"
+      ],
+      "generated_cc": [
+        "generated/cudafeat/triton_ivector_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudafeat/online-ivector-feature-cuda.cc"
+      ],
+      "test_unit": "tests/platform-test/ascend/kernel-test/cases/test_ivector.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_ivector.py",
+      "icv_scope": "3 kernels (square_matrix/batched_gemv_reduce/splice_features)"
+    },
+    {
+      "id": "lstm",
+      "label": "cudamatrix/lstm",
+      "platform": "npu",
+      "have_triton_macro": "HAVE_TRITON_LSTM",
+      "excluded_kernels_from_aot": [
+        "lstm_nonlinearity_kernel_f64",
+        "diff_lstm_nonlinearity_kernel_f64"
+      ],
+      "excluded_kernels_notes": {
+        "lstm_nonlinearity_kernel_f64": "Ascend Triton AOT does not support the fp64 LSTM kernel path; the public triton_lstm_nonlinearity_f64 symbol is provided by the C-ABI bridge host fallback.",
+        "diff_lstm_nonlinearity_kernel_f64": "Ascend Triton AOT does not support the fp64 LSTM kernel path; the public triton_diff_lstm_nonlinearity_f64 symbol is provided by the C-ABI bridge host fallback."
+      },
+      "jit_files": [
+        "kernels/cudamatrix/lstm.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudamatrix/triton_lstm.h"
+      ],
+      "generated_cc": [
+        "generated/cudamatrix/triton_lstm_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudamatrix/cu-kernels.h",
+        "makefiles/triton_cudamatrix.mk"
+      ],
+      "test_unit": "tests/kernel-test/kernel-test-script/operators/lstm.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_lstm.py",
+      "icv_scope": "4 public C-ABI entry points (f32/f64 forward/backward); f32 uses Triton NPU kernels, f64 uses host fallback."
+    },
+    {
+      "id": "cuda_decoder",
+      "label": "cudadecoder/cuda_decoder",
+      "platform": "npu",
+      "have_triton_macro": "HAVE_TRITON_CUDA_DECODER",
+      "excluded_kernels_from_aot": [
+        "_float_to_ordered_int",
+        "_ordered_int_to_float",
+        "_int_bits_to_float",
+        "_pack_argmin_u64",
+        "_packed_min_i32",
+        "_packed_arg_i32",
+        "_set_fst_state_hash_index",
+        "_get_fst_state_hash_index",
+        "_binsearch_prefix_maxle"
+      ],
+      "excluded_kernels_notes": {
+        "_float_to_ordered_int": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_ordered_int_to_float": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_int_bits_to_float": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_pack_argmin_u64": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_packed_min_i32": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_packed_arg_i32": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_set_fst_state_hash_index": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_get_fst_state_hash_index": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol.",
+        "_binsearch_prefix_maxle": "Triton helper inlined into decoder kernels; no standalone public C ABI symbol."
+      },
+      "aot_alt_names": {
+        "init_hashmap_kernel": [
+          "triton_decoder_init_hashmap"
+        ],
+        "initialize_initial_lane_kernel": [
+          "triton_decoder_initialize_initial_lane"
+        ],
+        "init_decoding_on_device_kernel": [
+          "triton_decoder_init_decoding_on_device"
+        ],
+        "load_channels_state_in_lanes_kernel": [
+          "triton_decoder_load_channels_state_in_lanes"
+        ],
+        "save_channels_state_from_lanes_kernel": [
+          "triton_decoder_save_channels_state_from_lanes"
+        ],
+        "compute_lane_offsets_kernel": [
+          "triton_decoder_compute_lane_offsets"
+        ],
+        "concatenate_lanes_data_kernel": [
+          "triton_decoder_concatenate_lanes_data"
+        ],
+        "get_best_cost_step1_kernel": [
+          "triton_decoder_get_best_cost_step1"
+        ],
+        "get_best_cost_step2_kernel": [
+          "triton_decoder_get_best_cost_step2"
+        ],
+        "get_best_cost_step3_kernel": [
+          "triton_decoder_get_best_cost_step3"
+        ],
+        "compute_costs_histogram_kernel": [
+          "triton_decoder_compute_costs_histogram"
+        ],
+        "update_beam_using_histogram_kernel": [
+          "triton_decoder_update_beam_using_histogram"
+        ],
+        "reset_for_frame_and_estimate_cutoff_kernel": [
+          "triton_decoder_reset_for_frame_and_estimate_cutoff"
+        ],
+        "post_expand_kernel": [
+          "triton_decoder_post_expand"
+        ],
+        "post_contract_and_preprocess_kernel": [
+          "triton_decoder_post_contract_and_preprocess"
+        ],
+        "nonemitting_preprocess_and_contract_kernel": [
+          "triton_decoder_nonemitting_preprocess_and_contract"
+        ],
+        "expand_arcs_kernel": [
+          "triton_decoder_expand_arcs"
+        ],
+        "fill_hashmap_with_main_q_kernel": [
+          "triton_decoder_fill_hashmap_with_main_q"
+        ],
+        "emitting_preprocess_step1_kernel": [
+          "triton_decoder_emitting_preprocess_step1"
+        ],
+        "emitting_preprocess_step2_kernel": [
+          "triton_decoder_emitting_preprocess_step2"
+        ],
+        "emitting_preprocess_step3_kernel": [
+          "triton_decoder_emitting_preprocess_step3"
+        ],
+        "emitting_preprocess_step4_kernel": [
+          "triton_decoder_emitting_preprocess_step4"
+        ],
+        "clear_hashmap_kernel": [
+          "triton_decoder_clear_hashmap"
+        ]
+      },
+      "jit_files": [
+        "kernels/cudadecoder/cuda_decoder.py"
+      ],
+      "aot_script": "aot/ascend/compile_npu_rt.py",
+      "generated_h": [
+        "generated/cudadecoder/triton_cuda_decoder.h"
+      ],
+      "generated_cc": [
+        "generated/cudadecoder/triton_cuda_decoder_npu_rt.cc"
+      ],
+      "dispatch_files": [
+        "cudadecoder/cuda-decoder-kernels.cu",
+        "cudadecoder/cuda-decoder-kernels.h",
+        "cudadecoder/Makefile",
+        "triton/include/kaldi_triton_kernels.h"
+      ],
+      "test_unit": "tests/kernel-test/kernel-test-script/operators/cuda_decoder.py",
+      "test_dispatch": "tests/platform-test/ascend/dispatch-test/cases/test_dispatch_cuda_decoder.py",
+      "icv_scope": "29 AOT variants / 23 public decoder C-ABI symbols covering hashmap init/clear, lane state, best-cost, histogram, beam, reset/cutoff, expand, emitting preprocess, and non-emitting preprocess."
+    }
+  ]
+}

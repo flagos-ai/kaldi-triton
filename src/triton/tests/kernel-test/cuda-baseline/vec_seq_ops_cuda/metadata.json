@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "module": "vec_seq_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "vec_set_one_basic",
+      "op": "vec_set_one",
+      "description": "fill vector with ones",
+      "params": {
+        "n": 257
+      },
+      "input_keys": [
+        "data"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "sequence_basic",
+      "op": "sequence",
+      "description": "write arithmetic sequence",
+      "params": {
+        "n": 173,
+        "base": -1.25
+      },
+      "input_keys": [
+        "data"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "splice_basic",
+      "op": "splice",
+      "description": "splice with offsets",
+      "params": {
+        "out_rows": 9,
+        "in_rows": 7,
+        "in_cols": 5,
+        "size": 3,
+        "in_stride": 8,
+        "out_stride": 16
+      },
+      "input_keys": [
+        "y",
+        "x",
+        "off"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "randomize_basic",
+      "op": "randomize",
+      "description": "row permutation copy",
+      "params": {
+        "out_rows": 8,
+        "out_cols": 11,
+        "out_stride": 16,
+        "in_rows": 8,
+        "in_cols": 11,
+        "in_stride": 14
+      },
+      "input_keys": [
+        "y",
+        "x",
+        "copy_from"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "vec_apply_ceiling_basic",
+      "op": "vec_apply_ceiling",
+      "description": "apply ceiling and count",
+      "params": {
+        "dim": 33,
+        "ceiling_val": 0.5
+      },
+      "input_keys": [
+        "v",
+        "count"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "apply_mask_basic",
+      "op": "apply_mask",
+      "description": "apply binary mask",
+      "params": {
+        "rows": 17,
+        "cols": 9,
+        "stride": 12
+      },
+      "input_keys": [
+        "mat",
+        "mask"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "sum_column_ranges_basic",
+      "op": "sum_column_ranges",
+      "description": "sum ranges from source columns",
+      "params": {
+        "rows": 6,
+        "cols": 5,
+        "stride": 8,
+        "src_rows": 6,
+        "src_cols": 9,
+        "src_stride": 12
+      },
+      "input_keys": [
+        "data",
+        "src",
+        "indices"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

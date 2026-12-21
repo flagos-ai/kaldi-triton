@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "module": "training_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "set_bias_params_valid_small",
+      "op": "set_bias_params",
+      "description": "set bias params valid small",
+      "params": {
+        "dim": 8,
+        "param_1": 0.05,
+        "param_2": 2.0,
+        "param_3": 1000.0,
+        "invalid_ratio": false
+      },
+      "input_keys": [
+        "v",
+        "a",
+        "flag"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "set_bias_params_valid_large",
+      "op": "set_bias_params",
+      "description": "set bias params valid large",
+      "params": {
+        "dim": 1024,
+        "param_1": 0.05,
+        "param_2": 2.0,
+        "param_3": 1000.0,
+        "invalid_ratio": false
+      },
+      "input_keys": [
+        "v",
+        "a",
+        "flag"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "set_bias_params_invalid",
+      "op": "set_bias_params",
+      "description": "set bias params with invalid ratio",
+      "params": {
+        "dim": 128,
+        "param_1": 0.05,
+        "param_2": 2.0,
+        "param_3": 1000.0,
+        "invalid_ratio": true
+      },
+      "input_keys": [
+        "v",
+        "a",
+        "flag"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "regularize_l1_small",
+      "op": "regularize_l1",
+      "description": "regularize l1 small",
+      "params": {
+        "rows": 4,
+        "cols": 4,
+        "stride": 4,
+        "grad_stride": 4,
+        "l1": 0.01,
+        "lr": 0.001
+      },
+      "input_keys": [
+        "wei",
+        "grad"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "regularize_l1_rect",
+      "op": "regularize_l1",
+      "description": "regularize l1 rectangle",
+      "params": {
+        "rows": 33,
+        "cols": 17,
+        "stride": 17,
+        "grad_stride": 17,
+        "l1": 0.01,
+        "lr": 0.001
+      },
+      "input_keys": [
+        "wei",
+        "grad"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "regularize_l1_sign_change",
+      "op": "regularize_l1",
+      "description": "regularize l1 sign change",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "stride": 8,
+        "grad_stride": 8,
+        "l1": 0.1,
+        "lr": 0.1,
+        "sign_change": true
+      },
+      "input_keys": [
+        "wei",
+        "grad"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "find_row_max_small",
+      "op": "find_row_max_id",
+      "description": "find row max id small",
+      "params": {
+        "rows": 8,
+        "cols": 16,
+        "stride": 16,
+        "with_val": false
+      },
+      "input_keys": [
+        "mat",
+        "vec_id"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "find_row_max_large",
+      "op": "find_row_max_id",
+      "description": "find row max id large",
+      "params": {
+        "rows": 128,
+        "cols": 256,
+        "stride": 256,
+        "with_val": false
+      },
+      "input_keys": [
+        "mat",
+        "vec_id"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "find_row_max_equal_rows",
+      "op": "find_row_max_id",
+      "description": "find row max id all equal",
+      "params": {
+        "rows": 4,
+        "cols": 8,
+        "stride": 8,
+        "with_val": false,
+        "all_equal": true
+      },
+      "input_keys": [
+        "mat",
+        "vec_id"
+      ],
+      "output_key": "composite",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

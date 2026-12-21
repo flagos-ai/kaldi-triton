@@ -1,0 +1,1 @@
+"""Shared Kaldi kernel sources."""

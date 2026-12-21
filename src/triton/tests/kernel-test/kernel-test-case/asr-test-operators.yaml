@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "kind": "kernel",
+  "name": "asr-test-operators",
+  "description": "Scoped kernel manifest for L1/L2 performance collection over the operators actually exercised by the asr-test (L3) nnet3 decode path. Both CUDA baseline and Triton are measured by the unified runner.",
+  "platforms": ["nvidia", "ascend", "cambricon", "t-head", "hygon", "mtt"],
+  "tags": ["kernel", "asr-test-scope", "performance"],
+  "metadata": {
+    "backend": "triton",
+    "comparison_policy": "shared-baseline",
+    "input_policy": "shared-baseline-bundle",
+    "timeout_seconds": 1800,
+    "scope": "asr-test-gpu-operators",
+    "scope_note": "Only the 7 kernel modules reached by the asr-test nnet3-latgen-faster-batch decode path are collected: elementwise, vec_rowcol, softmax_norm, lstm, ivector (GEMM), batched_nnet3, cuda_decoder."
+  },
+  "cases": [
+    {"id": "elementwise", "name": "elementwise", "metadata": {"legacy_module": "elementwise", "covers": ["elementwise_unary", "elementwise_binary"]}},
+    {"id": "vec_rowcol", "name": "vec_rowcol", "metadata": {"legacy_module": "vec_rowcol"}},
+    {"id": "softmax_norm", "name": "softmax_norm", "metadata": {"legacy_module": "softmax_norm"}},
+    {"id": "lstm", "name": "lstm", "metadata": {"legacy_module": "lstm"}},
+    {"id": "ivector", "name": "ivector", "metadata": {"legacy_module": "ivector"}},
+    {"id": "batched_nnet3", "name": "batched_nnet3", "metadata": {"legacy_module": "batched_nnet3"}},
+    {"id": "cuda_decoder", "name": "cuda_decoder", "metadata": {"legacy_module": "cuda_decoder"}}
+  ]
+}

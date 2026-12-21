@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "kind": "dispatch",
+  "name": "npu-dispatch-smoke",
+  "description": "Single-module domestic-platform smoke manifest for validating the new dispatch runner against the legacy NPU integration-test launcher.",
+  "platforms": ["npu"],
+  "tags": ["dispatch", "npu", "smoke"],
+  "metadata": {
+    "legacy_family": "dispatch-test",
+    "dispatch_manifest": "src/triton/tests/platform-test/ascend/dispatch-test/manifests/npu-dispatch-smoke.yaml",
+    "timeout_seconds": 1800
+  },
+  "cases": [
+    {"id": "add_diag_vec_mat", "name": "add_diag_vec_mat", "metadata": {"legacy_module": "add_diag_vec_mat", "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_add_diag_vec_mat.py"}}
+  ]
+}

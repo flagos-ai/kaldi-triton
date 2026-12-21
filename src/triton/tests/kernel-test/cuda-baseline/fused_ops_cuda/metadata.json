@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "module": "fused_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "matmul_bias_relu_odd",
+      "op": "matmul_bias_relu",
+      "description": "fused GEMM + bias + relu, odd sizes",
+      "params": {
+        "M": 19,
+        "N": 23,
+        "K": 17,
+        "relu": 1
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "bias",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "matmul_bias_relu_padded",
+      "op": "matmul_bias_relu",
+      "description": "fused GEMM + bias, padded strides, no relu",
+      "params": {
+        "M": 32,
+        "N": 48,
+        "K": 40,
+        "relu": 0
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "bias",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "matmul_bias_relu_small",
+      "op": "matmul_bias_relu",
+      "description": "fused GEMM + bias + relu, tall K",
+      "params": {
+        "M": 8,
+        "N": 8,
+        "K": 64,
+        "relu": 1
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "bias",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "scale_bias_padded",
+      "op": "scale_bias",
+      "description": "per-column scale + bias with padded strides",
+      "params": {
+        "rows": 21,
+        "cols": 37,
+        "stride": 40
+      },
+      "input_keys": [
+        "x",
+        "scale",
+        "bias",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "scale_bias_dense",
+      "op": "scale_bias",
+      "description": "per-column scale + bias, dense",
+      "params": {
+        "rows": 8,
+        "cols": 16,
+        "stride": 16
+      },
+      "input_keys": [
+        "x",
+        "scale",
+        "bias",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "scale_bias_odd",
+      "op": "scale_bias",
+      "description": "per-column scale + bias, odd sizes",
+      "params": {
+        "rows": 33,
+        "cols": 17,
+        "stride": 20
+      },
+      "input_keys": [
+        "x",
+        "scale",
+        "bias",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "residual_add_relu_padded",
+      "op": "residual_add_relu",
+      "description": "relu(x + residual) with padded strides",
+      "params": {
+        "rows": 15,
+        "cols": 29,
+        "stride": 32
+      },
+      "input_keys": [
+        "x",
+        "r",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "residual_add_relu_dense",
+      "op": "residual_add_relu",
+      "description": "relu(x + residual), dense",
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "stride": 8
+      },
+      "input_keys": [
+        "x",
+        "r",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "residual_add_relu_wide",
+      "op": "residual_add_relu",
+      "description": "relu(x + residual), wide odd sizes",
+      "params": {
+        "rows": 33,
+        "cols": 41,
+        "stride": 44
+      },
+      "input_keys": [
+        "x",
+        "r",
+        "y"
+      ],
+      "output_key": "expected",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "reorder_matmul_small",
+      "op": "reorder_matmul",
+      "description": "gather rows then GEMM, odd sizes",
+      "params": {
+        "M": 13,
+        "N": 11,
+        "K": 19
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "order",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "reorder_matmul_padded",
+      "op": "reorder_matmul",
+      "description": "gather rows then GEMM, larger",
+      "params": {
+        "M": 24,
+        "N": 32,
+        "K": 40
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "order",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "reorder_matmul_tall_k",
+      "op": "reorder_matmul",
+      "description": "gather rows then GEMM, tall K",
+      "params": {
+        "M": 5,
+        "N": 7,
+        "K": 33
+      },
+      "input_keys": [
+        "a",
+        "b",
+        "order",
+        "c"
+      ],
+      "output_key": "expected",
+      "atol": 0.001,
+      "rtol": 0.001
+    }
+  ]
+}

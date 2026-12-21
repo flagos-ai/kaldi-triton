@@ -1,0 +1,158 @@
+{
+  "suite_name": "kaldi-official-make-test",
+  "description": "Execute Kaldi upstream system-level unit tests declared by src/<module>/Makefile TESTFILES.",
+  "module_roots": [
+    "accel",
+    "base",
+    "chain",
+    "cudamatrix",
+    "feat",
+    "fstext",
+    "gmm",
+    "hmm",
+    "ivector",
+    "lat",
+    "lm",
+    "matrix",
+    "nnet",
+    "nnet2",
+    "nnet3",
+    "online",
+    "rnnlm",
+    "sgmm2",
+    "transform",
+    "tree",
+    "util"
+  ],
+  "global_requirements": [
+    {
+      "reason": "kaldi/src/kaldi.mk is missing. Run './configure' from kaldi/src on this machine before executing official Kaldi make-based unit tests; kaldi.mk is generated locally and intentionally ignored by git.",
+      "all_of": [
+        "src/kaldi.mk"
+      ]
+    }
+  ],
+  "skip_rules": [],
+  "module_requirements": [
+    {
+      "module": "online",
+      "reason": "online-feat-test requires a local PortAudio install under kaldi/tools/portaudio/install (headers plus libportaudio.a).",
+      "all_of": [
+        "tools/portaudio/install/include/portaudio.h",
+        "tools/portaudio/install/include/pa_ringbuffer.h",
+        "tools/portaudio/install/lib/libportaudio.a"
+      ]
+    }
+  ],
+  "expected_failures": [],
+  "profile": {
+    "tool": "none",
+    "artifact_globs": [
+      "**/*.log",
+      "**/*.txt",
+      "**/*.csv",
+      "**/*.json",
+      "**/*.db",
+      "**/*.sqlite"
+    ],
+    "forbidden_patterns": []
+  },
+  "platform_overrides": {
+    "nvidia": {
+      "profile": {
+        "tool": "nsys",
+        "trace": "cuda,nvtx,osrt",
+        "sample": "none",
+        "forbidden_patterns": []
+      }
+    },
+    "ascend": {
+      "profile": {
+        "require_ascend_runtime": true,
+        "require_ascend_task": true,
+        "forbidden_patterns": [
+          "(?-i:\\bcuda(?:Get|Malloc|Free|Memcpy|Memset|Launch|Device|Stream|Event|Runtime|Driver|Set|Peek|Profiler|Occupancy|Func|Host|Thread)[A-Za-z0-9_]*\\b)",
+          "(?-i:\\blibcuda\\b)",
+          "(?-i:\\bcudart[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bnvidia[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bcupti[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bnvrtc[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bcublas[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bcusolver[A-Za-z0-9_]*\\b)",
+          "(?-i:\\bcusparse[A-Za-z0-9_]*\\b)",
+          "(?-i:\\blibcudart\\b)"
+        ]
+      }
+    },
+    "cambricon": {
+      "profile": {
+        "tool": "cnperf",
+        "cnperf_cli": "/usr/local/neuware/bin/cnperf-cli",
+        "require_cambricon_operator": true,
+        "forbidden_patterns": [
+          "(?<![a-z0-9_])cuda(?!_decoder|decoder|[a-z0-9_])",
+          "(?<![a-z0-9_])nvidia(?![a-z0-9_])",
+          "(?<![a-z0-9_])libcuda(?![a-z0-9_])",
+          "(?<![a-z0-9_])cudart(?![a-z0-9_])",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "hygon": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "moore_threads": {
+      "profile": {
+        "forbidden_patterns": [
+          "\\bcuda[A-Za-z0-9_]*\\b",
+          "\\bcublas[A-Za-z0-9_]*\\b",
+          "\\bcusolver[A-Za-z0-9_]*\\b",
+          "\\bcusparse[A-Za-z0-9_]*\\b",
+          "\\blibcudart\\b"
+        ]
+      }
+    },
+    "mtt": {
+      "profile": {
+        "tool": "mupti",
+        "mupti_version": "/opt/musa-sdk/MUSA_Toolkits_4.3.6/musa_toolkits_4.3.6/bin/MUPTI_version",
+        "forbidden_patterns": [
+          "(?<![a-z0-9_])libcuda(?![a-z0-9_])",
+          "(?<![a-z0-9_])libcudart(?![a-z0-9_])",
+          "(?<![a-z0-9_])cudart(?![a-z0-9_])",
+          "(?<![a-z0-9_])cublas(?![a-z0-9_])",
+          "(?<![a-z0-9_])cusparse(?![a-z0-9_])",
+          "(?<![a-z0-9_])cusolver(?![a-z0-9_])",
+          "(?<![a-z0-9_])curand(?![a-z0-9_])",
+          "(?<![a-z0-9_])cufft(?![a-z0-9_])",
+          "(?<![a-z0-9_])cupti(?![a-z0-9_])",
+          "(?<![a-z0-9_])nvrtc(?![a-z0-9_])",
+          "(?<![a-z0-9_])nvidia(?![a-z0-9_])"
+        ]
+      }
+    },
+    "t-head": {
+      "profile": {
+        "tool": "generic",
+        "command_template": "/usr/local/PPU_SDK/asight/bin/asys profile --trace hggc -o {profile_stem}.asysrep {command}; rc=$?; if [ -f {profile_stem}.asysrep ]; then /usr/local/PPU_SDK/asight/bin/asys stats --report hggc_ppu_kern_sum --output {profile_output_dir}/hggc_ppu_kern_sum.txt {profile_stem}.asysrep || true; fi; exit $rc",
+        "forbidden_patterns": [
+          "/usr/local/cuda(?:-[^/\\s]*)?/",
+          "/usr/lib(?:64)?/[^\\s]*nvidia",
+          "/opt/nvidia/",
+          "\\blibnvidia[A-Za-z0-9_.-]*\\b"
+        ]
+      }
+    }
+  }
+}

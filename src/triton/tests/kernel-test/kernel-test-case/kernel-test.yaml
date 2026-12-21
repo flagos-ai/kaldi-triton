@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "kind": "kernel",
+  "name": "kernel-test",
+  "description": "Shared full kernel manifest for unified kernel operator tests across platforms.",
+  "platforms": ["nvidia", "ascend", "cambricon", "t-head", "hygon", "mtt"],
+  "tags": ["kernel", "jit"],
+  "metadata": {
+    "backend": "triton",
+    "comparison_policy": "shared-baseline",
+    "input_policy": "shared-baseline-bundle",
+    "timeout_seconds": 1800
+  },
+  "cases": [
+    {"id": "lstm", "name": "lstm", "metadata": {"legacy_module": "lstm"}},
+    {"id": "elementwise", "name": "elementwise", "metadata": {"legacy_module": "elementwise", "covers": ["elementwise_unary", "elementwise_binary"]}},
+    {"id": "vec_rowcol", "name": "vec_rowcol", "metadata": {"legacy_module": "vec_rowcol"}},
+    {"id": "add_diag_vec_mat", "name": "add_diag_vec_mat", "metadata": {"legacy_module": "add_diag_vec_mat"}},
+    {"id": "reduction", "name": "reduction", "metadata": {"legacy_module": "reduction"}},
+    {"id": "softmax_norm", "name": "softmax_norm", "metadata": {"legacy_module": "softmax_norm"}},
+    {"id": "activation_diff", "name": "activation_diff", "metadata": {"legacy_module": "activation_diff"}},
+    {"id": "trace_diag", "name": "trace_diag", "metadata": {"legacy_module": "trace_diag"}},
+    {"id": "copy_ops", "name": "copy_ops", "metadata": {"legacy_module": "copy_ops"}},
+    {"id": "training_ops", "name": "training_ops", "metadata": {"legacy_module": "training_ops"}},
+    {"id": "chain_hmm", "name": "chain_hmm", "metadata": {"legacy_module": "chain_hmm"}},
+    {"id": "spectral", "name": "spectral", "metadata": {"legacy_module": "spectral"}},
+    {"id": "cmvn", "name": "cmvn", "metadata": {"legacy_module": "cmvn"}},
+    {"id": "ivector", "name": "ivector", "metadata": {"legacy_module": "ivector"}},
+    {"id": "vec_seq_ops", "name": "vec_seq_ops", "metadata": {"legacy_module": "vec_seq_ops"}},
+    {"id": "mat_copy_ext", "name": "mat_copy_ext", "metadata": {"legacy_module": "mat_copy_ext"}},
+    {"id": "reduction_ext", "name": "reduction_ext", "metadata": {"legacy_module": "reduction_ext"}},
+    {"id": "sparse_ops", "name": "sparse_ops", "metadata": {"legacy_module": "sparse_ops"}},
+    {"id": "indexed_ops", "name": "indexed_ops", "metadata": {"legacy_module": "indexed_ops"}},
+    {"id": "compress", "name": "compress", "metadata": {"legacy_module": "compress"}},
+    {"id": "fused_ops", "name": "fused_ops", "metadata": {"legacy_module": "fused_ops"}},
+    {"id": "grad_ops", "name": "grad_ops", "metadata": {"legacy_module": "grad_ops"}},
+    {"id": "batched_spectral", "name": "batched_spectral", "metadata": {"legacy_module": "batched_spectral"}},
+    {"id": "batched_cmvn", "name": "batched_cmvn", "metadata": {"legacy_module": "batched_cmvn"}},
+    {"id": "batched_ivector", "name": "batched_ivector", "metadata": {"legacy_module": "batched_ivector"}},
+    {"id": "batched_nnet3", "name": "batched_nnet3", "metadata": {"legacy_module": "batched_nnet3"}},
+    {"id": "cuda_decoder", "name": "cuda_decoder", "metadata": {"legacy_module": "cuda_decoder"}}
+  ]
+}

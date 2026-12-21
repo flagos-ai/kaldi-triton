@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "module": "sparse_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "copy_from_smat_basic",
+      "op": "copy_from_smat",
+      "description": "copy CSR into dense",
+      "params": {
+        "rows": 4,
+        "cols": 5,
+        "stride": 8
+      },
+      "input_keys": [
+        "mat",
+        "row_ptr",
+        "col_idx",
+        "val"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "copy_from_smat_trans_basic",
+      "op": "copy_from_smat_trans",
+      "description": "copy CSR into transposed dense layout",
+      "params": {
+        "smat_rows": 3,
+        "mat_rows": 4,
+        "stride": 6
+      },
+      "input_keys": [
+        "mat",
+        "row_ptr",
+        "col_idx",
+        "val"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "add_smat_basic",
+      "op": "add_smat",
+      "description": "add CSR values into dense",
+      "params": {
+        "rows": 4,
+        "cols": 5,
+        "stride": 8,
+        "alpha": 0.75
+      },
+      "input_keys": [
+        "mat",
+        "row_ptr",
+        "col_idx",
+        "val"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "trace_mat_smat_basic",
+      "op": "trace_mat_smat",
+      "description": "trace dense * sparse products",
+      "params": {
+        "smat_rows": 4,
+        "mat_rows": 4,
+        "stride": 8
+      },
+      "input_keys": [
+        "mat",
+        "row_ptr",
+        "col_idx",
+        "val",
+        "trace_vec"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "select_rows_basic",
+      "op": "select_rows",
+      "description": "select rows from sparse CSR",
+      "params": {
+        "num_selected_rows": 2
+      },
+      "input_keys": [
+        "out_row_ptr",
+        "out_col_idx",
+        "out_val",
+        "row_indexes",
+        "in_row_ptr",
+        "in_col_idx",
+        "in_val"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

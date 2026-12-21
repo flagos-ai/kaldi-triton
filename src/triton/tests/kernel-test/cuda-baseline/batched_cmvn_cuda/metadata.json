@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "module": "batched_cmvn",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "apply_cmvn_small_window",
+      "op": "apply_cmvn",
+      "description": "apply cmvn small window",
+      "params": {
+        "feat_dim": 40,
+        "chunk_size": 64,
+        "num_lanes": 1,
+        "num_channels": 1,
+        "num_fragments": 24,
+        "cmvn_window": 10,
+        "stats_coarsening_factor": 8,
+        "ldi": 48,
+        "ldo": 48,
+        "stridei": 3072,
+        "strideo": 3072,
+        "lds": 1920,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_frames": 64,
+            "current_frame": 0,
+            "last": 1
+          }
+        ]
+      },
+      "atol": 0.1,
+      "rtol": 0.001
+    }
+  ]
+}

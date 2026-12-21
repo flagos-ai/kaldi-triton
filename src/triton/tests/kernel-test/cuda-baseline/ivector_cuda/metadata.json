@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "module": "ivector",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "square_matrix_padded",
+      "op": "square_matrix",
+      "description": "square matrix padded strides",
+      "params": {
+        "num_rows": 17,
+        "num_cols": 23,
+        "ldf": 32,
+        "lds": 32
+      },
+      "input_keys": [
+        "feats",
+        "feats_sq"
+      ],
+      "output_key": "feats_sq",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "splice_features_context",
+      "op": "splice_features",
+      "description": "splice features with left context",
+      "params": {
+        "num_frames": 41,
+        "feat_dim": 13,
+        "left": -2,
+        "size": 5,
+        "ldf": 16,
+        "lds": 80
+      },
+      "input_keys": [
+        "feats",
+        "sfeats"
+      ],
+      "output_key": "sfeats",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "batched_gemv_reduce_main",
+      "op": "batched_gemv_reduce",
+      "description": "batched gemv reduce main path",
+      "params": {
+        "batch_size": 7,
+        "rows": 33,
+        "cols": 19,
+        "lda": 24,
+        "ldx": 40
+      },
+      "input_keys": [
+        "A",
+        "X",
+        "C"
+      ],
+      "output_key": "C",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "matmul_nt_t_alpha_beta",
+      "op": "matmul_nt_t",
+      "description": "matmul nt*t with alpha beta",
+      "params": {
+        "M": 17,
+        "N": 13,
+        "K": 21,
+        "lda": 24,
+        "ldb": 24,
+        "ldc": 16,
+        "alpha": 0.7,
+        "beta": 0.3
+      },
+      "input_keys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "output_key": "C",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "matmul_t_nt_alpha_beta",
+      "op": "matmul_t_nt",
+      "description": "matmul t*nt with alpha beta",
+      "params": {
+        "M": 15,
+        "N": 14,
+        "K": 19,
+        "lda": 16,
+        "ldb": 16,
+        "ldc": 16,
+        "alpha": 1.2,
+        "beta": 0.25
+      },
+      "input_keys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "output_key": "C",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "matvec_t_alpha_beta",
+      "op": "matvec_t",
+      "description": "matvec t with alpha beta",
+      "params": {
+        "rows": 23,
+        "cols": 17,
+        "lda": 24,
+        "alpha": 0.8,
+        "beta": 0.5
+      },
+      "input_keys": [
+        "A",
+        "x",
+        "y"
+      ],
+      "output_key": "y",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "matrix_sum_double_buffer",
+      "op": "get_matrix_sum_double_buffer",
+      "description": "matrix sum double buffer",
+      "params": {
+        "num_rows": 29,
+        "num_cols": 31,
+        "lda": 40,
+        "b": 1,
+        "scale": 0.125
+      },
+      "input_keys": [
+        "A",
+        "retval"
+      ],
+      "output_key": "retval",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "update_linear_quadratic",
+      "op": "update_linear_and_quadratic_terms",
+      "description": "update linear and quadratic terms",
+      "params": {
+        "n": 16,
+        "old_num_frames": 50.0,
+        "prior_offset": 0.7,
+        "max_count": 100
+      },
+      "input_keys": [
+        "cur_tot_weight",
+        "quadratic",
+        "linear"
+      ],
+      "output_key": "quadratic+linear",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

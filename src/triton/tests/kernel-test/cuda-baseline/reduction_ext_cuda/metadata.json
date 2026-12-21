@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "module": "reduction_ext",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "frobenius_small",
+      "op": "frobenius_norm_sq",
+      "description": "frobenius norm small",
+      "params": {
+        "rows": 8,
+        "cols": 16,
+        "mat_stride": 16
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "frobenius_compat",
+      "op": "frobenius_norm_sq",
+      "description": "frobenius norm compat",
+      "params": {
+        "rows": 64,
+        "cols": 40,
+        "mat_stride": 48
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_cols_l0",
+      "op": "transform_reduce_mat_cols",
+      "description": "row reduction l0",
+      "params": {
+        "rows": 16,
+        "cols": 32,
+        "mat_stride": 32,
+        "power": 0.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_cols_l1",
+      "op": "transform_reduce_mat_cols",
+      "description": "row reduction l1",
+      "params": {
+        "rows": 64,
+        "cols": 40,
+        "mat_stride": 48,
+        "power": 1.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_cols_l2",
+      "op": "transform_reduce_mat_cols",
+      "description": "row reduction l2",
+      "params": {
+        "rows": 17,
+        "cols": 33,
+        "mat_stride": 40,
+        "power": 2.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_cols_linf",
+      "op": "transform_reduce_mat_cols",
+      "description": "row reduction linf",
+      "params": {
+        "rows": 96,
+        "cols": 40,
+        "mat_stride": 48,
+        "power": Infinity
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_cols_lp",
+      "op": "transform_reduce_mat_cols",
+      "description": "row reduction lp",
+      "params": {
+        "rows": 19,
+        "cols": 23,
+        "mat_stride": 32,
+        "power": 3.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0003,
+      "rtol": 0.0003
+    },
+    {
+      "id": "transform_rows_l1",
+      "op": "transform_reduce_mat_rows",
+      "description": "col reduction l1",
+      "params": {
+        "rows": 16,
+        "cols": 32,
+        "mat_stride": 32,
+        "power": 1.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "transform_rows_l2",
+      "op": "transform_reduce_mat_rows",
+      "description": "col reduction l2",
+      "params": {
+        "rows": 65,
+        "cols": 31,
+        "mat_stride": 40,
+        "power": 2.0
+      },
+      "input_keys": [
+        "mat",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "group_reduce_basic",
+      "op": "group_transform_reduce",
+      "description": "group reduction basic",
+      "params": {
+        "rows": 8,
+        "cols": 24,
+        "group_size": 3,
+        "src_stride": 32,
+        "y_stride": 8,
+        "power": 2.0
+      },
+      "input_keys": [
+        "x",
+        "y"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "group_reduce_lp",
+      "op": "group_transform_reduce",
+      "description": "group reduction lp",
+      "params": {
+        "rows": 17,
+        "cols": 24,
+        "group_size": 3,
+        "src_stride": 32,
+        "y_stride": 10,
+        "power": 3.0
+      },
+      "input_keys": [
+        "x",
+        "y"
+      ],
+      "atol": 0.0003,
+      "rtol": 0.0003
+    },
+    {
+      "id": "vec_reduce_l0",
+      "op": "vec_transform_reduce",
+      "description": "vector reduction l0",
+      "params": {
+        "dim": 4096,
+        "power": 0.0
+      },
+      "input_keys": [
+        "vec",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "vec_reduce_linf",
+      "op": "vec_transform_reduce",
+      "description": "vector reduction linf",
+      "params": {
+        "dim": 4096,
+        "power": Infinity
+      },
+      "input_keys": [
+        "vec",
+        "result"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

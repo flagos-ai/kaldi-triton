@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "module": "batched_ivector",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "square_basic",
+      "kind": "square_matrix",
+      "description": "single lane square",
+      "seed": 101,
+      "params": {
+        "num_lanes": 1,
+        "chunk_frames": 4,
+        "num_cols": 8,
+        "ldf": 8,
+        "lds": 8,
+        "in_place": false
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "square_multi_lane",
+      "kind": "square_matrix",
+      "description": "multi lane square",
+      "seed": 102,
+      "params": {
+        "num_lanes": 3,
+        "chunk_frames": 8,
+        "num_cols": 16,
+        "ldf": 16,
+        "lds": 16,
+        "in_place": false
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "zero_invalid_basic",
+      "kind": "zero_invalid_posteriors",
+      "description": "basic right-context zeroing",
+      "seed": 201,
+      "params": {
+        "num_lanes": 1,
+        "chunk_size": 8,
+        "num_gauss": 10,
+        "right": 2,
+        "num_chunk_frames": 8,
+        "current_frame": 0,
+        "last": 0
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "zero_invalid_nonzero_frame",
+      "kind": "zero_invalid_posteriors",
+      "description": "continuing chunk with current_frame > 0",
+      "seed": 203,
+      "params": {
+        "num_lanes": 1,
+        "chunk_size": 8,
+        "num_gauss": 8,
+        "right": 2,
+        "num_chunk_frames": 8,
+        "current_frame": 4,
+        "last": 0
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "splice_basic_no_context",
+      "kind": "splice_features",
+      "description": "left=0 right=0",
+      "seed": 301,
+      "params": {
+        "num_lanes": 1,
+        "chunk_size": 8,
+        "feat_dim": 6,
+        "left": 0,
+        "right": 0,
+        "num_chunk_frames": 8,
+        "current_frame": 0,
+        "last": 1
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "splice_with_context",
+      "kind": "splice_features",
+      "description": "left=2 right=2 with stash",
+      "seed": 302,
+      "params": {
+        "num_lanes": 1,
+        "chunk_size": 8,
+        "feat_dim": 4,
+        "left": 2,
+        "right": 2,
+        "num_chunk_frames": 8,
+        "current_frame": 0,
+        "last": 1
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "stash_full_chunk",
+      "kind": "stash_feats",
+      "description": "shift+stash two-phase, chunk >= ssize",
+      "seed": 401,
+      "params": {
+        "chunk_size": 10,
+        "feat_dim": 6,
+        "left": 2,
+        "right": 2,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_frames": 10
+          }
+        ],
+        "num_lanes": 1,
+        "num_channels": 1
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "stash_partial_chunk",
+      "kind": "stash_feats",
+      "description": "shift+stash two-phase, chunk < ssize",
+      "seed": 402,
+      "params": {
+        "chunk_size": 3,
+        "feat_dim": 32,
+        "left": 2,
+        "right": 3,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_frames": 3
+          }
+        ],
+        "num_lanes": 1,
+        "num_channels": 1,
+        "stash_random_init": true
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "stash_multi_lane",
+      "kind": "stash_feats",
+      "description": "shift+stash two-phase, multi-lane channels",
+      "seed": 403,
+      "params": {
+        "chunk_size": 8,
+        "feat_dim": 4,
+        "left": 1,
+        "right": 2,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_frames": 8
+          },
+          {
+            "channel": 1,
+            "num_chunk_frames": 8
+          }
+        ],
+        "num_lanes": 2,
+        "num_channels": 2
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "update_linear_quadratic_basic",
+      "kind": "update_linear_and_quadratic_terms",
+      "description": "prior adjustment for quadratic diagonal and linear[0]",
+      "seed": 501,
+      "params": {
+        "num_lanes": 2,
+        "ivector_dim": 8,
+        "ldq": 8,
+        "prior_offset": 0.7,
+        "posterior_scale": 1.0,
+        "max_count": 100,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_frames": 6,
+            "current_frame": 0
+          },
+          {
+            "channel": 1,
+            "num_chunk_frames": 4,
+            "current_frame": 3
+          }
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compute_linear_term_basic",
+      "kind": "batched_compute_linear_term",
+      "description": "sigma @ X accumulation into linear",
+      "seed": 601,
+      "params": {
+        "num_lanes": 2,
+        "num_gauss": 4,
+        "feat_dim": 6,
+        "ivector_dim": 8,
+        "lds": 8,
+        "ldx": 6
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "convert_sp_to_dense_basic",
+      "kind": "batched_convert_sp_to_dense",
+      "description": "packed symmetric to dense",
+      "seed": 701,
+      "params": {
+        "num_lanes": 2,
+        "n": 5,
+        "lda": 6
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "sum_posteriors_basic",
+      "kind": "batched_sum_posteriors",
+      "description": "posterior reduction into gamma",
+      "seed": 801,
+      "params": {
+        "num_lanes": 2,
+        "chunk_size": 5,
+        "num_gauss": 7,
+        "ldp": 8,
+        "post_scale": 0.5
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "initialize_channels_basic",
+      "kind": "batched_initialize_channels",
+      "description": "channel stash zeroing on first chunk",
+      "seed": 901,
+      "params": {
+        "num_lanes": 2,
+        "num_gauss": 6,
+        "feat_dim": 5,
+        "strideg": 6,
+        "stridex": 30,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "current_frame": 0
+          },
+          {
+            "channel": 1,
+            "current_frame": 0
+          }
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "apply_and_update_stash_basic",
+      "kind": "batched_apply_and_update_stash",
+      "description": "apply gamma/X and accumulate into stashes",
+      "seed": 1001,
+      "params": {
+        "num_lanes": 2,
+        "num_gauss": 6,
+        "feat_dim": 5,
+        "strideg": 6,
+        "stridex": 30,
+        "lds": 5,
+        "strides": 30,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "current_frame": 0
+          },
+          {
+            "channel": 1,
+            "current_frame": 0
+          }
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

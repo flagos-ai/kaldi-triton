@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "module": "compress",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "compress_uint8_sign_padded",
+      "op": "compress_uint8_sign",
+      "description": "uint8 sign compression with padded strides",
+      "params": {
+        "rows": 17,
+        "cols": 31,
+        "src_stride": 40,
+        "dest_stride": 36
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compress_bounds_check_int8",
+      "op": "compress_bounds_check",
+      "description": "bounds-check compression to int8",
+      "params": {
+        "rows": 33,
+        "cols": 23,
+        "src_stride": 32,
+        "dest_stride": 28,
+        "inv_scale": 1.0,
+        "dtype_code": 0
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compress_bounds_check_uint16",
+      "op": "compress_bounds_check",
+      "description": "bounds-check compression to uint16-like int16 storage",
+      "params": {
+        "rows": 19,
+        "cols": 27,
+        "src_stride": 32,
+        "dest_stride": 32,
+        "inv_scale": 0.00390625,
+        "dtype_code": 3
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compress_no_bounds_check_int16",
+      "op": "compress_no_bounds_check",
+      "description": "no-bounds-check compression to int16",
+      "params": {
+        "rows": 21,
+        "cols": 25,
+        "src_stride": 32,
+        "dest_stride": 32,
+        "inv_scale": 1.0,
+        "dtype_code": 2,
+        "safe_range": true
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compress_no_bounds_check_uint16_safe",
+      "op": "compress_no_bounds_check",
+      "description": "no-bounds-check compression to uint16-like int16 safe range",
+      "params": {
+        "rows": 15,
+        "cols": 29,
+        "src_stride": 36,
+        "dest_stride": 36,
+        "inv_scale": 0.00390625,
+        "dtype_code": 3,
+        "safe_range": true
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "uncompress_uint8_scale64",
+      "op": "uncompress",
+      "description": "uncompress uint8 with scale",
+      "params": {
+        "rows": 23,
+        "cols": 17,
+        "src_stride": 24,
+        "dest_stride": 24,
+        "scale": 64.0,
+        "dtype_code": 1
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "uncompress_uint16_scale256",
+      "op": "uncompress",
+      "description": "uncompress uint16-like int16 storage with scale",
+      "params": {
+        "rows": 31,
+        "cols": 13,
+        "src_stride": 16,
+        "dest_stride": 16,
+        "scale": 256.0,
+        "dtype_code": 3
+      },
+      "input_keys": [
+        "src",
+        "dest"
+      ],
+      "output_key": "dest",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

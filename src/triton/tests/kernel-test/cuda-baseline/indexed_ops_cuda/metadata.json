@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "module": "indexed_ops",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "matrix_lookup_basic",
+      "op": "matrix_lookup",
+      "description": "matrix lookup basic",
+      "rows": 8,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 8,
+        "cols": 12,
+        "stride": 16,
+        "indices": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "data",
+        "indices",
+        "output"
+      ]
+    },
+    {
+      "id": "matrix_lookup_compat",
+      "op": "matrix_lookup",
+      "description": "matrix lookup compat",
+      "rows": 33,
+      "cols": 17,
+      "stride": 24,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 33,
+        "cols": 17,
+        "stride": 24,
+        "indices": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            32,
+            16
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            15
+          ]
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "data",
+        "indices",
+        "output"
+      ]
+    },
+    {
+      "id": "comp_obj_deriv_basic",
+      "op": "comp_obj_deriv",
+      "description": "component objective derivative basic",
+      "rows": 6,
+      "cols": 5,
+      "stride": null,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 6,
+        "cols": 5,
+        "z_stride": 8,
+        "z2_stride": 8,
+        "elements": [
+          [
+            0,
+            1,
+            1.0
+          ],
+          [
+            1,
+            3,
+            0.5
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            4,
+            4,
+            1.5
+          ]
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x_data",
+        "z",
+        "z2",
+        "t"
+      ]
+    },
+    {
+      "id": "matrix_add_elements_basic",
+      "op": "matrix_add_elements",
+      "description": "matrix add elements basic",
+      "rows": 8,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 0.5,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 8,
+        "cols": 12,
+        "stride": 16,
+        "alpha": 0.5,
+        "elements": [
+          [
+            0,
+            3,
+            1.5
+          ],
+          [
+            1,
+            5,
+            -0.25
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            3,
+            5,
+            1.0
+          ]
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "data",
+        "x_data"
+      ]
+    },
+    {
+      "id": "matrix_add_indexed_values_basic",
+      "op": "matrix_add_indexed_values",
+      "description": "matrix add indexed values basic",
+      "rows": 8,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 1.25,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 8,
+        "cols": 12,
+        "stride": 16,
+        "alpha": 1.25,
+        "indices": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "data",
+        "indices",
+        "x"
+      ]
+    },
+    {
+      "id": "matrix_add_to_elements_basic",
+      "op": "matrix_add_to_elements",
+      "description": "matrix add to elements with sentinel",
+      "rows": 8,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "rows": 8,
+        "cols": 12,
+        "stride": 16,
+        "alpha": 1.0,
+        "elements": [
+          2,
+          -1,
+          4,
+          0,
+          7,
+          8,
+          2,
+          3
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "mat",
+        "elements"
+      ]
+    },
+    {
+      "id": "vector_copy_elements_non_trans",
+      "op": "vector_copy_elements",
+      "description": "vector copy elements non-transposed",
+      "rows": null,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 0,
+      "params": {
+        "dim": 8,
+        "cols": 12,
+        "stride": 16,
+        "transpose": 0,
+        "elements": [
+          2,
+          0,
+          5,
+          1,
+          6,
+          4,
+          3,
+          2
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "data",
+        "src_mat",
+        "elements"
+      ]
+    },
+    {
+      "id": "vector_copy_elements_trans",
+      "op": "vector_copy_elements",
+      "description": "vector copy elements transposed",
+      "rows": null,
+      "cols": 12,
+      "stride": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "transpose": 1,
+      "params": {
+        "dim": 8,
+        "cols": 12,
+        "stride": 16,
+        "transpose": 1,
+        "elements": [
+          2,
+          0,
+          5,
+          1,
+          6,
+          4,
+          3,
+          2
+        ]
+      },
+      "atol": 0.0002,
+      "rtol": 0.0002,
+      "input_keys": [
+        "data",
+        "src_mat",
+        "elements"
+      ]
+    },
+    {
+      "id": "sy_add_tr2_basic",
+      "op": "sy_add_tr2",
+      "description": "symmetric add tr2 basic",
+      "rows": 8,
+      "cols": 8,
+      "stride": null,
+      "alpha": 0.75,
+      "beta": 0.3,
+      "transpose": 0,
+      "params": {
+        "rows": 8,
+        "cols": 8,
+        "T_stride": 8,
+        "S_stride": 8,
+        "alpha": 0.75,
+        "beta": 0.3
+      },
+      "atol": 0.0003,
+      "rtol": 0.0003,
+      "input_keys": [
+        "T",
+        "S"
+      ]
+    },
+    {
+      "id": "sy_add_tr2_compat",
+      "op": "sy_add_tr2",
+      "description": "symmetric add tr2 compat",
+      "rows": 16,
+      "cols": 16,
+      "stride": null,
+      "alpha": 1.25,
+      "beta": 0.5,
+      "transpose": 0,
+      "params": {
+        "rows": 16,
+        "cols": 16,
+        "T_stride": 24,
+        "S_stride": 24,
+        "alpha": 1.25,
+        "beta": 0.5
+      },
+      "atol": 0.0003,
+      "rtol": 0.0003,
+      "input_keys": [
+        "T",
+        "S"
+      ]
+    }
+  ]
+}

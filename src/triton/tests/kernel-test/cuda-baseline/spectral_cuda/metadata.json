@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "module": "spectral",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "power_spectrum_small",
+      "op": "power_spectrum",
+      "description": "power spectrum basic",
+      "params": {
+        "num_rows": 8,
+        "row_length": 256,
+        "ldi": 258,
+        "ldo": 129,
+        "use_power": true
+      },
+      "input_keys": [
+        "A_in",
+        "A_out"
+      ],
+      "output_key": "A_out",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "power_spectrum_irregular",
+      "op": "power_spectrum",
+      "description": "power spectrum irregular length",
+      "params": {
+        "num_rows": 7,
+        "row_length": 160,
+        "ldi": 162,
+        "ldo": 81,
+        "use_power": true
+      },
+      "input_keys": [
+        "A_in",
+        "A_out"
+      ],
+      "output_key": "A_out",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "dot_log_small",
+      "op": "dot_log",
+      "description": "dot-log basic",
+      "params": {
+        "num_frames": 8,
+        "frame_length": 80,
+        "lds": 96
+      },
+      "input_keys": [
+        "signal_frame",
+        "signal_log_energy"
+      ],
+      "output_key": "signal_log_energy",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "apply_lifter_energy",
+      "op": "apply_lifter_and_floor_energy",
+      "description": "apply lifter and floor energy",
+      "params": {
+        "num_frames": 8,
+        "num_cols": 13,
+        "ldf": 16,
+        "cepstral_lifter": 22.0,
+        "use_energy": true,
+        "energy_floor": 1e-06
+      },
+      "input_keys": [
+        "features",
+        "lifter_coeffs",
+        "log_energy"
+      ],
+      "output_key": "features",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "process_window_direct",
+      "op": "process_window",
+      "description": "process spectral window direct",
+      "params": {
+        "num_frames": 8,
+        "frame_length": 32,
+        "ldw": 40,
+        "ldt": 40,
+        "dither": 0.0,
+        "energy_floor": 1e-06,
+        "remove_dc_offset": true,
+        "preemph_coeff": 0.97,
+        "need_raw_log_energy": true
+      },
+      "input_keys": [
+        "windows",
+        "tmp_windows",
+        "windowing",
+        "log_energy"
+      ],
+      "output_key": "windows+log_energy",
+      "atol": 0.005,
+      "rtol": 0.0005
+    },
+    {
+      "id": "extract_window_direct",
+      "op": "extract_window",
+      "description": "extract spectral window direct",
+      "params": {
+        "wave_dim": 256,
+        "num_frames": 8,
+        "frame_shift": 16,
+        "frame_length": 32,
+        "frame_length_padded": 32,
+        "window_size": 32,
+        "snip_edges": true,
+        "sample_offset": 0,
+        "wlda": 40,
+        "ldw": 256
+      },
+      "input_keys": [
+        "wave",
+        "wave_batched",
+        "windows",
+        "stash"
+      ],
+      "output_key": "windows",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "mel_banks_compute_direct",
+      "op": "mel_banks_compute",
+      "description": "flat mel-filter bank reduction",
+      "params": {
+        "num_frames": 8,
+        "num_bins": 4,
+        "ldf": 16,
+        "ldm": 8,
+        "energy_floor": 1e-06,
+        "use_log": true
+      },
+      "input_keys": [
+        "feats",
+        "mels",
+        "offsets",
+        "sizes",
+        "vecs_flat",
+        "vec_offsets"
+      ],
+      "output_key": "mels",
+      "atol": 0.0002,
+      "rtol": 0.0002
+    }
+  ]
+}

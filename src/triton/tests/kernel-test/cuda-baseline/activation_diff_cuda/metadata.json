@@ -1,0 +1,641 @@
+{
+  "schema_version": "1.0",
+  "module": "activation_diff",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "diff_sigmoid_small",
+      "op": "diff_sigmoid",
+      "description": "diff sigmoid small",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_sigmoid_compat",
+      "op": "diff_sigmoid",
+      "description": "diff sigmoid kaldi compat",
+      "rows": 100,
+      "cols": 111,
+      "mat_stride": 111,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_sigmoid_padded",
+      "op": "diff_sigmoid",
+      "description": "diff sigmoid padded",
+      "rows": 33,
+      "cols": 33,
+      "mat_stride": 64,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_sigmoid_plateau",
+      "op": "diff_sigmoid",
+      "description": "diff sigmoid plateau",
+      "rows": 8,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "plateau",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_tanh_small",
+      "op": "diff_tanh",
+      "description": "diff tanh small",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_tanh_compat",
+      "op": "diff_tanh",
+      "description": "diff tanh kaldi compat",
+      "rows": 100,
+      "cols": 111,
+      "mat_stride": 111,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_tanh_padded",
+      "op": "diff_tanh",
+      "description": "diff tanh padded",
+      "rows": 33,
+      "cols": 33,
+      "mat_stride": 64,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "diff_tanh_y_zero",
+      "op": "diff_tanh",
+      "description": "diff tanh y zero",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "y_zero",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y"
+      ]
+    },
+    {
+      "id": "parametric_relu_small",
+      "op": "parametric_relu",
+      "description": "parametric relu small",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "parametric_relu_compat",
+      "op": "parametric_relu",
+      "description": "parametric relu compat",
+      "rows": 64,
+      "cols": 128,
+      "mat_stride": 128,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "parametric_relu_padded",
+      "op": "parametric_relu",
+      "description": "parametric relu padded",
+      "rows": 33,
+      "cols": 33,
+      "mat_stride": 64,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "parametric_relu_identity",
+      "op": "parametric_relu",
+      "description": "parametric relu identity",
+      "rows": 8,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "identity",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "diff_parametric_relu_small",
+      "op": "diff_parametric_relu",
+      "description": "diff parametric relu small",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "diff_parametric_relu_compat",
+      "op": "diff_parametric_relu",
+      "description": "diff parametric relu compat",
+      "rows": 64,
+      "cols": 128,
+      "mat_stride": 128,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "diff_parametric_relu_padded",
+      "op": "diff_parametric_relu",
+      "description": "diff parametric relu padded",
+      "rows": 33,
+      "cols": 33,
+      "mat_stride": 64,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "diff_parametric_relu_all_pos",
+      "op": "diff_parametric_relu",
+      "description": "diff parametric relu all positive",
+      "rows": 8,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "all_pos",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "e",
+        "y",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "group_pnorm_basic",
+      "op": "group_pnorm",
+      "description": "group pnorm basic",
+      "rows": 16,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 4,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_pnorm_p1",
+      "op": "group_pnorm",
+      "description": "group pnorm p1",
+      "rows": 32,
+      "cols": 32,
+      "mat_stride": 32,
+      "group_size": 8,
+      "power": 1.0,
+      "preset": "randn",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_pnorm_kaldi_k5",
+      "op": "group_pnorm",
+      "description": "group pnorm kaldi compat k5",
+      "rows": 100,
+      "cols": 250,
+      "mat_stride": 250,
+      "group_size": 5,
+      "power": 1.4,
+      "preset": "floor_nonneg",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_pnorm_kaldi_k6",
+      "op": "group_pnorm",
+      "description": "group pnorm kaldi compat k6",
+      "rows": 120,
+      "cols": 120,
+      "mat_stride": 120,
+      "group_size": 6,
+      "power": 2.0,
+      "preset": "floor_nonneg",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_pnorm_gs1",
+      "op": "group_pnorm",
+      "description": "group pnorm group_size 1",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_max_basic",
+      "op": "group_max",
+      "description": "group max basic",
+      "rows": 16,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 4,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_max_floor_relu",
+      "op": "group_max",
+      "description": "group max kaldi compat floor relu",
+      "rows": 100,
+      "cols": 250,
+      "mat_stride": 250,
+      "group_size": 5,
+      "power": 2.0,
+      "preset": "floor_nonneg",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_max_large",
+      "op": "group_max",
+      "description": "group max large",
+      "rows": 120,
+      "cols": 120,
+      "mat_stride": 120,
+      "group_size": 8,
+      "power": 2.0,
+      "preset": "floor_nonneg",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_max_gs1",
+      "op": "group_max",
+      "description": "group max group_size 1",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "x"
+      ]
+    },
+    {
+      "id": "group_max_deriv_small",
+      "op": "group_max_deriv",
+      "description": "group max deriv small",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 2,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "vec",
+        "maxv"
+      ]
+    },
+    {
+      "id": "group_max_deriv_compat",
+      "op": "group_max_deriv",
+      "description": "group max deriv compat",
+      "rows": 128,
+      "cols": 160,
+      "mat_stride": 160,
+      "group_size": 5,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "vec",
+        "maxv"
+      ]
+    },
+    {
+      "id": "group_max_deriv_all_equal",
+      "op": "group_max_deriv",
+      "description": "group max deriv all equal",
+      "rows": 4,
+      "cols": 8,
+      "mat_stride": 8,
+      "group_size": 2,
+      "power": 2.0,
+      "preset": "all_equal",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "vec",
+        "maxv"
+      ]
+    },
+    {
+      "id": "mul_rows_group_mat_small",
+      "op": "mul_rows_group_mat",
+      "description": "mul rows group mat small",
+      "rows": 16,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 4,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "y",
+        "x"
+      ]
+    },
+    {
+      "id": "mul_rows_group_mat_compat",
+      "op": "mul_rows_group_mat",
+      "description": "mul rows group mat kaldi compat",
+      "rows": 150,
+      "cols": 150,
+      "mat_stride": 150,
+      "group_size": 5,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "y",
+        "x"
+      ]
+    },
+    {
+      "id": "mul_rows_group_mat_identity",
+      "op": "mul_rows_group_mat",
+      "description": "mul rows group mat identity",
+      "rows": 8,
+      "cols": 16,
+      "mat_stride": 16,
+      "group_size": 4,
+      "power": 2.0,
+      "preset": "identity",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "y",
+        "x"
+      ]
+    },
+    {
+      "id": "diff_xent_log_small",
+      "op": "diff_xent_log",
+      "description": "diff xent log small",
+      "rows": 8,
+      "cols": 4,
+      "mat_stride": 4,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    },
+    {
+      "id": "diff_xent_mat_small",
+      "op": "diff_xent_mat",
+      "description": "diff xent mat small",
+      "rows": 8,
+      "cols": 4,
+      "mat_stride": 4,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    },
+    {
+      "id": "diff_xent_log_compat",
+      "op": "diff_xent_log",
+      "description": "diff xent log kaldi compat",
+      "rows": 100,
+      "cols": 111,
+      "mat_stride": 111,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    },
+    {
+      "id": "diff_xent_mat_compat",
+      "op": "diff_xent_mat",
+      "description": "diff xent mat kaldi compat",
+      "rows": 100,
+      "cols": 111,
+      "mat_stride": 111,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "randn",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    },
+    {
+      "id": "diff_xent_log_single_row",
+      "op": "diff_xent_log",
+      "description": "diff xent log single row",
+      "rows": 1,
+      "cols": 3,
+      "mat_stride": 3,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "single_row",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    },
+    {
+      "id": "diff_xent_mat_single_row",
+      "op": "diff_xent_mat",
+      "description": "diff xent mat single row",
+      "rows": 1,
+      "cols": 3,
+      "mat_stride": 3,
+      "group_size": 1,
+      "power": 2.0,
+      "preset": "single_row",
+      "atol": 1e-05,
+      "rtol": 1e-05,
+      "input_keys": [
+        "x",
+        "vec_tgt"
+      ]
+    }
+  ]
+}

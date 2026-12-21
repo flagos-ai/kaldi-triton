@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0",
+  "module": "batched_nnet3",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "build_basic_left_context",
+      "op": "build_batch_with_context",
+      "description": "build basic left-context",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 5
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 3,
+            "n_new_frames": 4
+          }
+        ],
+        "num_channels": 3,
+        "total_context": 7,
+        "max_frames": 16,
+        "input_dim": 32,
+        "ivector_dim": 20,
+        "total_left": 4
+      },
+      "input_keys": [
+        "contexts",
+        "features_0",
+        "ivector_0",
+        "features_1",
+        "ivector_1"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "build_single_batch",
+      "op": "build_batch_with_context",
+      "description": "build single batch",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 6
+          }
+        ],
+        "num_channels": 2,
+        "total_context": 8,
+        "max_frames": 16,
+        "input_dim": 64,
+        "ivector_dim": 16,
+        "total_left": 3
+      },
+      "input_keys": [
+        "contexts",
+        "features_0",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "build_large_dim",
+      "op": "build_batch_with_context",
+      "description": "build large dim",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 2,
+            "n_new_frames": 8
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 10,
+        "max_frames": 20,
+        "input_dim": 256,
+        "ivector_dim": 40,
+        "total_left": 4
+      },
+      "input_keys": [
+        "contexts",
+        "features_0",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "build_multi_slot",
+      "op": "build_batch_with_context",
+      "description": "build multi-slot",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 3
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 5,
+            "n_new_frames": 2
+          },
+          {
+            "channel": 2,
+            "n_frames_already_in_context": 1,
+            "n_new_frames": 7
+          }
+        ],
+        "num_channels": 3,
+        "total_context": 9,
+        "max_frames": 18,
+        "input_dim": 48,
+        "ivector_dim": 24,
+        "total_left": 2
+      },
+      "input_keys": [
+        "contexts",
+        "features_0",
+        "ivector_0",
+        "features_1",
+        "ivector_1",
+        "features_2",
+        "ivector_2"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "build_no_left_dup",
+      "op": "build_batch_with_context",
+      "description": "build no-left-dup",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 4,
+            "n_new_frames": 4
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 8,
+        "max_frames": 16,
+        "input_dim": 96,
+        "ivector_dim": 12,
+        "total_left": 4
+      },
+      "input_keys": [
+        "contexts",
+        "features_0",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "flush_basic",
+      "op": "build_batch_with_context_context_flush",
+      "description": "flush basic",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 5,
+            "n_new_frames": 0
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 3,
+            "n_new_frames": 0
+          }
+        ],
+        "num_channels": 2,
+        "total_context": 8,
+        "max_frames": 16,
+        "input_dim": 32,
+        "ivector_dim": 20,
+        "total_right": 3
+      },
+      "input_keys": [
+        "contexts",
+        "ivector_0",
+        "ivector_1"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "flush_single_frame",
+      "op": "build_batch_with_context_context_flush",
+      "description": "flush single frame",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 1,
+            "n_new_frames": 0
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 8,
+        "max_frames": 12,
+        "input_dim": 64,
+        "ivector_dim": 16,
+        "total_right": 4
+      },
+      "input_keys": [
+        "contexts",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "flush_large_context",
+      "op": "build_batch_with_context_context_flush",
+      "description": "flush large context",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 8,
+            "n_new_frames": 0
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 12,
+        "max_frames": 20,
+        "input_dim": 128,
+        "ivector_dim": 32,
+        "total_right": 5
+      },
+      "input_keys": [
+        "contexts",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "flush_multi_slot",
+      "op": "build_batch_with_context_context_flush",
+      "description": "flush multi-slot",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 2,
+            "n_new_frames": 0
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 6,
+            "n_new_frames": 0
+          },
+          {
+            "channel": 2,
+            "n_frames_already_in_context": 4,
+            "n_new_frames": 0
+          }
+        ],
+        "num_channels": 3,
+        "total_context": 10,
+        "max_frames": 18,
+        "input_dim": 40,
+        "ivector_dim": 24,
+        "total_right": 3
+      },
+      "input_keys": [
+        "contexts",
+        "ivector_0",
+        "ivector_1",
+        "ivector_2"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "flush_wide_dim",
+      "op": "build_batch_with_context_context_flush",
+      "description": "flush wide dim",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 7,
+            "n_new_frames": 0
+          }
+        ],
+        "num_channels": 2,
+        "total_context": 12,
+        "max_frames": 20,
+        "input_dim": 256,
+        "ivector_dim": 48,
+        "total_right": 2
+      },
+      "input_keys": [
+        "contexts",
+        "ivector_0"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_basic",
+      "op": "save_context_from_batch",
+      "description": "save basic",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 5
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 3,
+            "n_new_frames": 4
+          }
+        ],
+        "num_channels": 2,
+        "total_context": 7,
+        "max_frames": 16,
+        "input_dim": 32,
+        "total_left": 4,
+        "total_right": 3
+      },
+      "input_keys": [
+        "batch_with_context"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_clipped",
+      "op": "save_context_from_batch",
+      "description": "save clipped",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 6,
+            "n_new_frames": 6
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 8,
+        "max_frames": 18,
+        "input_dim": 64,
+        "total_left": 4,
+        "total_right": 4
+      },
+      "input_keys": [
+        "batch_with_context"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_first_chunk",
+      "op": "save_context_from_batch",
+      "description": "save first chunk",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 3
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 6,
+        "max_frames": 12,
+        "input_dim": 48,
+        "total_left": 2,
+        "total_right": 4
+      },
+      "input_keys": [
+        "batch_with_context"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_multi_slot",
+      "op": "save_context_from_batch",
+      "description": "save multi-slot",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 0,
+            "n_new_frames": 4
+          },
+          {
+            "channel": 1,
+            "n_frames_already_in_context": 2,
+            "n_new_frames": 5
+          },
+          {
+            "channel": 2,
+            "n_frames_already_in_context": 4,
+            "n_new_frames": 1
+          }
+        ],
+        "num_channels": 3,
+        "total_context": 7,
+        "max_frames": 16,
+        "input_dim": 40,
+        "total_left": 3,
+        "total_right": 4
+      },
+      "input_keys": [
+        "batch_with_context"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_wide_dim",
+      "op": "save_context_from_batch",
+      "description": "save wide dim",
+      "params": {
+        "slot_cfgs": [
+          {
+            "channel": 0,
+            "n_frames_already_in_context": 5,
+            "n_new_frames": 2
+          }
+        ],
+        "num_channels": 1,
+        "total_context": 9,
+        "max_frames": 18,
+        "input_dim": 256,
+        "total_left": 4,
+        "total_right": 5
+      },
+      "input_keys": [
+        "batch_with_context"
+      ],
+      "atol": 0.0001,
+      "rtol": 0.0
+    }
+  ]
+}

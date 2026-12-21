@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "module": "softmax_norm",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "softmax_small",
+      "op": "softmax",
+      "description": "softmax small",
+      "rows": 4,
+      "cols": 8,
+      "input_stride": 8,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "softmax_compat",
+      "op": "softmax",
+      "description": "softmax kaldi compat",
+      "rows": 20,
+      "cols": 30,
+      "input_stride": 30,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "softmax_large",
+      "op": "softmax",
+      "description": "softmax large",
+      "rows": 128,
+      "cols": 256,
+      "input_stride": 256,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "softmax_padded",
+      "op": "softmax",
+      "description": "softmax padded",
+      "rows": 33,
+      "cols": 100,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "log_softmax_small",
+      "op": "log_softmax",
+      "description": "log softmax small",
+      "rows": 4,
+      "cols": 8,
+      "input_stride": 8,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "log_softmax_compat",
+      "op": "log_softmax",
+      "description": "log softmax compat",
+      "rows": 64,
+      "cols": 128,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "log_softmax_large",
+      "op": "log_softmax",
+      "description": "log softmax large",
+      "rows": 128,
+      "cols": 300,
+      "input_stride": 300,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "log_softmax_padded",
+      "op": "log_softmax",
+      "description": "log softmax padded",
+      "rows": 33,
+      "cols": 100,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0005,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "diff_softmax_small",
+      "op": "diff_softmax",
+      "description": "diff softmax small",
+      "rows": 4,
+      "cols": 8,
+      "input_stride": 8,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "value",
+        "diff"
+      ]
+    },
+    {
+      "id": "diff_softmax_medium",
+      "op": "diff_softmax",
+      "description": "diff softmax medium",
+      "rows": 64,
+      "cols": 128,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "value",
+        "diff"
+      ]
+    },
+    {
+      "id": "diff_softmax_single_row",
+      "op": "diff_softmax",
+      "description": "diff softmax single row",
+      "rows": 1,
+      "cols": 64,
+      "input_stride": 64,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "value",
+        "diff"
+      ]
+    },
+    {
+      "id": "diff_softmax_padded",
+      "op": "diff_softmax",
+      "description": "diff softmax padded",
+      "rows": 33,
+      "cols": 33,
+      "input_stride": 64,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "value",
+        "diff"
+      ]
+    },
+    {
+      "id": "diff_log_softmax_small",
+      "op": "diff_log_softmax",
+      "description": "diff log softmax small",
+      "rows": 4,
+      "cols": 8,
+      "input_stride": 8,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "out_value",
+        "out_deriv"
+      ]
+    },
+    {
+      "id": "diff_log_softmax_medium",
+      "op": "diff_log_softmax",
+      "description": "diff log softmax medium",
+      "rows": 64,
+      "cols": 128,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "out_value",
+        "out_deriv"
+      ]
+    },
+    {
+      "id": "diff_log_softmax_single_row",
+      "op": "diff_log_softmax",
+      "description": "diff log softmax single row",
+      "rows": 1,
+      "cols": 64,
+      "input_stride": 64,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "out_value",
+        "out_deriv"
+      ]
+    },
+    {
+      "id": "diff_log_softmax_padded",
+      "op": "diff_log_softmax",
+      "description": "diff log softmax padded",
+      "rows": 33,
+      "cols": 33,
+      "input_stride": 64,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "out_value",
+        "out_deriv"
+      ]
+    },
+    {
+      "id": "normalize_basic",
+      "op": "normalize_per_row",
+      "description": "normalize per row basic",
+      "rows": 64,
+      "cols": 128,
+      "input_stride": 128,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "normalize_compat",
+      "op": "normalize_per_row",
+      "description": "normalize per row compat",
+      "rows": 20,
+      "cols": 30,
+      "input_stride": 30,
+      "target_rms": 0.3456,
+      "add_log_stddev": true,
+      "preset": "scaled_signed",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "normalize_v2_relu",
+      "op": "normalize_per_row",
+      "description": "normalize per row v2 relu",
+      "rows": 128,
+      "cols": 1024,
+      "input_stride": 1024,
+      "target_rms": 0.3456,
+      "add_log_stddev": false,
+      "preset": "relu_scaled",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    },
+    {
+      "id": "normalize_near_zero",
+      "op": "normalize_per_row",
+      "description": "normalize per row near zero",
+      "rows": 32,
+      "cols": 64,
+      "input_stride": 64,
+      "target_rms": 1.0,
+      "add_log_stddev": false,
+      "preset": "near_zero",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "input_keys": [
+        "input"
+      ]
+    }
+  ]
+}

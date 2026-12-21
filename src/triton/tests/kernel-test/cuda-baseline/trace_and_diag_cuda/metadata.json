@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0",
+  "module": "trace_and_diag",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "trace_trans_small",
+      "op": "trace_mat_mat_trans",
+      "description": "trace mat mat trans small",
+      "rows": 1,
+      "cols": 1,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 1,
+      "b_stride": 1,
+      "b_rows": 1,
+      "b_cols": 1
+    },
+    {
+      "id": "trace_trans_padded",
+      "op": "trace_mat_mat_trans",
+      "description": "trace mat mat trans padded",
+      "rows": 7,
+      "cols": 13,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 16,
+      "b_stride": 16,
+      "b_rows": 7,
+      "b_cols": 13
+    },
+    {
+      "id": "trace_trans_large",
+      "op": "trace_mat_mat_trans",
+      "description": "trace mat mat trans large",
+      "rows": 128,
+      "cols": 256,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 256,
+      "b_stride": 256,
+      "b_rows": 128,
+      "b_cols": 256
+    },
+    {
+      "id": "trace_trans_kaldi_compat",
+      "op": "trace_mat_mat_trans",
+      "description": "trace mat mat trans kaldi compat bias",
+      "rows": 200,
+      "cols": 200,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "bias",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 200,
+      "b_stride": 200,
+      "b_rows": 200,
+      "b_cols": 200
+    },
+    {
+      "id": "trace_square",
+      "op": "trace_mat_mat",
+      "description": "trace mat mat square",
+      "rows": 8,
+      "cols": 8,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 8,
+      "b_stride": 8,
+      "b_rows": 8,
+      "b_cols": 8
+    },
+    {
+      "id": "trace_rect",
+      "op": "trace_mat_mat",
+      "description": "trace mat mat rectangular",
+      "rows": 16,
+      "cols": 32,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 32,
+      "b_stride": 16,
+      "b_rows": 32,
+      "b_cols": 16
+    },
+    {
+      "id": "trace_padded",
+      "op": "trace_mat_mat",
+      "description": "trace mat mat padded",
+      "rows": 33,
+      "cols": 17,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 24,
+      "b_stride": 40,
+      "b_rows": 17,
+      "b_cols": 33
+    },
+    {
+      "id": "trace_kaldi_compat",
+      "op": "trace_mat_mat",
+      "description": "trace mat mat kaldi compat bias",
+      "rows": 250,
+      "cols": 250,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "bias",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "a",
+        "b"
+      ],
+      "a_stride": 250,
+      "b_stride": 250,
+      "b_rows": 250,
+      "b_cols": 250
+    },
+    {
+      "id": "add_diag_mnt_small",
+      "op": "add_diag_mat_mat_mnt",
+      "description": "add diag mat mat MNT small",
+      "rows": 8,
+      "cols": 16,
+      "alpha": 0.5,
+      "beta": 2.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 16,
+      "n_stride": 16,
+      "n_rows": 8,
+      "n_cols": 16
+    },
+    {
+      "id": "add_diag_mnt_padded",
+      "op": "add_diag_mat_mat_mnt",
+      "description": "add diag mat mat MNT padded",
+      "rows": 33,
+      "cols": 17,
+      "alpha": -0.5,
+      "beta": 0.25,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 24,
+      "n_stride": 24,
+      "n_rows": 33,
+      "n_cols": 17
+    },
+    {
+      "id": "add_diag_mnt_compat",
+      "op": "add_diag_mat_mat_mnt",
+      "description": "add diag mat mat MNT compat",
+      "rows": 100,
+      "cols": 50,
+      "alpha": 0.5,
+      "beta": 2.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 50,
+      "n_stride": 50,
+      "n_rows": 100,
+      "n_cols": 50
+    },
+    {
+      "id": "add_diag_mtn_small",
+      "op": "add_diag_mat_mat_mtn",
+      "description": "add diag mat mat MTN small",
+      "rows": 8,
+      "cols": 16,
+      "alpha": 1.5,
+      "beta": 0.5,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 16,
+      "n_stride": 16,
+      "n_rows": 8,
+      "n_cols": 16
+    },
+    {
+      "id": "add_diag_mtn_padded",
+      "op": "add_diag_mat_mat_mtn",
+      "description": "add diag mat mat MTN padded",
+      "rows": 33,
+      "cols": 17,
+      "alpha": 2.0,
+      "beta": 0.25,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 24,
+      "n_stride": 24,
+      "n_rows": 33,
+      "n_cols": 17
+    },
+    {
+      "id": "add_diag_mtn_compat",
+      "op": "add_diag_mat_mat_mtn",
+      "description": "add diag mat mat MTN compat",
+      "rows": 100,
+      "cols": 50,
+      "alpha": 1.5,
+      "beta": 0.5,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 50,
+      "n_stride": 50,
+      "n_rows": 100,
+      "n_cols": 50
+    },
+    {
+      "id": "add_diag_mn_small",
+      "op": "add_diag_mat_mat_mn",
+      "description": "add diag mat mat MN small",
+      "rows": 8,
+      "cols": 16,
+      "alpha": 2.0,
+      "beta": 1.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 16,
+      "n_stride": 8,
+      "n_rows": 16,
+      "n_cols": 8
+    },
+    {
+      "id": "add_diag_mn_padded",
+      "op": "add_diag_mat_mat_mn",
+      "description": "add diag mat mat MN padded",
+      "rows": 33,
+      "cols": 17,
+      "alpha": -1.0,
+      "beta": 0.5,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 24,
+      "n_stride": 40,
+      "n_rows": 17,
+      "n_cols": 33
+    },
+    {
+      "id": "add_diag_mn_compat",
+      "op": "add_diag_mat_mat_mn",
+      "description": "add diag mat mat MN compat",
+      "rows": 64,
+      "cols": 128,
+      "alpha": 2.0,
+      "beta": 1.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "m",
+        "n",
+        "v_init"
+      ],
+      "m_stride": 128,
+      "n_stride": 64,
+      "n_rows": 128,
+      "n_cols": 64
+    },
+    {
+      "id": "set_diag_square",
+      "op": "set_diag",
+      "description": "set diag square",
+      "rows": 64,
+      "cols": 64,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.5,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "mat"
+      ],
+      "mat_stride": 64
+    },
+    {
+      "id": "set_diag_rect",
+      "op": "set_diag",
+      "description": "set diag rectangular",
+      "rows": 8,
+      "cols": 5,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": -2.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "mat"
+      ],
+      "mat_stride": 5
+    },
+    {
+      "id": "set_diag_padded",
+      "op": "set_diag",
+      "description": "set diag padded",
+      "rows": 33,
+      "cols": 17,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 3.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "mat"
+      ],
+      "mat_stride": 24
+    },
+    {
+      "id": "set_diag_packed_small",
+      "op": "set_diag_packed",
+      "description": "set diag packed small",
+      "rows": 8,
+      "cols": 8,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": -0.5,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "packed"
+      ]
+    },
+    {
+      "id": "add_diag_packed_medium",
+      "op": "add_diag_packed",
+      "description": "add diag packed medium",
+      "rows": 16,
+      "cols": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.5,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "packed"
+      ]
+    },
+    {
+      "id": "scale_diag_packed_medium",
+      "op": "scale_diag_packed",
+      "description": "scale diag packed medium",
+      "rows": 16,
+      "cols": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": -1.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "packed"
+      ]
+    },
+    {
+      "id": "vec_copy_diag_from_packed_small",
+      "op": "vec_copy_diag_from_packed",
+      "description": "vec copy diag from packed small",
+      "rows": 16,
+      "cols": 16,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "packed"
+      ]
+    },
+    {
+      "id": "vec_copy_diag_from_packed_compat",
+      "op": "vec_copy_diag_from_packed",
+      "description": "vec copy diag from packed kaldi compat",
+      "rows": 300,
+      "cols": 300,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "value": 0.0,
+      "preset": "randn",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "input_keys": [
+        "packed"
+      ]
+    }
+  ]
+}

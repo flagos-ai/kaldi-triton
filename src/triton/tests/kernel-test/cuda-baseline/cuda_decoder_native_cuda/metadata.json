@@ -1,0 +1,819 @@
+{
+  "schema_version": "1.0",
+  "module": "cuda_decoder_native",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 42,
+  "fixture_version": "cuda_decoder_l1_fixture_v1 + layered_branch_merge_v1",
+  "source_manifests": [
+    "native_cuda_manifest.json",
+    "native_api_cuda_manifest.json"
+  ],
+  "cases": [
+    {
+      "id": "init_hashmap_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "654baddf4967e8f3",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "initialize_initial_lane_default",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "f0621418397fbb2d",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "init_decoding_on_device_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "560d1a5d0585810f",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "load_channels_state_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "28134a57fa7a2cc5",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_channels_state_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "356de6f6ad46080a",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_lane_offsets_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "61e32f68064ed837",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "concatenate_lanes_data_infotoken",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "40beb1f01813f6ad",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step1_step2_nofinal",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "f4b0cda64610f469",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step1_step2_final",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "59ff56e1b631c1f8",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step3_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "286f77cae19bb2b",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_costs_histogram_main",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "ee6d09963b31d336",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_costs_histogram_aux",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "9c5fd0ee6a6cd163",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "update_beam_using_histogram_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "386b53dfb32149a1",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "clear_hashmap_representative",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "e41af9f439a17c9",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "reset_for_frame_and_estimate_cutoff_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "caa3bc563ab91714",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "post_expand_emit_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "86258c1d1cef75bb",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "post_expand_nonemit_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "cbf5a4a2d921a0be",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "post_contract_and_preprocess_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "89cf2efe25882962",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "fill_hashmap_with_main_q_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "5aa5800a184678f7",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "nonemitting_preprocess_and_contract_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "4ee3e098ab24186e",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "expand_arcs_nonemit_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "17ede0c2f743f87d",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "expand_arcs_emit_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "b5cbe630c951bbca",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "emitting_preprocess_step1_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "8b834fa385ad089a",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "emitting_preprocess_step2_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "3616c5e9e44a378f",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "emitting_preprocess_step3_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "bc6c34c292baf37c",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "emitting_preprocess_step4_basic",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "ab1162a285753709",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "init_hashmap_capacity_one",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "3c6869342b9675d4",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_lane_offsets_all_zero",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "ae1ddfd359c730e5",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "concatenate_lanes_data_single_word",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "9f12a89a47d8b945",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step1_step2_q_limit_clamp",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "e7dbcbcd7132a07f",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_costs_histogram_lane_skip",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "e291666ef9abbad5",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "clear_hashmap_with_empty_lane",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "2e6ae77e5e074ee9",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "init_hashmap_capacity_boundary_large",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "95d739cf6ed387ba",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "init_decoding_on_device_many_channels",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "d673de3d3b8c7261",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "load_channels_state_many_lanes",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "72513eab216d40c2",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "save_channels_state_many_lanes",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "551d8fa2c615aacb",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_lane_offsets_many_lanes",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "2359f8ba93d8913c",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "concatenate_lanes_data_many_lanes",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "a3bb13a568423083",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step1_step2_large_q_limit",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "c5a47ed133abb0d7",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_costs_histogram_large_q_limit",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "cfd8216c464873ea",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "clear_hashmap_capacity_boundary",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "a86821770f77f28f",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "update_beam_using_histogram_no_hit",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "6137c1a52c72dc28",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "compute_costs_histogram_empty_and_edges",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "9dacd42a61010c6f",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "get_best_cost_step1_step2_final_oob_states",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "ae70c0e17889dd4a",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "reset_for_frame_and_estimate_cutoff_no_arc",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "f1cb63712c1ef516",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "expand_arcs_emit_overflow",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "98f322b9fbd92cba",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "expand_arcs_nonemit_no_successor",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "df531b2a79319973",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "nonemitting_preprocess_and_contract_overflow",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "c9d98aa265bd712e",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "fill_hashmap_with_main_q_collision_dedup",
+      "kind": "native_kernel",
+      "input_keys": [
+        "input_projection_i32",
+        "input_contract_u8"
+      ],
+      "expected_key": "expected_output_projection_i32",
+      "input_checksum_fnv1a64": "882b674bc08b0d2",
+      "expected_output_checksum_fnv1a64": "29f9ce11607cb325",
+      "output_checksum_kind": "lane_queue_header_projection_v1",
+      "fixture_version": "cuda_decoder_l1_fixture_v1",
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    {
+      "id": "AdvanceDecoding_sequence",
+      "kind": "native_api",
+      "input_keys": [
+        "likelihoods_f32",
+        "input_contract_u8",
+        "fst_arcs_i32",
+        "fst_arc_weights_f32",
+        "fst_final_weights_f32"
+      ],
+      "expected_key": "expected_output_checksum_u8",
+      "input_checksum_fnv1a64": "6131c526fbb67f2f",
+      "expected_output_checksum_fnv1a64": "a0756cf742e98749",
+      "output_checksum_kind": "canonical_output_checksum",
+      "fixture_version": "layered_branch_merge_v1",
+      "atol": 0.0,
+      "rtol": 0.0,
+      "input_shape": [
+        50,
+        32
+      ],
+      "expected_canonical_best_path_key": "expected_canonical_best_path_u8"
+    },
+    {
+      "id": "GetBestPath_after_AdvanceDecoding",
+      "kind": "native_api",
+      "input_keys": [
+        "likelihoods_f32",
+        "input_contract_u8",
+        "fst_arcs_i32",
+        "fst_arc_weights_f32",
+        "fst_final_weights_f32"
+      ],
+      "expected_key": "expected_output_checksum_u8",
+      "input_checksum_fnv1a64": "6131c526fbb67f2f",
+      "expected_output_checksum_fnv1a64": "a0756cf742e98749",
+      "output_checksum_kind": "canonical_output_checksum",
+      "fixture_version": "layered_branch_merge_v1",
+      "atol": 0.0,
+      "rtol": 0.0,
+      "input_shape": [
+        50,
+        32
+      ],
+      "expected_canonical_best_path_key": "expected_canonical_best_path_u8"
+    },
+    {
+      "id": "FullDecoderFlow",
+      "kind": "native_api",
+      "input_keys": [
+        "likelihoods_f32",
+        "input_contract_u8",
+        "fst_arcs_i32",
+        "fst_arc_weights_f32",
+        "fst_final_weights_f32"
+      ],
+      "expected_key": "expected_output_checksum_u8",
+      "input_checksum_fnv1a64": "6131c526fbb67f2f",
+      "expected_output_checksum_fnv1a64": "a0756cf742e98749",
+      "output_checksum_kind": "canonical_output_checksum",
+      "fixture_version": "layered_branch_merge_v1",
+      "atol": 0.0,
+      "rtol": 0.0,
+      "input_shape": [
+        50,
+        32
+      ],
+      "expected_canonical_best_path_key": "expected_canonical_best_path_u8"
+    }
+  ],
+  "replay_contract": "Execute the native C++ harness with the recorded case/workload and compare input and canonical output checksums."
+}

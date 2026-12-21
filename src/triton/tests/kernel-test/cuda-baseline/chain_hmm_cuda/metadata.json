@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "module": "chain_hmm",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "chain_forward_small",
+      "op": "chain_hmm_forward",
+      "description": "chain hmm forward small",
+      "params": {
+        "num_sequences": 4,
+        "num_hmm_states": 8,
+        "num_pdf": 5,
+        "prob_stride": 8
+      },
+      "input_keys": [
+        "bt_pairs",
+        "bt_hmm_state",
+        "bt_pdf_id",
+        "bt_prob",
+        "ft_pairs",
+        "ft_hmm_state",
+        "ft_pdf_id",
+        "ft_prob",
+        "probs",
+        "prev_alpha",
+        "this_alpha"
+      ],
+      "output_key": "this_alpha",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "chain_forward_padded",
+      "op": "chain_hmm_forward",
+      "description": "chain hmm forward padded stride",
+      "params": {
+        "num_sequences": 17,
+        "num_hmm_states": 12,
+        "num_pdf": 7,
+        "prob_stride": 20
+      },
+      "input_keys": [
+        "bt_pairs",
+        "bt_hmm_state",
+        "bt_pdf_id",
+        "bt_prob",
+        "ft_pairs",
+        "ft_hmm_state",
+        "ft_pdf_id",
+        "ft_prob",
+        "probs",
+        "prev_alpha",
+        "this_alpha"
+      ],
+      "output_key": "this_alpha",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "chain_backward_small",
+      "op": "chain_hmm_backward",
+      "description": "chain hmm backward small",
+      "params": {
+        "num_sequences": 4,
+        "num_hmm_states": 8,
+        "num_pdf": 5,
+        "prob_stride": 8,
+        "deriv_stride": 8
+      },
+      "input_keys": [
+        "bt_pairs",
+        "bt_hmm_state",
+        "bt_pdf_id",
+        "bt_prob",
+        "ft_pairs",
+        "ft_hmm_state",
+        "ft_pdf_id",
+        "ft_prob",
+        "probs",
+        "prev_alpha",
+        "this_alpha",
+        "next_beta",
+        "this_beta",
+        "log_prob_deriv"
+      ],
+      "output_key": "this_beta+log_prob_deriv",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "chain_backward_padded",
+      "op": "chain_hmm_backward",
+      "description": "chain hmm backward padded stride",
+      "params": {
+        "num_sequences": 9,
+        "num_hmm_states": 16,
+        "num_pdf": 6,
+        "prob_stride": 12,
+        "deriv_stride": 14
+      },
+      "input_keys": [
+        "bt_pairs",
+        "bt_hmm_state",
+        "bt_pdf_id",
+        "bt_prob",
+        "ft_pairs",
+        "ft_hmm_state",
+        "ft_pdf_id",
+        "ft_prob",
+        "probs",
+        "prev_alpha",
+        "this_alpha",
+        "next_beta",
+        "this_beta",
+        "log_prob_deriv"
+      ],
+      "output_key": "this_beta+log_prob_deriv",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "penalize_small",
+      "op": "penalize_out_of_range",
+      "description": "penalize out of range small",
+      "params": {
+        "rows": 8,
+        "cols": 16,
+        "in_stride": 20,
+        "out_stride": 20,
+        "limit": 1.5,
+        "scale": 0.2
+      },
+      "input_keys": [
+        "in_data",
+        "out_deriv"
+      ],
+      "output_key": "out_deriv",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "penalize_padded",
+      "op": "penalize_out_of_range",
+      "description": "penalize out of range padded",
+      "params": {
+        "rows": 33,
+        "cols": 17,
+        "in_stride": 24,
+        "out_stride": 24,
+        "limit": 2.0,
+        "scale": 0.05
+      },
+      "input_keys": [
+        "in_data",
+        "out_deriv"
+      ],
+      "output_key": "out_deriv",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

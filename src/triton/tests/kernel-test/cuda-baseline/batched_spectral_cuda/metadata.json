@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "module": "batched_spectral",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "power_spectrum_basic",
+      "kind": "power_spectrum",
+      "description": "A_in -> A_out, DC/Nyquist power bins",
+      "seed": 101,
+      "params": {
+        "total_rows": 8,
+        "row_length": 256
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    },
+    {
+      "id": "update_stash_basic_single_lane",
+      "kind": "update_stash",
+      "description": "stash[channel] stores last num_stash samples of wave[lane]",
+      "seed": 201,
+      "params": {
+        "num_channels": 2,
+        "num_lanes": 1,
+        "ldw": 200,
+        "num_stash": 64,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_samples": 200
+          }
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    },
+    {
+      "id": "dot_log_basic",
+      "kind": "dot_log",
+      "description": "log(sum(x^2)) per (lane, frame)",
+      "seed": 301,
+      "params": {
+        "max_chunk_frames": 4,
+        "num_lanes": 2,
+        "frame_length": 64
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    },
+    {
+      "id": "apply_lifter_basic_lifter",
+      "kind": "apply_lifter",
+      "description": "apply lifter coeffs and write energy to col0 (use_energy baked in AOT)",
+      "seed": 401,
+      "params": {
+        "num_lanes": 2,
+        "max_chunk_frames": 4,
+        "num_cols": 13,
+        "cepstral_lifter": 22.0,
+        "energy_floor": 1e-06,
+        "ldf": 16
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    },
+    {
+      "id": "mel_banks_basic",
+      "kind": "mel_banks",
+      "description": "mels = log(max(dot(feats, vec), floor)) (use_log baked in AOT)",
+      "seed": 501,
+      "params": {
+        "num_lanes": 2,
+        "max_chunk_frames": 4,
+        "num_bins": 23,
+        "bin_size": 10,
+        "ldf": 129,
+        "energy_floor": 1e-06
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    },
+    {
+      "id": "process_window_basic",
+      "kind": "process_window",
+      "description": "dc removal + preemph + windowing + log_energy (constexprs baked in AOT)",
+      "seed": 601,
+      "params": {
+        "num_lanes": 1,
+        "max_chunk_frames": 3,
+        "frame_length": 64,
+        "dither": 0.0,
+        "energy_floor": 1e-06,
+        "preemph_coeff": 0.97
+      },
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    {
+      "id": "extract_window_basic",
+      "kind": "extract_window",
+      "description": "extract windows from wave with stash support",
+      "seed": 701,
+      "params": {
+        "num_lanes": 1,
+        "num_channels": 1,
+        "max_chunk_frames": 3,
+        "frame_shift": 10,
+        "frame_length": 20,
+        "frame_length_padded": 32,
+        "window_size": 20,
+        "wave_length": 100,
+        "ssize": 64,
+        "lane_cfgs": [
+          {
+            "channel": 0,
+            "num_chunk_samples": 100,
+            "current_sample": 0,
+            "num_chunk_frames": 3,
+            "current_frame": 0
+          }
+        ]
+      },
+      "atol": 0.0001,
+      "rtol": 0.001
+    }
+  ]
+}

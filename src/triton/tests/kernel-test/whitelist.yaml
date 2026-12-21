@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skip_cases": [],
+  "known_failures": [],
+  "platforms": {
+    "nvidia": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "ascend": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "cambricon": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "t-head": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "moore_threads": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "mtt": {
+      "skip_cases": [],
+      "known_failures": []
+    },
+    "hygon": {
+      "skip_cases": [],
+      "known_failures": []
+    }
+  }
+}

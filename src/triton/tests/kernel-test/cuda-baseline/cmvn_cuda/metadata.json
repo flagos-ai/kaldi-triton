@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "module": "cmvn",
+  "backend": "cuda",
+  "format": "metadata.json + tensors.npz",
+  "seed": 20260415,
+  "cases": [
+    {
+      "id": "compute_stats_small",
+      "op": "compute_cmvn_stats",
+      "description": "compute prefix stats small padded",
+      "params": {
+        "num_frames": 8,
+        "feat_dim": 13,
+        "ldd": 16,
+        "lds": 32
+      },
+      "input_keys": [
+        "data",
+        "stats"
+      ],
+      "output_key": "stats",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "compute_stats_long",
+      "op": "compute_cmvn_stats",
+      "description": "compute prefix stats long sequence",
+      "params": {
+        "num_frames": 200,
+        "feat_dim": 40,
+        "ldd": 48,
+        "lds": 96
+      },
+      "input_keys": [
+        "data",
+        "stats"
+      ],
+      "output_key": "stats",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    },
+    {
+      "id": "apply_cmvn_small_window",
+      "op": "apply_cmvn",
+      "description": "apply cmvn with short window",
+      "params": {
+        "num_frames": 64,
+        "feat_dim": 40,
+        "ldd": 48,
+        "lds": 96,
+        "ldo": 48,
+        "cmvn_window": 10
+      },
+      "input_keys": [
+        "feat_in",
+        "stats",
+        "feat_out",
+        "global_stats",
+        "speaker_stats"
+      ],
+      "output_key": "feat_out",
+      "atol": 0.1,
+      "rtol": 0.001
+    },
+    {
+      "id": "apply_cmvn_default_window",
+      "op": "apply_cmvn",
+      "description": "apply cmvn with kaldi default window",
+      "params": {
+        "num_frames": 700,
+        "feat_dim": 40,
+        "ldd": 48,
+        "lds": 96,
+        "ldo": 48,
+        "cmvn_window": 600
+      },
+      "input_keys": [
+        "feat_in",
+        "stats",
+        "feat_out",
+        "global_stats",
+        "speaker_stats"
+      ],
+      "output_key": "feat_out",
+      "atol": 0.1,
+      "rtol": 0.001
+    }
+  ]
+}

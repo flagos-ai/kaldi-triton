@@ -1,0 +1,57 @@
+# Kernel Test Report
+
+- Run ID: `{{ run_id }}`
+- Platform: `{{ platform }}`
+- Manifest: `{{ manifest_name }}`
+- Manifest Path: `{{ manifest_path }}`
+- Manifest Description: {{ manifest_description }}
+- Started At: `{{ started_at }}`
+- Finished At: `{{ finished_at }}`
+- Generated At: `{{ generated_at }}`
+- Overall Status: `{{ overall_status }}`
+- Profile On: `{{ profile_on }}`
+- Profile Tool: `{{ profile_tool }}`
+- Profile Dir: `{{ profile_dir }}`
+- Baseline Path: `{{ baseline_path }}`
+- Requested Module: `{{ requested_module }}`
+- Input Path: `{{ input_path }}`
+- Comparison Path: `{{ comparison_path }}`
+- Output Path: `{{ output_path }}`
+
+## Summary
+
+| Field | Value |
+|---|---|
+| case_count | {{ case_count }} |
+| passed_count | {{ passed_count }} |
+| failed_count | {{ failed_count }} |
+| known_failed_count | {{ known_failed_count }} |
+| skipped_count | {{ skipped_count }} |
+| total_assertions | {{ total_assertions }} |
+
+## Known Failures
+
+{{ known_failures }}
+
+## New Failures
+
+{{ new_failures }}
+
+## Commands
+
+{{ command_list }}
+
+## Case Details
+
+{{ record_rows }}
+
+## 用例详情
+
+{{ case_detail_rows }}
+
+## Environment
+
+- Hostname: `{{ hostname }}`
+- Python: `{{ python_version }}`
+- OS: `{{ os }}`
+- CWD: `{{ cwd }}`

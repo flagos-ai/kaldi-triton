@@ -1,0 +1,6 @@
+#ifndef KALDI_MUSA_COMPAT_CUDA_FP16_H_
+#define KALDI_MUSA_COMPAT_CUDA_FP16_H_
+
+#include <musa_fp16.h>
+
+#endif  // KALDI_MUSA_COMPAT_CUDA_FP16_H_

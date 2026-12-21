@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "kind": "dispatch",
+  "name": "npu-dispatch-tests",
+  "description": "Migrated NPU dispatch-test manifest backed by the legacy NPU integration-test launcher. The old integration-test path is treated here strictly as AOT/dispatch validation rather than recipe integration.",
+  "platforms": [
+    "npu"
+  ],
+  "tags": [
+    "dispatch",
+    "npu",
+    "aot"
+  ],
+  "metadata": {
+    "legacy_family": "dispatch-test",
+    "dispatch_manifest": "src/triton/tests/platform-test/ascend/dispatch-test/manifests/npu-dispatch-tests.yaml",
+    "timeout_seconds": 1800
+  },
+  "cases": [
+    {
+      "id": "elementwise",
+      "name": "elementwise",
+      "metadata": {
+        "legacy_module": "elementwise",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_elementwise.py"
+      }
+    },
+    {
+      "id": "elementwise_binary",
+      "name": "elementwise_binary",
+      "metadata": {
+        "legacy_module": "elementwise_binary",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_elementwise_binary.py"
+      }
+    },
+    {
+      "id": "vec_rowcol",
+      "name": "vec_rowcol",
+      "metadata": {
+        "legacy_module": "vec_rowcol",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_vec_rowcol.py"
+      }
+    },
+    {
+      "id": "add_diag_vec_mat",
+      "name": "add_diag_vec_mat",
+      "metadata": {
+        "legacy_module": "add_diag_vec_mat",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_add_diag_vec_mat.py"
+      }
+    },
+    {
+      "id": "reduction",
+      "name": "reduction",
+      "metadata": {
+        "legacy_module": "reduction",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_reduction.py"
+      }
+    },
+    {
+      "id": "softmax_norm",
+      "name": "softmax_norm",
+      "metadata": {
+        "legacy_module": "softmax_norm",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_softmax_norm.py"
+      }
+    },
+    {
+      "id": "activation_diff",
+      "name": "activation_diff",
+      "metadata": {
+        "legacy_module": "activation_diff",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_activation_diff.py"
+      }
+    },
+    {
+      "id": "trace_diag",
+      "name": "trace_diag",
+      "metadata": {
+        "legacy_module": "trace_diag",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_trace_and_diag.py"
+      }
+    },
+    {
+      "id": "copy_ops",
+      "name": "copy_ops",
+      "metadata": {
+        "legacy_module": "copy_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_copy_ops.py"
+      }
+    },
+    {
+      "id": "compress",
+      "name": "compress",
+      "metadata": {
+        "legacy_module": "compress",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_compress.py"
+      }
+    },
+    {
+      "id": "mat_copy_ext",
+      "name": "mat_copy_ext",
+      "metadata": {
+        "legacy_module": "mat_copy_ext",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_mat_copy_ext.py"
+      }
+    },
+    {
+      "id": "sparse_ops",
+      "name": "sparse_ops",
+      "metadata": {
+        "legacy_module": "sparse_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_sparse_ops.py"
+      }
+    },
+    {
+      "id": "training_ops",
+      "name": "training_ops",
+      "metadata": {
+        "legacy_module": "training_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_training_ops.py"
+      }
+    },
+    {
+      "id": "chain_hmm",
+      "name": "chain_hmm",
+      "metadata": {
+        "legacy_module": "chain_hmm",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_chain_hmm.py"
+      }
+    },
+    {
+      "id": "spectral",
+      "name": "spectral",
+      "metadata": {
+        "legacy_module": "spectral",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_spectral.py"
+      }
+    },
+    {
+      "id": "cmvn",
+      "name": "cmvn",
+      "metadata": {
+        "legacy_module": "cmvn",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_cmvn.py"
+      }
+    },
+    {
+      "id": "batched_cmvn",
+      "name": "batched_cmvn",
+      "metadata": {
+        "legacy_module": "batched_cmvn",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_cmvn.py"
+      }
+    },
+    {
+      "id": "batched_spectral",
+      "name": "batched_spectral",
+      "metadata": {
+        "legacy_module": "batched_spectral",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_spectral.py"
+      }
+    },
+    {
+      "id": "ivector",
+      "name": "ivector",
+      "metadata": {
+        "legacy_module": "ivector",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_ivector.py"
+      }
+    },
+    {
+      "id": "lstm",
+      "name": "lstm",
+      "metadata": {
+        "legacy_module": "lstm",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_lstm.py"
+      }
+    },
+    {
+      "id": "vec_seq_ops",
+      "name": "vec_seq_ops",
+      "metadata": {
+        "legacy_module": "vec_seq_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_vec_seq_ops.py"
+      }
+    },
+    {
+      "id": "grad_ops",
+      "name": "grad_ops",
+      "metadata": {
+        "legacy_module": "grad_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_grad_ops.py"
+      }
+    },
+    {
+      "id": "indexed_ops",
+      "name": "indexed_ops",
+      "metadata": {
+        "legacy_module": "indexed_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_indexed_ops.py"
+      }
+    },
+    {
+      "id": "reduction_ext",
+      "name": "reduction_ext",
+      "metadata": {
+        "legacy_module": "reduction_ext",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_reduction_ext.py"
+      }
+    },
+    {
+      "id": "cuda_decoder",
+      "name": "cuda_decoder",
+      "metadata": {
+        "legacy_module": "cuda_decoder",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_cuda_decoder.py"
+      }
+    },
+    {
+      "id": "fused_ops",
+      "name": "fused_ops",
+      "metadata": {
+        "legacy_module": "fused_ops",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_fused_ops.py"
+      }
+    },
+    {
+      "id": "npu_rt_ops_native",
+      "name": "npu_rt_ops_native",
+      "metadata": {
+        "legacy_module": "npu_rt",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_npu_rt_ops.py"
+      }
+    },
+    {
+      "id": "cuda_decoder_npu_rt_ab",
+      "name": "cuda_decoder_npu_rt_ab",
+      "metadata": {
+        "legacy_module": "cudadecoder",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_cuda_decoder_npu_rt.py"
+      }
+    },
+    {
+      "id": "batched_ivector",
+      "name": "batched_ivector",
+      "metadata": {
+        "legacy_module": "batched_ivector",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_ivector.py"
+      }
+    },
+    {
+      "id": "batched_nnet3",
+      "name": "batched_nnet3",
+      "metadata": {
+        "legacy_module": "batched_nnet3",
+        "runner_script": "src/triton/tests/platform-test/ascend/dispatch-test/cases/test_dispatch_batched_nnet3.py"
+      }
+    }
+  ]
+}

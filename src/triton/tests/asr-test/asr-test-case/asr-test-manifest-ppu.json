@@ -1,0 +1,533 @@
+{
+  "suite_name": "kaldi-asr-test",
+  "description": "Inference-only ASR validation for migrated Kaldi backends. Native Kaldi cuda/triton validation is separated from Vosk smoke coverage.",
+  "defaults": {
+    "resource_root": "/opt/kaldi-resources/asr-test-resources",
+    "required_binaries": [
+      "src/nnet3bin/nnet3-latgen-faster",
+      "src/nnet3bin/nnet3-latgen-faster-parallel",
+      "src/bin/ali-to-phones",
+      "src/bin/align-text",
+      "src/bin/compute-wer",
+      "src/bin/compute-wer-bootci",
+      "src/featbin/apply-cmvn",
+      "src/featbin/compute-cmvn-stats",
+      "src/featbin/compute-mfcc-feats",
+      "src/featbin/compute-kaldi-pitch-feats",
+      "src/featbin/copy-feats",
+      "src/featbin/paste-feats",
+      "src/featbin/process-kaldi-pitch-feats",
+      "src/online2bin/ivector-extract-online2",
+      "src/latbin/lattice-add-penalty",
+      "src/latbin/lattice-best-path",
+      "src/latbin/lattice-depth-per-frame",
+      "src/latbin/lattice-scale"
+    ]
+  },
+  "models": {
+    "aishell_s5_tdnn": {
+      "adapter": "aishell_s5_tdnn",
+      "validation_type": "native_kaldi_cuda_triton",
+      "bundle_dir": "/opt/kaldi-resources/aishell-s5/bundles/tdnn_sp_20260611_cuda_ref_ext",
+      "fallback_bundle_dirs": [],
+      "required_paths": [
+        "conf/decode.config",
+        "conf/mfcc_hires.conf",
+        "exp/tri5a/graph/HCLG.fst",
+        "exp/tri5a/graph/words.txt",
+        "exp/nnet3/extractor",
+        "exp/nnet3/tdnn_sp/final.mdl",
+        "exp/nnet3/tdnn_sp/tree",
+        "exp/nnet3/tdnn_sp/cmvn_opts",
+        "exp/nnet3/tdnn_sp/configs"
+      ]
+    },
+    "librispeech_chain": {
+      "adapter": "librispeech_chain",
+      "validation_type": "native_kaldi_cuda_triton",
+      "bundle_dir": "/opt/kaldi-resources/asr-test-resources/models/kaldi_official/librispeech",
+      "required_paths": [
+        "conf/decode.config",
+        "conf/mfcc_hires.conf",
+        "data/lang_test_tgsmall/words.txt",
+        "exp/nnet3_cleaned/extractor/final.ie",
+        "exp/chain_cleaned/tdnn_1d_sp/final.mdl",
+        "exp/chain_cleaned/tdnn_1d_sp/tree",
+        "exp/chain_cleaned/tdnn_1d_sp/cmvn_opts",
+        "exp/chain_cleaned/tdnn_1d_sp/configs",
+        "exp/chain_cleaned/tdnn_1d_sp/frame_subsampling_factor",
+        "exp/chain_cleaned/tdnn_1d_sp/graph_tgsmall/HCLG.fst",
+        "exp/chain_cleaned/tdnn_1d_sp/graph_tgsmall/words.txt",
+        "exp/chain_cleaned/tdnn_1d_sp/graph_tgsmall/phones/word_boundary.int"
+      ],
+      "decode_template": "steps/nnet3/decode.sh --acwt 1.0 --post-decode-acwt 10.0 --online-ivector-dir exp/nnet3_cleaned/ivectors_<dataset>_hires exp/chain_cleaned/tdnn_1d_sp/graph_tgsmall data/<dataset>_hires exp/chain_cleaned/tdnn_1d_sp/decode_<dataset>_<backend>_tgsmall",
+      "fleurs_scoring_contract": "fleurs_en_librispeech_normalized_v1"
+    },
+    "mgb2_arabic": {
+      "adapter": "mgb2_arabic",
+      "validation_type": "native_kaldi_cuda_triton",
+      "bundle_dir": "/opt/kaldi-resources/asr-test-resources/models/kaldi_official/mgb2_arabic",
+      "required_paths": [
+        "conf/mfcc.conf",
+        "conf/mfcc_hires.conf",
+        "conf/decode.config",
+        "data/lang/words.txt",
+        "exp/nnet3_mer80/extractor/final.ie",
+        "exp/chain_mer80/tdnn_lstm_1a_sp_bi/final.mdl",
+        "exp/chain_mer80/tdnn_lstm_1a_sp_bi/tree",
+        "exp/chain_mer80/tdnn_lstm_1a_sp_bi/phones.txt",
+        "exp/chain_mer80/tdnn_lstm_1a_sp_bi/cmvn_opts",
+        "exp/chain_mer80/tdnn_lstm_1a_sp_bi/configs",
+        "exp/chain_mer80/graph/HCLG.fst",
+        "exp/chain_mer80/graph/words.txt",
+        "exp/chain_mer80/graph/phones/word_boundary.int"
+      ],
+      "model_dir": "exp/chain_mer80/tdnn_lstm_1a_sp_bi",
+      "extractor_dir": "exp/nnet3_mer80/extractor",
+      "language_dir": "data/lang",
+      "graph_dir": "exp/chain_mer80/graph",
+      "decode_template": "steps/nnet3/decode.sh --num-threads 4 --acwt 1.0 --post-decode-acwt 10.0 --extra-left-context 50 --extra-right-context 0 --frames-per-chunk 150 --online-ivector-dir exp/nnet3_mer80/ivectors_<dataset>_hires --scoring-opts \"--min-lmwt 5 --max-lmwt 15\" exp/chain_mer80/graph data/<dataset>_hires exp/chain_mer80/tdnn_lstm_1a_sp_bi/decode_<dataset>_<backend>_mgb2",
+      "fleurs_scoring_contract": "fleurs_ar_mgb2_buckwalter_normalized_v1"
+    },
+    "vosk_multilingual": {
+      "adapter": "vosk_smoke",
+      "validation_type": "vosk_smoke_not_migrated_backend",
+      "bundle_dir": "/opt/kaldi-resources/asr-test-resources/models/vosk",
+      "manifest_path": "/opt/kaldi-resources/asr-test-resources/models/vosk/manifest.json",
+      "model_index": "manifest.json",
+      "required_paths": [
+        "am/final.mdl or final.mdl",
+        "conf/mfcc.conf or mfcc.conf",
+        "graph/HCLr.fst or HCLr.fst",
+        "graph/Gr.fst or Gr.fst"
+      ]
+    }
+  },
+  "datasets": [
+    {
+      "name": "aishell1",
+      "source_type": "lmdb",
+      "source": "speech_recognition/aishell1",
+      "data_dir": "kaldi_data_exports/data/aishell1",
+      "audio_dir": "kaldi_data_exports/audio/aishell1",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese",
+        "smoke"
+      ]
+    },
+    {
+      "name": "aishell1_csv_test",
+      "source_type": "aishell_csv",
+      "csv": "speech_recognition/speech_asr_aishell1_testsets/aishell1_test.csv",
+      "root": "speech_recognition/speech_asr_aishell1_testsets",
+      "data_dir": "kaldi_data_exports/data/aishell1_csv_test",
+      "audio_dir": "kaldi_data_exports/audio/aishell1_csv_test",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "aishell1_csv_dev",
+      "source_type": "aishell_csv",
+      "csv": "speech_recognition/speech_asr_aishell1_testsets/aishell1_train.csv",
+      "root": "speech_recognition/speech_asr_aishell1_testsets",
+      "data_dir": "kaldi_data_exports/data/aishell1_csv_dev",
+      "audio_dir": "kaldi_data_exports/audio/aishell1_csv_dev",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-mandarin",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-mandarin",
+      "data_dir": "kaldi_data_exports/data/kespeech-mandarin",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-mandarin",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese",
+        "smoke"
+      ]
+    },
+    {
+      "name": "kespeech-beijing",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-beijing",
+      "data_dir": "kaldi_data_exports/data/kespeech-beijing",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-beijing",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-southwestern",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-southwestern",
+      "data_dir": "kaldi_data_exports/data/kespeech-southwestern",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-southwestern",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-ji-lu",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-ji-lu",
+      "data_dir": "kaldi_data_exports/data/kespeech-ji-lu",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-ji-lu",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-jiang-huai",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-jiang-huai",
+      "data_dir": "kaldi_data_exports/data/kespeech-jiang-huai",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-jiang-huai",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-jiao-liao",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-jiao-liao",
+      "data_dir": "kaldi_data_exports/data/kespeech-jiao-liao",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-jiao-liao",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-lan-yin",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-lan-yin",
+      "data_dir": "kaldi_data_exports/data/kespeech-lan-yin",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-lan-yin",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-northeastern",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-northeastern",
+      "data_dir": "kaldi_data_exports/data/kespeech-northeastern",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-northeastern",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "kespeech-zhongyuan",
+      "source_type": "lmdb",
+      "source": "speech_recognition/kespeech-zhongyuan",
+      "data_dir": "kaldi_data_exports/data/kespeech-zhongyuan",
+      "audio_dir": "kaldi_data_exports/audio/kespeech-zhongyuan",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "fleurs-cmn",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-cmn",
+      "data_dir": "kaldi_data_exports/data/fleurs-cmn",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-cmn",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "fleurs-yue",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-yue",
+      "data_dir": "kaldi_data_exports/data/fleurs-yue",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-yue",
+      "model": "aishell_s5_tdnn",
+      "score_metric": "cer",
+      "tags": [
+        "chinese"
+      ]
+    },
+    {
+      "name": "librispeech-test-clean",
+      "source_type": "lmdb",
+      "source": "speech_recognition/librispeech-test-clean",
+      "data_dir": "kaldi_data_exports/data/librispeech-test-clean",
+      "audio_dir": "kaldi_data_exports/audio/librispeech-test-clean",
+      "model": "librispeech_chain",
+      "score_metric": "wer",
+      "tags": [
+        "english"
+      ]
+    },
+    {
+      "name": "librispeech-test-other",
+      "source_type": "lmdb",
+      "source": "speech_recognition/librispeech-test-other",
+      "data_dir": "kaldi_data_exports/data/librispeech-test-other",
+      "audio_dir": "kaldi_data_exports/audio/librispeech-test-other",
+      "model": "librispeech_chain",
+      "score_metric": "wer",
+      "tags": [
+        "english"
+      ]
+    },
+    {
+      "name": "fleurs-en",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-en",
+      "data_dir": "kaldi_data_exports/data/fleurs-en",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-en",
+      "model": "librispeech_chain",
+      "score_metric": "wer",
+      "scoring_contract": "fleurs_en_librispeech_normalized_v1",
+      "tags": [
+        "english"
+      ]
+    },
+    {
+      "name": "fleurs-ar",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-ar",
+      "data_dir": "kaldi_data_exports/data/fleurs-ar",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-ar",
+      "model": "mgb2_arabic",
+      "score_metric": "wer",
+      "scoring_contract": "fleurs_ar_mgb2_buckwalter_normalized_v1",
+      "tags": [
+        "arabic"
+      ]
+    },
+    {
+      "name": "fleurs-de",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-de",
+      "data_dir": "kaldi_data_exports/data/fleurs-de",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-de",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-es",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-es",
+      "data_dir": "kaldi_data_exports/data/fleurs-es",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-es",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-fr",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-fr",
+      "data_dir": "kaldi_data_exports/data/fleurs-fr",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-fr",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-hi",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-hi",
+      "data_dir": "kaldi_data_exports/data/fleurs-hi",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-hi",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-it",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-it",
+      "data_dir": "kaldi_data_exports/data/fleurs-it",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-it",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-ja",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-ja",
+      "data_dir": "kaldi_data_exports/data/fleurs-ja",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-ja",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-ko",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-ko",
+      "data_dir": "kaldi_data_exports/data/fleurs-ko",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-ko",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-pt",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-pt",
+      "data_dir": "kaldi_data_exports/data/fleurs-pt",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-pt",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-ru",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-ru",
+      "data_dir": "kaldi_data_exports/data/fleurs-ru",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-ru",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-th",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-th",
+      "data_dir": "kaldi_data_exports/data/fleurs-th",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-th",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    },
+    {
+      "name": "fleurs-vi",
+      "source_type": "lmdb",
+      "source": "speech_recognition/fleurs-vi",
+      "data_dir": "kaldi_data_exports/data/fleurs-vi",
+      "audio_dir": "kaldi_data_exports/audio/fleurs-vi",
+      "model": "vosk_multilingual",
+      "score_metric": "wer",
+      "tags": [
+        "vosk-smoke"
+      ]
+    }
+  ],
+  "suites": {
+    "chinese-smoke": {
+      "description": "First native Kaldi cuda/triton ASR validation target.",
+      "datasets": [
+        "aishell1",
+        "kespeech-mandarin"
+      ]
+    },
+    "chinese-first-batch": {
+      "description": "Chinese first batch after the smoke pair is stable.",
+      "datasets": [
+        "aishell1",
+        "aishell1_csv_test",
+        "aishell1_csv_dev",
+        "kespeech-mandarin",
+        "kespeech-beijing",
+        "kespeech-southwestern",
+        "fleurs-cmn",
+        "fleurs-yue"
+      ]
+    },
+    "chinese-full": {
+      "description": "All currently declared Chinese AISHELL TDNN backend-consistency datasets.",
+      "datasets": [
+        "aishell1",
+        "aishell1_csv_test",
+        "aishell1_csv_dev",
+        "kespeech-mandarin",
+        "kespeech-beijing",
+        "kespeech-southwestern",
+        "fleurs-cmn",
+        "fleurs-yue",
+        "kespeech-ji-lu",
+        "kespeech-jiang-huai",
+        "kespeech-jiao-liao",
+        "kespeech-lan-yin",
+        "kespeech-northeastern",
+        "kespeech-zhongyuan"
+      ]
+    },
+    "english-smoke": {
+      "description": "English native Kaldi validation using the LibriSpeech m13 Chain 1d contract; FLEURS-en quality reporting uses the normalized LibriSpeech-style scoring contract.",
+      "datasets": [
+        "librispeech-test-clean",
+        "librispeech-test-other",
+        "fleurs-en"
+      ]
+    },
+    "arabic-smoke": {
+      "description": "Arabic native Kaldi validation using the MGB2 M9 contract; FLEURS-ar quality reporting uses Buckwalter-normalized scoring.",
+      "datasets": [
+        "fleurs-ar"
+      ]
+    },
+    "multilingual-vosk-smoke": {
+      "description": "Vosk/GitHub multilingual smoke only; not migrated Kaldi backend validation.",
+      "datasets": [
+        "fleurs-de",
+        "fleurs-es",
+        "fleurs-fr",
+        "fleurs-hi",
+        "fleurs-it",
+        "fleurs-ja",
+        "fleurs-ko",
+        "fleurs-pt",
+        "fleurs-ru",
+        "fleurs-th",
+        "fleurs-vi"
+      ]
+    }
+  }
+}
