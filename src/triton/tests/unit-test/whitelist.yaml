@@ -5,13 +5,7 @@
   "platforms": {
     "nvidia": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream floating-point tolerance issue on x86_64; passes on ARM64 (Ascend)."
-        }
-      ]
+      "known_failures": []
     },
     "ascend": {
       "skip_cases": [],

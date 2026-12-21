@@ -183,9 +183,11 @@ The table summarizes the latest result for each check across six platforms. The 
 | Alibaba T-Head ZW810E | 27/27 | 27/27 modules | 128/129 | 1 | 8.69 | 36.96 | **PASS** |
 
 - Counts show passes over the total. NVIDIA and Ascend count individual dispatch checks. The other four reports count modules.
-- The known unit test failure is `fstext/lattice-utils-test`. The reports matched it to an existing floating-point tolerance issue in the CUDA baseline. It remains outside the pass count.
+- All known failures in the table were in `fstext/lattice-utils-test` and are excluded from the pass counts. The original comparison checked only total path cost and could overlook differences in graph and acoustic costs when totals were equal.
 - The native CUDA run on H20 passed 128/129 unit tests with the same known failure. Its CER was 8.69% on AISHELL-1 and 37.04% on KeSpeech Mandarin.
 - The [recipe comparison](#comparison-with-cuda) below comes from a separate set of runs. Compare scores within each table because the decoding and scoring conditions can differ.
+
+**Targeted retest on 2026-12-21** — After the weight comparison fix, CUDA and Triton on NVIDIA A800 each passed all seven tests covering lattice weights and path selection, including `fstext/lattice-utils-test`. The table above retains the original December 17 results.
 
 ### Recipe retests (results compiled on 2026-12-17)
 
