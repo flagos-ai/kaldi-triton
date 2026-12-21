@@ -1,3 +1,4 @@
+// Modified in 2026 by the iFLYTEK Audio Project Team for Kaldi Triton.
 // fstext/lattice-utils-test.cc
 
 // Copyright 2011  Microsoft Corporation
@@ -54,6 +55,28 @@ template<class Weight, class Int> void TestConvert(bool invert) {
     assert(RandEquivalent(*fst, origfst, 5/*paths*/, 0.01/*delta*/, kaldi::Rand()/*seed*/, 100/*path length-- max?*/));
     delete fst;
   }
+}
+
+// Equal total costs need not imply equivalent compact paths. A better
+// component split must propagate before a path with extra labels wins.
+template <class Float>
+void TestCompactDistanceTie() {
+  using W = LatticeWeightTpl<Float>;
+  using CW = CompactLatticeWeightTpl<W, int32>;
+  using Arc = ArcTpl<CW>;
+  VectorFst<Arc> graph;
+  for (int i = 0; i < 3; ++i) graph.AddState();
+  graph.SetStart(0);
+  graph.SetFinal(1, CW::One());
+  const CW best(W(0, 0.25), {});
+  graph.AddArc(0, Arc(1, 1, CW(W(0.25, 0), {}), 1));
+  graph.AddArc(0, Arc(2, 2, best, 1));
+  graph.AddArc(0, Arc(3, 3, CW(W(0, 0.25), {1}), 2));
+  graph.AddArc(2, Arc(4, 4, CW(W::One(), {2}), 1));
+  VectorFst<Arc> path;
+  ShortestPath(graph, &path);
+  KALDI_ASSERT(ShortestDistance(path) == best);
+  KALDI_ASSERT(ShortestDistance(graph) == best);
 }
 
 // This tests the ShortestPath algorithm, and by proxy, tests the
@@ -296,6 +319,8 @@ template<class Weight, class Int> void TestScalePair(bool invert) {
 
 int main() {
   using namespace fst;
+  TestCompactDistanceTie<float>();
+  TestCompactDistanceTie<double>();
 
   typedef ::int64 int64;
   typedef ::uint64 uint64;
