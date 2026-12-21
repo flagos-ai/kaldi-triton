@@ -5,13 +5,7 @@
   "platforms": {
     "nvidia": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream floating-point tolerance issue on x86_64; passes on ARM64 (Ascend)."
-        }
-      ]
+      "known_failures": []
     },
     "ascend": {
       "skip_cases": [],
@@ -19,53 +13,23 @@
     },
     "cambricon": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream x86_64/OpenFST 1.8.4 floating-point tolerance failure in TestShortestPath(): ApproxEqual(ShortestDistance(cfst), ShortestDistance(nbest_fst_1b)) can fail. This matches the NVIDIA open-source Kaldi baseline and does not exercise Cambricon Triton kernels."
-        }
-      ]
+      "known_failures": []
     },
     "t-head": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream x86_64/OpenFST 1.8.4 floating-point tolerance failure in TestShortestPath(): ApproxEqual(ShortestDistance(cfst), ShortestDistance(nbest_fst_1b)) can fail. This matches the NVIDIA A40 open-source Kaldi baseline and does not exercise T-Head Triton kernels."
-        }
-      ]
+      "known_failures": []
     },
     "moore_threads": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream x86_64/OpenFST 1.8.4 floating-point tolerance failure in TestShortestPath(): ApproxEqual(ShortestDistance(cfst), ShortestDistance(nbest_fst_1b)) can fail. This matches the NVIDIA A40 open-source Kaldi baseline and does not exercise Moore Threads Triton kernels."
-        }
-      ]
+      "known_failures": []
     },
     "mtt": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream x86_64/OpenFST 1.8.4 floating-point tolerance failure in TestShortestPath(): ApproxEqual(ShortestDistance(cfst), ShortestDistance(nbest_fst_1b)) can fail. This matches the NVIDIA A40 open-source Kaldi baseline and does not exercise MTT Triton kernels."
-        }
-      ]
+      "known_failures": []
     },
     "hygon": {
       "skip_cases": [],
-      "known_failures": [
-        {
-          "module": "fstext",
-          "test": "lattice-utils-test",
-          "reason": "Known upstream x86_64/OpenFST 1.8.4 floating-point tolerance failure in TestShortestPath(): ApproxEqual(ShortestDistance(cfst), ShortestDistance(nbest_fst_1b)) can fail. This matches the NVIDIA open-source Kaldi baseline and does not exercise Hygon Triton kernels."
-        }
-      ]
+      "known_failures": []
     }
   }
 }

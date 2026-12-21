@@ -97,11 +97,11 @@ The NVIDIA inventory records Triton JIT, AOT and dispatch integration for **183/
 
 ### Test environments
 
-The table lists the devices and software recorded in the 2026-12-15 functional test reports. Image names identify the builds used for testing. NVIDIA used H20 GPUs with an image whose name contains `a40`.
+The table lists the devices and software used for functional validation. The NVIDIA tests used H20 and A800 GPUs. The `a40` identifier is part of the image name.
 
 | Device | Image and tag | PyTorch and extensions | Triton | Runtime |
 |---|---|---|---|---|
-| NVIDIA H20 | `triton-nvidia-a40-py310:v1.0.0-amd64` | `2.4.1+cu124` | `3.0.0` | CUDA |
+| NVIDIA H20 / A800 | `triton-nvidia-a40-py310:v1.0.0-amd64` | `2.4.1+cu124` | `3.0.0` | CUDA |
 | Huawei Ascend 910B3 | `triton-ascend-910b-py310:v1.0.1-arm64` | `2.5.1` + `torch_npu 2.5.1` | `3.2.0` | CANN / ACL |
 | Hygon BW1000 | `triton-hygon-bw1000-py310:v1.0.0-amd64` | `2.5.1` | `3.0.0` | DTK / HIP |
 | Cambricon MLU590-M9 | `triton-cambricon-mlu590-py310:v1.0.1-amd` | `2.9.1+cpu` + `torch_mlu 1.30.2+torch2.9.1` | `3.2.0` | Neuware / CNRT |
@@ -167,24 +167,24 @@ YesNo exercises the CPU-based GMM pipeline. Use dispatch results and device logs
 
 ## Functional test results
 
-### Cross-platform results as of 2026-12-17
+### Cross-platform results as of 2026-12-21
 
-The table summarizes the latest result for each check across six platforms. The tested builds share base revision `ee873e8` and include platform-specific local changes.
+The table combines results from December 15–21, 2026. Each test counts once, using its most recent result.
 
-**All six platforms passed the functional checks overall.** Each platform passed 27 kernel cases covering 432 assertions and both datasets in the `chinese-smoke` inference suite.
+**All six platforms passed all 129 Kaldi unit tests.** Each platform also passed 27 kernel cases covering 432 assertions and both datasets in the `chinese-smoke` inference suite.
 
 | Triton device | Kernel | Dispatch | Kaldi unit tests | Known failures | AISHELL-1 CER (%) | KeSpeech Mandarin CER (%) | Overall |
 |---|---:|---:|---:|---:|---:|---:|---|
-| NVIDIA H20 | 27/27 | 1234/1234 checks | 128/129 | 1 | 8.68 | 37.29 | **PASS** |
+| NVIDIA H20 / A800 | 27/27 | 1234/1234 checks | 129/129 | 0 | 8.68 | 37.29 | **PASS** |
 | Huawei Ascend 910B3 | 27/27 | 1301/1301 checks | 129/129 | 0 | 8.69 | 36.91 | **PASS** |
-| Hygon BW1000 | 27/27 | 27/27 modules | 128/129 | 1 | 8.71 | 36.99 | **PASS** |
-| Cambricon MLU590-M9 | 27/27 | 27/27 modules | 128/129 | 1 | 8.69 | 36.96 | **PASS** |
-| Moore Threads S5000 | 27/27 | 27/27 modules | 128/129 | 1 | 8.70 | 37.00 | **PASS** |
-| Alibaba T-Head ZW810E | 27/27 | 27/27 modules | 128/129 | 1 | 8.69 | 36.96 | **PASS** |
+| Hygon BW1000 | 27/27 | 27/27 modules | 129/129 | 0 | 8.71 | 36.99 | **PASS** |
+| Cambricon MLU590-M9 | 27/27 | 27/27 modules | 129/129 | 0 | 8.69 | 36.96 | **PASS** |
+| Moore Threads S5000 | 27/27 | 27/27 modules | 129/129 | 0 | 8.70 | 37.00 | **PASS** |
+| Alibaba T-Head ZW810E | 27/27 | 27/27 modules | 129/129 | 0 | 8.69 | 36.96 | **PASS** |
 
 - Counts show passes over the total. NVIDIA and Ascend count individual dispatch checks. The other four reports count modules.
-- The known unit test failure is `fstext/lattice-utils-test`. The reports matched it to an existing floating-point tolerance issue in the CUDA baseline. It remains outside the pass count.
-- The native CUDA run on H20 passed 128/129 unit tests with the same known failure. Its CER was 8.69% on AISHELL-1 and 37.04% on KeSpeech Mandarin.
+- On NVIDIA, the lattice weight and path selection tests ran on A800. The remaining unit tests, kernel and dispatch checks, and full-dataset CER measurements ran on H20.
+- The native NVIDIA CUDA baseline passed all 129 unit tests. Its CER was 8.69% on AISHELL-1 and 37.04% on KeSpeech Mandarin.
 - The [recipe comparison](#comparison-with-cuda) below comes from a separate set of runs. Compare scores within each table because the decoding and scoring conditions can differ.
 
 ### Recipe retests (results compiled on 2026-12-17)
