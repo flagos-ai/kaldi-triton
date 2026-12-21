@@ -1,3 +1,4 @@
+# Modified in 2026 by the iFLYTEK Audio Project Team for Kaldi Triton.
 # SHELL += -x
 
 CXX ?= g++
@@ -8,6 +9,7 @@ CC ?= gcc        # used for sph2pipe
 WGET ?= wget
 
 OPENFST_VERSION ?= 1.8.4
+OPENFST_SHA256_1.8.4 := a8ebbb6f3d92d07e671500587472518cfc87cb79b9a654a5a8abb2d0eb298016
 CUB_VERSION ?= 1.8.0
 # No '?=', since there exists only one version of sph2pipe.
 SPH2PIPE_VERSION = 2.5
@@ -89,12 +91,30 @@ openfst-$(OPENFST_VERSION): openfst-$(OPENFST_VERSION).tar.gz
 	tar xozf openfst-$(OPENFST_VERSION).tar.gz
 
 openfst-$(OPENFST_VERSION).tar.gz:
+	@set -e; trap 'rm -f "$@.tmp"' EXIT; \
+	verify() { \
+	  hash='$(OPENFST_SHA256_$(OPENFST_VERSION))'; \
+	  [ -n "$$hash" ] || return 0; \
+	  if command -v sha256sum >/dev/null 2>&1; then \
+	    printf '%s  %s\n' "$$hash" "$@.tmp" | sha256sum -c -; \
+	  else \
+	    printf '%s  %s\n' "$$hash" "$@.tmp" | shasum -a 256 -c -; \
+	  fi; \
+	}; \
 	if [ -d "$(DOWNLOAD_DIR)" ]; then \
-	  cp -p "$(DOWNLOAD_DIR)/openfst-$(OPENFST_VERSION).tar.gz" .; \
+	  cp -p "$(DOWNLOAD_DIR)/$@" "$@.tmp"; \
+	  verify; \
 	else \
-	  $(WGET) -nv -T 10 -t 1 http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-$(OPENFST_VERSION).tar.gz || \
-	  $(WGET) -nv -T 10 -t 3 -c https://www.openslr.org/resources/2/openfst-$(OPENFST_VERSION).tar.gz; \
-	fi
+	  for url in $(if $(filter 1.8.4,$(OPENFST_VERSION)),https://distfiles.macports.org/openfst/$@) \
+	      https://www.openfst.org/twiki/pub/FST/FstDownload/$@ \
+	      https://www.openslr.org/resources/2/$@; do \
+	    if $(WGET) -nv -T 10 -t 2 -O "$@.tmp" "$$url" && verify; then \
+	      mv "$@.tmp" "$@"; exit 0; \
+	    fi; \
+	  done; \
+	  echo "Failed to download a valid $@" >&2; exit 1; \
+	fi; \
+	mv "$@.tmp" "$@"
 
 openfst_cleaned:
 	-for d in openfst/ openfst-*/; do \
@@ -161,7 +181,8 @@ sph2pipe: sph2pipe_v$(SPH2PIPE_VERSION)/sph2pipe
 	touch -r $@ -c $^
 
 sph2pipe_v$(SPH2PIPE_VERSION)/sph2pipe: sph2pipe_v$(SPH2PIPE_VERSION)/Makefile
-	$(MAKE) -C sph2pipe_v$(SPH2PIPE_VERSION)
+	# sph2pipe 2.5 uses pre-C23 function declarations.
+	$(MAKE) -C sph2pipe_v$(SPH2PIPE_VERSION) CCFLAGS="$(CCFLAGS) -std=gnu17"
 
 sph2pipe_v$(SPH2PIPE_VERSION)/Makefile: sph2pipe-$(SPH2PIPE_VERSION).tar.gz
 	rm -rf sph2pipe_v*

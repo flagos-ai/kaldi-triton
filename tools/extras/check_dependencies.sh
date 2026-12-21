@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified in 2026 by the iFLYTEK Audio Project Team for Kaldi Triton.
 
 CXX=${CXX:-g++}
 CXXFLAGS=${CXXFLAGS}
@@ -109,6 +110,7 @@ else
   pythonok=true
 fi
 
+mkdir -p "$PWD/python" || exit 1
 (
 #Use a subshell so that sourcing env.sh does not have an influence on the rest of the script
 [ -f ./env.sh ] && . ./env.sh
