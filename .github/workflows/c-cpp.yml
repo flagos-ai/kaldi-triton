@@ -17,7 +17,7 @@ jobs:
       CC: "ccache gcc"
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
     - name: Install sox
       run: sudo apt-get install -y sox intel-mkl
     - name: ccache
@@ -39,7 +39,7 @@ jobs:
       run: cd src && make test
     - name: upload logs if failure
       if: ${{ failure() }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
          name: fail-logs
          path: ${{ github.workspace }}/src/**/*testlog
